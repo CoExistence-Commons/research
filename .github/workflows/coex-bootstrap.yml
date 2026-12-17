@@ -1,0 +1,67 @@
+name: CoEx bootstrap validation
+
+'on':
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bootstrap:
+    name: coex-bootstrap-check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate bootstrap
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from pathlib import Path
+
+          expected = {
+              ".gitignore", "README.md", "LICENSE.md",
+              "LICENSES/MIT.txt", "LICENSES/CC-BY-NC-SA-4.0.md",
+              ".github/workflows/coex-bootstrap.yml",
+          }
+          tracked = set(subprocess.check_output(
+              ["git", "ls-files", "-z"]
+          ).decode("utf-8").rstrip("\0").split("\0"))
+          if tracked != expected:
+              raise SystemExit(
+                  f"Unexpected files: {sorted(tracked - expected)!r}; "
+                  f"Missing files: {sorted(expected - tracked)!r}"
+              )
+
+          for name in sorted(expected):
+              path = Path(name)
+              if path.is_symlink() or not path.is_file() or not path.stat().st_size:
+                  raise SystemExit(f"Missing, empty or symlinked file: {name}")
+
+          links = {
+              "README.md": ["(LICENSE.md)"],
+              "LICENSE.md": [
+                  "(LICENSES/MIT.txt)",
+                  "(LICENSES/CC-BY-NC-SA-4.0.md)",
+              ],
+          }
+          for name, required in links.items():
+              content = Path(name).read_text(encoding="utf-8")
+              if not all(link in content for link in required):
+                  raise SystemExit(f"Expected licensing link missing: {name}")
+
+          ignored = set(Path(".gitignore").read_text().splitlines())
+          if not {".env", ".env.*", "*.key", "*.pem",
+                  "private/", "secrets/", "archives/",
+                  "raw-discussion-exports/", "drafts-private/"}.issubset(ignored):
+              raise SystemExit("Required private-file ignore pattern missing")
+
+          print("Bootstrap structure and licensing links passed.")
+          PY

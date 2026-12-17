@@ -1,0 +1,14 @@
+.env
+.env.*
+*.key
+*.pem
+secrets/
+private/
+archives/
+raw-discussion-exports/
+drafts-private/
+dist/
+node_modules/
+.venv/
+__pycache__/
+*.pyc

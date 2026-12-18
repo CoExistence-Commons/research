@@ -14,6 +14,8 @@ The repository is in initial setup. Research records, contribution mechanisms an
 
 The existing project website is [aurra.org](https://aurra.org/).
 
+Repository changes are proposed through pull requests and require automated validation before integration.
+
 ## Licensing
 
 Consult [LICENSE.md](LICENSE.md) for the distinct licences governing research and software. Third-party materials remain subject to their own rights.

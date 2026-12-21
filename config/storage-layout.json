@@ -1,0 +1,43 @@
+{
+  "layout_version": "1.0",
+  "status": "local implementation candidate; not deployed",
+  "metadata_format": "JSON",
+  "text_encoding": "UTF-8",
+  "bucket_size": 500,
+  "entity_directories": {
+    "collection": "registry/collections",
+    "section": "registry/sections",
+    "subtopic": "registry/subtopics",
+    "research_question": "registry/questions",
+    "claim": "registry/claims",
+    "argument": "registry/arguments",
+    "bibliographic_source": "corpus/references",
+    "lexikon_term": "lexikon/terms"
+  },
+  "entity_prefixes": {
+    "collection": "P",
+    "section": "S",
+    "subtopic": "T",
+    "research_question": "Q",
+    "claim": "C",
+    "argument": "A",
+    "bibliographic_source": "B",
+    "lexikon_term": "LX"
+  },
+  "relationship_directory": "registry/relationships",
+  "relationship_prefix": "E",
+  "record_path_template": "{directory}/{range}/{id}.json",
+  "publication_directory": "research",
+  "publication_path_template": "research/COEX-{prefix}/{range}/{id}/{kind}-v{version}",
+  "methodology_directory": "methodology/versions",
+  "methodology_path_template": "methodology/versions/{version}.json",
+  "methodology_guidance_directory": "methodology/guidance",
+  "reserved_allocator_path": "registry/id-allocation.json",
+  "derived_output_directory": "dist",
+  "notes": [
+    "Buckets use consecutive 500-ID ranges, starting 1–500, with four-digit minimum range endpoints.",
+    "Version suffix uses three-digit minimum padding, independent of research identity.",
+    "Public routes remain ID-based and exclude storage buckets.",
+    "All paths relative to root; no private material or real records authorised."
+  ]
+}

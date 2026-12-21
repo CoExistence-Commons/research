@@ -1,9 +1,10 @@
-name: CoEx bootstrap validation
+name: CoEx repository validation
 
 'on':
-  push:
-    branches: [main]
   pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
     branches: [main]
   workflow_dispatch:
 
@@ -12,56 +13,58 @@ permissions:
 
 jobs:
   bootstrap:
+    # Preserve the existing required check identity.
     name: coex-bootstrap-check
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Validate bootstrap
+      - name: Confirm preparation context
+        env:
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.id }}
+          BASE_REPO: ${{ github.event.repository.id }}
         run: |
-          python3 - <<'PY'
-          import subprocess
-          from pathlib import Path
-
-          expected = {
-              ".gitignore", "README.md", "LICENSE.md",
-              "LICENSES/MIT.txt", "LICENSES/CC-BY-NC-SA-4.0.md",
-              ".github/workflows/coex-bootstrap.yml",
-          }
-          tracked = set(subprocess.check_output(
-              ["git", "ls-files", "-z"]
-          ).decode("utf-8").rstrip("\0").split("\0"))
-          if tracked != expected:
-              raise SystemExit(
-                  f"Unexpected files: {sorted(tracked - expected)!r}; "
-                  f"Missing files: {sorted(expected - tracked)!r}"
-              )
-
-          for name in sorted(expected):
-              path = Path(name)
-              if path.is_symlink() or not path.is_file() or not path.stat().st_size:
-                  raise SystemExit(f"Missing, empty or symlinked file: {name}")
-
-          links = {
-              "README.md": ["(LICENSE.md)"],
-              "LICENSE.md": [
-                  "(LICENSES/MIT.txt)",
-                  "(LICENSES/CC-BY-NC-SA-4.0.md)",
-              ],
-          }
-          for name, required in links.items():
-              content = Path(name).read_text(encoding="utf-8")
-              if not all(link in content for link in required):
-                  raise SystemExit(f"Expected licensing link missing: {name}")
-
-          ignored = set(Path(".gitignore").read_text().splitlines())
-          if not {".env", ".env.*", "*.key", "*.pem",
-                  "private/", "secrets/", "archives/",
-                  "raw-discussion-exports/", "drafts-private/"}.issubset(ignored):
-              raise SystemExit("Required private-file ignore pattern missing")
-
-          print("Bootstrap structure and licensing links passed.")
-          PY
+          set -eu
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            test -n "$HEAD_REPO" && test "$HEAD_REPO" = "$BASE_REPO"
+          else
+            test "$GITHUB_REF" = refs/heads/main
+          fi
+      - name: Checkout exact check revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # existing reviewed pin
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          path: proposal
+      - name: Checkout trusted base
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # existing reviewed pin
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          path: trusted
+      - name: Verify committed context and run fictional validation
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          proposal="$GITHUB_WORKSPACE/proposal"
+          tools="$proposal"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && [ -f "$GITHUB_WORKSPACE/trusted/scripts/check_repository.py" ]; then
+            tools="$GITHUB_WORKSPACE/trusted"
+          fi
+          cd "$RUNNER_TEMP"
+          python3 -m venv "$RUNNER_TEMP/coex-venv"
+          py="$RUNNER_TEMP/coex-venv/bin/python"
+          "$py" -m pip --isolated install --no-cache-dir --only-binary=:all: -r "$tools/requirements-dev.txt"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            "$py" -B "$tools/scripts/check_repository.py" --repo "$proposal" --base "$BASE_SHA" --head "$HEAD_SHA" --merge "$GITHUB_SHA"
+          else
+            "$py" -B "$tools/scripts/check_repository.py" --repo "$proposal" --snapshot "$GITHUB_SHA"
+          fi
+          # Only reviewed technical changes / unpopulated main may reach tests.
+          # Candidate tests run with no repository secrets and read-only permission.
+          for test in schema review storage identity loader production ci acceptance; do
+            "$py" -B "$proposal/tests/run_${test}_tests.py"
+          done

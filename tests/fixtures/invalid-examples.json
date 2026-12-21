@@ -1,0 +1,106 @@
+[
+  {
+    "description": "Active question without canonical Discussion",
+    "expected": "SCHEMA",
+    "record": {
+      "schema_version": "1.0",
+      "id": "COEX-Q9001",
+      "type": "research_question",
+      "title": "How should a fictional library marker be described?",
+      "lifecycle": "active",
+      "publication_state": "published",
+      "contestation": "none_recorded",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "parent_id": "COEX-T9001",
+      "order": 1,
+      "synthesis_status": "none",
+      "discussion": null,
+      "public_path": "/research/COEX-Q9001/"
+    }
+  },
+  {
+    "description": "Citation without precise locator",
+    "expected": "SCHEMA",
+    "record": {
+      "schema_version": "1.0",
+      "id": "COEX-E9003",
+      "type": "relationship",
+      "from": "COEX-Q9001",
+      "relationship": "cites",
+      "to": "COEX-B9001",
+      "rationale": "Synthetic rationale for cites; no actual philosophical or evidentiary finding.",
+      "publication_state": "published",
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "citation_role": "background"
+    }
+  },
+  {
+    "description": "Supports edge aimed at a question rather than a proposition; fails bundle integrity",
+    "expected": "EDGE_ENDPOINT_TYPE",
+    "record": {
+      "schema_version": "1.0",
+      "id": "COEX-E9005",
+      "type": "relationship",
+      "from": "COEX-A9001",
+      "relationship": "supports",
+      "to": "COEX-Q9001",
+      "rationale": "Synthetic rationale for supports; no actual philosophical or evidentiary finding.",
+      "publication_state": "published",
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ]
+    }
+  }
+]

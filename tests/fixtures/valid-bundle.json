@@ -1,0 +1,1126 @@
+{
+  "fixture_only": true,
+  "entities": [
+    {
+      "schema_version": "1.0",
+      "id": "COEX-P9001",
+      "type": "collection",
+      "title": "Synthetic fictional inquiry collection",
+      "lifecycle": "active",
+      "publication_state": "published",
+      "contestation": "none_recorded",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "order": 1
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-S9001",
+      "type": "section",
+      "title": "Synthetic fictional research section",
+      "lifecycle": "active",
+      "publication_state": "published",
+      "contestation": "none_recorded",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "parent_id": "COEX-P9001",
+      "order": 1
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-T9001",
+      "type": "subtopic",
+      "title": "Fictional example topic A",
+      "lifecycle": "active",
+      "publication_state": "published",
+      "contestation": "none_recorded",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "parent_id": "COEX-S9001",
+      "order": 1,
+      "content_path": "content/topic-a.md",
+      "legacy_refs": [
+        {
+          "system": "historic_number",
+          "kind": "display_number",
+          "value": "fixture-A"
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-T9002",
+      "type": "subtopic",
+      "title": "Fictional example topic B",
+      "lifecycle": "active",
+      "publication_state": "published",
+      "contestation": "none_recorded",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "parent_id": "COEX-S9001",
+      "order": 2,
+      "content_path": "content/topic-b.md"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-Q9001",
+      "type": "research_question",
+      "title": "How should a fictional library marker be described?",
+      "lifecycle": "active",
+      "publication_state": "published",
+      "contestation": "none_recorded",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "parent_id": "COEX-T9001",
+      "order": 1,
+      "synthesis_status": "none",
+      "discussion": {
+        "owner": "coex-synthetic-fixture",
+        "repository": "not-a-live-repository",
+        "number": 901,
+        "node_id": "SYNTHETIC_DISCUSSION_901",
+        "permalink": "https://github.com/coex-synthetic-fixture/not-a-live-repository/discussions/901"
+      },
+      "public_path": "/research/COEX-Q9001/"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-Q9002",
+      "type": "research_question",
+      "title": "Which fictional labels could be interpreted differently?",
+      "lifecycle": "active",
+      "publication_state": "published",
+      "contestation": "contested",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "parent_id": "COEX-T9001",
+      "order": 2,
+      "synthesis_status": "published",
+      "discussion": {
+        "owner": "coex-synthetic-fixture",
+        "repository": "not-a-live-repository",
+        "number": 902,
+        "node_id": "SYNTHETIC_DISCUSSION_902",
+        "permalink": "https://github.com/coex-synthetic-fixture/not-a-live-repository/discussions/902"
+      },
+      "public_path": "/research/COEX-Q9002/"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-Q9003",
+      "type": "research_question",
+      "title": "Fictional planned inventory question",
+      "lifecycle": "planned",
+      "publication_state": "approved",
+      "contestation": "none_recorded",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "parent_id": "COEX-T9002",
+      "order": 1,
+      "synthesis_status": "none",
+      "discussion": null,
+      "public_path": "/research/COEX-Q9003/"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-B9001",
+      "type": "bibliographic_source",
+      "title": "Fictitious mock source — not a real citation",
+      "lifecycle": "active",
+      "publication_state": "published",
+      "contestation": "none_recorded",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "metadata_only",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "authors": [
+        "Fictitious Author"
+      ],
+      "publication": "Fictitious Publication",
+      "source_type": "other",
+      "source_material": "reference_only",
+      "citation_details": "Synthetic source placeholder, not external evidence.",
+      "durable_url": "https://example.invalid/synthetic-source",
+      "verification_status": "not_checked"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-LX9001",
+      "type": "lexikon_term",
+      "title": "Fictional term: Marker",
+      "lifecycle": "active",
+      "publication_state": "published",
+      "contestation": "none_recorded",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "term": "marker",
+      "definitions": [
+        {
+          "sense_key": "s0001",
+          "definition": "A fictitious physical token in this test.",
+          "status": "working",
+          "provenance": [
+            {
+              "kind": "synthetic",
+              "locator": "fixture-only; fabricated example",
+              "note": "Not CoEx research or an allocated project identity."
+            }
+          ]
+        },
+        {
+          "sense_key": "s0002",
+          "definition": "A fictitious notation in this test.",
+          "status": "alternative",
+          "provenance": [
+            {
+              "kind": "synthetic",
+              "locator": "fixture-only; fabricated example",
+              "note": "Not CoEx research or an allocated project identity."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-C9001",
+      "type": "claim",
+      "title": "Fictional working proposition",
+      "lifecycle": "active",
+      "publication_state": "published",
+      "contestation": "none_recorded",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "home_question_id": "COEX-Q9002",
+      "statement": "In the made-up scenario, a marker could denote more than one thing.",
+      "assertion_kind": "hypothetical",
+      "assessment": "working"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-A9001",
+      "type": "argument",
+      "title": "Fictional reasoning example",
+      "lifecycle": "active",
+      "publication_state": "published",
+      "contestation": "none_recorded",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "home_question_id": "COEX-Q9002",
+      "statement": "Check the context of a fictional label.",
+      "assertion_kind": "hypothetical",
+      "assessment": "qualified",
+      "premises": [
+        "A made-up label has two meanings."
+      ],
+      "reasoning": "This synthetic argument illustrates a linked record, not a conclusion."
+    }
+  ],
+  "relationships": [
+    {
+      "schema_version": "1.0",
+      "id": "COEX-E9001",
+      "type": "relationship",
+      "from": "COEX-Q9001",
+      "relationship": "references_term",
+      "to": "COEX-LX9001",
+      "rationale": "Synthetic rationale for references_term; no actual philosophical or evidentiary finding.",
+      "publication_state": "published",
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "target_sense_key": "s0001"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-E9002",
+      "type": "relationship",
+      "from": "COEX-Q9002",
+      "relationship": "references_term",
+      "to": "COEX-LX9001",
+      "rationale": "Synthetic rationale for references_term; no actual philosophical or evidentiary finding.",
+      "publication_state": "published",
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "target_sense_key": "s0002"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-E9003",
+      "type": "relationship",
+      "from": "COEX-Q9001",
+      "relationship": "cites",
+      "to": "COEX-B9001",
+      "rationale": "Synthetic rationale for cites; no actual philosophical or evidentiary finding.",
+      "publication_state": "published",
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "citation_role": "background",
+      "citation_locator": "synthetic p. 1 (not a real page)"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-E9004",
+      "type": "relationship",
+      "from": "COEX-Q9002",
+      "relationship": "cites",
+      "to": "COEX-B9001",
+      "rationale": "Synthetic rationale for cites; no actual philosophical or evidentiary finding.",
+      "publication_state": "published",
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "citation_role": "context",
+      "citation_locator": "synthetic p. 2 (not a real page)"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-E9005",
+      "type": "relationship",
+      "from": "COEX-A9001",
+      "relationship": "supports",
+      "to": "COEX-C9001",
+      "rationale": "Synthetic rationale for supports; no actual philosophical or evidentiary finding.",
+      "publication_state": "published",
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-E9006",
+      "type": "relationship",
+      "from": "COEX-A9001",
+      "relationship": "addresses",
+      "to": "COEX-Q9002",
+      "rationale": "Synthetic rationale for addresses; no actual philosophical or evidentiary finding.",
+      "publication_state": "published",
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-E9007",
+      "type": "relationship",
+      "from": "COEX-Q9001",
+      "relationship": "raises",
+      "to": "COEX-Q9002",
+      "rationale": "Synthetic rationale for raises; no actual philosophical or evidentiary finding.",
+      "publication_state": "published",
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-E9008",
+      "type": "relationship",
+      "from": "COEX-Q9002",
+      "relationship": "depends_on",
+      "to": "COEX-Q9001",
+      "rationale": "Synthetic rationale for depends_on; no actual philosophical or evidentiary finding.",
+      "publication_state": "published",
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-E9009",
+      "type": "relationship",
+      "from": "COEX-Q9002",
+      "relationship": "applies_factor",
+      "to": "F1",
+      "rationale": "Synthetic rationale for applies_factor; no actual philosophical or evidentiary finding.",
+      "publication_state": "published",
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "methodology_version": "0.0.0-synthetic"
+    },
+    {
+      "schema_version": "1.0",
+      "id": "COEX-E9010",
+      "type": "relationship",
+      "from": "COEX-C9001",
+      "relationship": "qualifies",
+      "to": "COEX-E9005",
+      "rationale": "Synthetic rationale for qualifies; no actual philosophical or evidentiary finding.",
+      "publication_state": "published",
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "conditions": [
+        "Fictional condition."
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "schema_version": "1.0",
+      "entity_id": "COEX-Q9001",
+      "kind": "opening",
+      "version": 1,
+      "previous_version": null,
+      "publication_state": "published",
+      "body_path": "content/q1-opening.md",
+      "created_at": "2026-12-17T00:00:00Z",
+      "approved_at": "2026-12-17T01:00:00Z",
+      "published_at": "2026-12-17T02:00:00Z",
+      "approved_by": "Synthetic approver (not an actual approval)",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "change_note": "Synthetic version 1."
+    },
+    {
+      "schema_version": "1.0",
+      "entity_id": "COEX-Q9002",
+      "kind": "opening",
+      "version": 1,
+      "previous_version": null,
+      "publication_state": "published",
+      "body_path": "content/q2-opening.md",
+      "created_at": "2026-12-17T00:00:00Z",
+      "approved_at": "2026-12-17T01:00:00Z",
+      "published_at": "2026-12-17T02:00:00Z",
+      "approved_by": "Synthetic approver (not an actual approval)",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "change_note": "Synthetic version 1."
+    },
+    {
+      "schema_version": "1.0",
+      "entity_id": "COEX-Q9002",
+      "kind": "synthesis",
+      "version": 1,
+      "previous_version": null,
+      "publication_state": "published",
+      "body_path": "content/q2-synthesis-v001.md",
+      "created_at": "2026-12-17T00:00:00Z",
+      "approved_at": "2026-12-17T01:00:00Z",
+      "published_at": "2026-12-17T02:00:00Z",
+      "approved_by": "Synthetic approver (not an actual approval)",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "change_note": "Synthetic version 1.",
+      "methodology_version": "0.0.0-synthetic",
+      "material_cutoff": "2026-12-17T00:00:00Z",
+      "lens_assessments": [
+        {
+          "lens_id": "L01",
+          "relevance": "limited",
+          "rationale": "Fixture demonstrates explicit relevance assessment only."
+        },
+        {
+          "lens_id": "L02",
+          "relevance": "limited",
+          "rationale": "Fixture demonstrates explicit relevance assessment only."
+        },
+        {
+          "lens_id": "L03",
+          "relevance": "limited",
+          "rationale": "Fixture demonstrates explicit relevance assessment only."
+        },
+        {
+          "lens_id": "L04",
+          "relevance": "limited",
+          "rationale": "Fixture demonstrates explicit relevance assessment only."
+        },
+        {
+          "lens_id": "L05",
+          "relevance": "limited",
+          "rationale": "Fixture demonstrates explicit relevance assessment only."
+        },
+        {
+          "lens_id": "L06",
+          "relevance": "limited",
+          "rationale": "Fixture demonstrates explicit relevance assessment only."
+        },
+        {
+          "lens_id": "L07",
+          "relevance": "limited",
+          "rationale": "Fixture demonstrates explicit relevance assessment only."
+        }
+      ],
+      "factor_assessments": [
+        {
+          "factor_id": "F1",
+          "effect": "Synthetic effect; no real CoEx factor interpretation."
+        }
+      ],
+      "principle_assessments": [],
+      "unresolved_disagreements": [
+        "Illustrative unresolved disagreement."
+      ],
+      "related_record_ids": [
+        "COEX-C9001",
+        "COEX-A9001",
+        "COEX-B9001",
+        "COEX-LX9001"
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "entity_id": "COEX-Q9002",
+      "kind": "synthesis",
+      "version": 2,
+      "previous_version": 1,
+      "publication_state": "published",
+      "body_path": "content/q2-synthesis-v002.md",
+      "created_at": "2026-12-17T00:00:00Z",
+      "approved_at": "2026-12-17T01:00:00Z",
+      "published_at": "2026-12-17T02:00:00Z",
+      "approved_by": "Synthetic approver (not an actual approval)",
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      },
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "change_note": "Synthetic version 2.",
+      "methodology_version": "0.0.0-synthetic",
+      "material_cutoff": "2026-12-17T00:00:00Z",
+      "lens_assessments": [
+        {
+          "lens_id": "L01",
+          "relevance": "limited",
+          "rationale": "Fixture demonstrates explicit relevance assessment only."
+        },
+        {
+          "lens_id": "L02",
+          "relevance": "limited",
+          "rationale": "Fixture demonstrates explicit relevance assessment only."
+        },
+        {
+          "lens_id": "L03",
+          "relevance": "limited",
+          "rationale": "Fixture demonstrates explicit relevance assessment only."
+        },
+        {
+          "lens_id": "L04",
+          "relevance": "limited",
+          "rationale": "Fixture demonstrates explicit relevance assessment only."
+        },
+        {
+          "lens_id": "L05",
+          "relevance": "limited",
+          "rationale": "Fixture demonstrates explicit relevance assessment only."
+        },
+        {
+          "lens_id": "L06",
+          "relevance": "limited",
+          "rationale": "Fixture demonstrates explicit relevance assessment only."
+        },
+        {
+          "lens_id": "L07",
+          "relevance": "limited",
+          "rationale": "Fixture demonstrates explicit relevance assessment only."
+        }
+      ],
+      "factor_assessments": [
+        {
+          "factor_id": "F1",
+          "effect": "Synthetic effect; no real CoEx factor interpretation."
+        }
+      ],
+      "principle_assessments": [],
+      "unresolved_disagreements": [
+        "Illustrative unresolved disagreement."
+      ],
+      "related_record_ids": [
+        "COEX-C9001",
+        "COEX-A9001",
+        "COEX-B9001",
+        "COEX-LX9001"
+      ]
+    }
+  ],
+  "methodologies": [
+    {
+      "schema_version": "1.0",
+      "version": "0.0.0-synthetic",
+      "publication_state": "published",
+      "lenses": [
+        {
+          "id": "L01",
+          "label": "Fixture lens 1",
+          "definition": "SYNTHETIC PLACEHOLDER for L01; not the actual CoEx definition.",
+          "provenance": [
+            {
+              "kind": "synthetic",
+              "locator": "fixture-only; fabricated example",
+              "note": "Not CoEx research or an allocated project identity."
+            }
+          ]
+        },
+        {
+          "id": "L02",
+          "label": "Fixture lens 2",
+          "definition": "SYNTHETIC PLACEHOLDER for L02; not the actual CoEx definition.",
+          "provenance": [
+            {
+              "kind": "synthetic",
+              "locator": "fixture-only; fabricated example",
+              "note": "Not CoEx research or an allocated project identity."
+            }
+          ]
+        },
+        {
+          "id": "L03",
+          "label": "Fixture lens 3",
+          "definition": "SYNTHETIC PLACEHOLDER for L03; not the actual CoEx definition.",
+          "provenance": [
+            {
+              "kind": "synthetic",
+              "locator": "fixture-only; fabricated example",
+              "note": "Not CoEx research or an allocated project identity."
+            }
+          ]
+        },
+        {
+          "id": "L04",
+          "label": "Fixture lens 4",
+          "definition": "SYNTHETIC PLACEHOLDER for L04; not the actual CoEx definition.",
+          "provenance": [
+            {
+              "kind": "synthetic",
+              "locator": "fixture-only; fabricated example",
+              "note": "Not CoEx research or an allocated project identity."
+            }
+          ]
+        },
+        {
+          "id": "L05",
+          "label": "Fixture lens 5",
+          "definition": "SYNTHETIC PLACEHOLDER for L05; not the actual CoEx definition.",
+          "provenance": [
+            {
+              "kind": "synthetic",
+              "locator": "fixture-only; fabricated example",
+              "note": "Not CoEx research or an allocated project identity."
+            }
+          ]
+        },
+        {
+          "id": "L06",
+          "label": "Fixture lens 6",
+          "definition": "SYNTHETIC PLACEHOLDER for L06; not the actual CoEx definition.",
+          "provenance": [
+            {
+              "kind": "synthetic",
+              "locator": "fixture-only; fabricated example",
+              "note": "Not CoEx research or an allocated project identity."
+            }
+          ]
+        },
+        {
+          "id": "L07",
+          "label": "Fixture lens 7",
+          "definition": "SYNTHETIC PLACEHOLDER for L07; not the actual CoEx definition.",
+          "provenance": [
+            {
+              "kind": "synthetic",
+              "locator": "fixture-only; fabricated example",
+              "note": "Not CoEx research or an allocated project identity."
+            }
+          ]
+        }
+      ],
+      "factors": [
+        {
+          "id": "F1",
+          "label": "Fixture factor 1",
+          "definition": "SYNTHETIC PLACEHOLDER for F1; not the actual CoEx definition.",
+          "provenance": [
+            {
+              "kind": "synthetic",
+              "locator": "fixture-only; fabricated example",
+              "note": "Not CoEx research or an allocated project identity."
+            }
+          ]
+        },
+        {
+          "id": "F2",
+          "label": "Fixture factor 2",
+          "definition": "SYNTHETIC PLACEHOLDER for F2; not the actual CoEx definition.",
+          "provenance": [
+            {
+              "kind": "synthetic",
+              "locator": "fixture-only; fabricated example",
+              "note": "Not CoEx research or an allocated project identity."
+            }
+          ]
+        }
+      ],
+      "principles": [
+        {
+          "id": "AP-RCP",
+          "label": "Fixture principle",
+          "definition": "SYNTHETIC PLACEHOLDER for AP-RCP; not the actual CoEx definition.",
+          "provenance": [
+            {
+              "kind": "synthetic",
+              "locator": "fixture-only; fabricated example",
+              "note": "Not CoEx research or an allocated project identity."
+            }
+          ]
+        },
+        {
+          "id": "AP-DIF",
+          "label": "Fixture principle",
+          "definition": "SYNTHETIC PLACEHOLDER for AP-DIF; not the actual CoEx definition.",
+          "provenance": [
+            {
+              "kind": "synthetic",
+              "locator": "fixture-only; fabricated example",
+              "note": "Not CoEx research or an allocated project identity."
+            }
+          ]
+        },
+        {
+          "id": "AP-REV",
+          "label": "Fixture principle",
+          "definition": "SYNTHETIC PLACEHOLDER for AP-REV; not the actual CoEx definition.",
+          "provenance": [
+            {
+              "kind": "synthetic",
+              "locator": "fixture-only; fabricated example",
+              "note": "Not CoEx research or an allocated project identity."
+            }
+          ]
+        }
+      ],
+      "provenance": [
+        {
+          "kind": "synthetic",
+          "locator": "fixture-only; fabricated example",
+          "note": "Not CoEx research or an allocated project identity."
+        }
+      ],
+      "attribution": [
+        {
+          "name": "Synthetic fixture author (not a real contributor)",
+          "role": "author"
+        }
+      ],
+      "rights": {
+        "clearance": "cleared",
+        "license": "CC-BY-NC-SA-4.0",
+        "scope": "original_record",
+        "note": "Simulated clearance for test data only."
+      }
+    }
+  ]
+}

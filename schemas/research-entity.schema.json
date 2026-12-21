@@ -1,0 +1,2508 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "research-entity.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^COEX-P[0-9]{4,}$"
+        },
+        "type": {
+          "const": "collection"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "lifecycle": {
+          "enum": [
+            "planned",
+            "active",
+            "retired"
+          ]
+        },
+        "publication_state": {
+          "enum": [
+            "draft",
+            "approved",
+            "published",
+            "withdrawn"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "content_path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+\\.md$"
+        },
+        "attribution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "role": {
+                "enum": [
+                  "author",
+                  "contributor",
+                  "editor",
+                  "reviewer"
+                ]
+              },
+              "public_reference": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            },
+            "required": [
+              "name",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "rights": {
+          "type": "object",
+          "properties": {
+            "clearance": {
+              "enum": [
+                "pending",
+                "cleared",
+                "restricted"
+              ]
+            },
+            "license": {
+              "anyOf": [
+                {
+                  "const": "CC-BY-NC-SA-4.0"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scope": {
+              "enum": [
+                "original_record",
+                "metadata_only"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "clearance",
+            "license",
+            "scope"
+          ],
+          "additionalProperties": false
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "synthetic",
+                  "wordpress",
+                  "google_docs",
+                  "discussion",
+                  "editorial",
+                  "external_reference"
+                ]
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "source_revision": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "captured_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "kind",
+              "locator"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "legacy_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "system": {
+                "enum": [
+                  "wordpress",
+                  "historic_number",
+                  "other"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "post_id",
+                  "display_number",
+                  "url",
+                  "other"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "system",
+              "kind",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "public_path": {
+          "type": "string",
+          "pattern": "^/research/COEX-[A-Z]+[0-9]{4,}/$"
+        },
+        "contestation": {
+          "enum": [
+            "none_recorded",
+            "contested",
+            "unknown"
+          ]
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "title",
+        "lifecycle",
+        "publication_state",
+        "attribution",
+        "rights",
+        "provenance",
+        "contestation",
+        "order"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "publication_state": {
+                "enum": [
+                  "approved",
+                  "published"
+                ]
+              }
+            },
+            "required": [
+              "publication_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "rights": {
+                "properties": {
+                  "clearance": {
+                    "const": "cleared"
+                  },
+                  "license": {
+                    "const": "CC-BY-NC-SA-4.0"
+                  }
+                }
+              }
+            },
+            "required": [
+              "attribution",
+              "rights"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^COEX-S[0-9]{4,}$"
+        },
+        "type": {
+          "const": "section"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "lifecycle": {
+          "enum": [
+            "planned",
+            "active",
+            "retired"
+          ]
+        },
+        "publication_state": {
+          "enum": [
+            "draft",
+            "approved",
+            "published",
+            "withdrawn"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "content_path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+\\.md$"
+        },
+        "attribution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "role": {
+                "enum": [
+                  "author",
+                  "contributor",
+                  "editor",
+                  "reviewer"
+                ]
+              },
+              "public_reference": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            },
+            "required": [
+              "name",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "rights": {
+          "type": "object",
+          "properties": {
+            "clearance": {
+              "enum": [
+                "pending",
+                "cleared",
+                "restricted"
+              ]
+            },
+            "license": {
+              "anyOf": [
+                {
+                  "const": "CC-BY-NC-SA-4.0"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scope": {
+              "enum": [
+                "original_record",
+                "metadata_only"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "clearance",
+            "license",
+            "scope"
+          ],
+          "additionalProperties": false
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "synthetic",
+                  "wordpress",
+                  "google_docs",
+                  "discussion",
+                  "editorial",
+                  "external_reference"
+                ]
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "source_revision": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "captured_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "kind",
+              "locator"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "legacy_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "system": {
+                "enum": [
+                  "wordpress",
+                  "historic_number",
+                  "other"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "post_id",
+                  "display_number",
+                  "url",
+                  "other"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "system",
+              "kind",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "public_path": {
+          "type": "string",
+          "pattern": "^/research/COEX-[A-Z]+[0-9]{4,}/$"
+        },
+        "contestation": {
+          "enum": [
+            "none_recorded",
+            "contested",
+            "unknown"
+          ]
+        },
+        "parent_id": {
+          "type": "string",
+          "pattern": "^COEX-P[0-9]{4,}$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "title",
+        "lifecycle",
+        "publication_state",
+        "attribution",
+        "rights",
+        "provenance",
+        "contestation",
+        "parent_id",
+        "order"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "publication_state": {
+                "enum": [
+                  "approved",
+                  "published"
+                ]
+              }
+            },
+            "required": [
+              "publication_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "rights": {
+                "properties": {
+                  "clearance": {
+                    "const": "cleared"
+                  },
+                  "license": {
+                    "const": "CC-BY-NC-SA-4.0"
+                  }
+                }
+              }
+            },
+            "required": [
+              "attribution",
+              "rights"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^COEX-T[0-9]{4,}$"
+        },
+        "type": {
+          "const": "subtopic"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "lifecycle": {
+          "enum": [
+            "planned",
+            "active",
+            "retired"
+          ]
+        },
+        "publication_state": {
+          "enum": [
+            "draft",
+            "approved",
+            "published",
+            "withdrawn"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "content_path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+\\.md$"
+        },
+        "attribution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "role": {
+                "enum": [
+                  "author",
+                  "contributor",
+                  "editor",
+                  "reviewer"
+                ]
+              },
+              "public_reference": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            },
+            "required": [
+              "name",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "rights": {
+          "type": "object",
+          "properties": {
+            "clearance": {
+              "enum": [
+                "pending",
+                "cleared",
+                "restricted"
+              ]
+            },
+            "license": {
+              "anyOf": [
+                {
+                  "const": "CC-BY-NC-SA-4.0"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scope": {
+              "enum": [
+                "original_record",
+                "metadata_only"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "clearance",
+            "license",
+            "scope"
+          ],
+          "additionalProperties": false
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "synthetic",
+                  "wordpress",
+                  "google_docs",
+                  "discussion",
+                  "editorial",
+                  "external_reference"
+                ]
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "source_revision": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "captured_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "kind",
+              "locator"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "legacy_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "system": {
+                "enum": [
+                  "wordpress",
+                  "historic_number",
+                  "other"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "post_id",
+                  "display_number",
+                  "url",
+                  "other"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "system",
+              "kind",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "public_path": {
+          "type": "string",
+          "pattern": "^/research/COEX-[A-Z]+[0-9]{4,}/$"
+        },
+        "contestation": {
+          "enum": [
+            "none_recorded",
+            "contested",
+            "unknown"
+          ]
+        },
+        "parent_id": {
+          "type": "string",
+          "pattern": "^COEX-S[0-9]{4,}$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "title",
+        "lifecycle",
+        "publication_state",
+        "attribution",
+        "rights",
+        "provenance",
+        "contestation",
+        "parent_id",
+        "order"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "publication_state": {
+                "enum": [
+                  "approved",
+                  "published"
+                ]
+              }
+            },
+            "required": [
+              "publication_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "rights": {
+                "properties": {
+                  "clearance": {
+                    "const": "cleared"
+                  },
+                  "license": {
+                    "const": "CC-BY-NC-SA-4.0"
+                  }
+                }
+              }
+            },
+            "required": [
+              "attribution",
+              "rights"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^COEX-Q[0-9]{4,}$"
+        },
+        "type": {
+          "const": "research_question"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "lifecycle": {
+          "enum": [
+            "planned",
+            "active",
+            "retired"
+          ]
+        },
+        "publication_state": {
+          "enum": [
+            "draft",
+            "approved",
+            "published",
+            "withdrawn"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "content_path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+\\.md$"
+        },
+        "attribution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "role": {
+                "enum": [
+                  "author",
+                  "contributor",
+                  "editor",
+                  "reviewer"
+                ]
+              },
+              "public_reference": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            },
+            "required": [
+              "name",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "rights": {
+          "type": "object",
+          "properties": {
+            "clearance": {
+              "enum": [
+                "pending",
+                "cleared",
+                "restricted"
+              ]
+            },
+            "license": {
+              "anyOf": [
+                {
+                  "const": "CC-BY-NC-SA-4.0"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scope": {
+              "enum": [
+                "original_record",
+                "metadata_only"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "clearance",
+            "license",
+            "scope"
+          ],
+          "additionalProperties": false
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "synthetic",
+                  "wordpress",
+                  "google_docs",
+                  "discussion",
+                  "editorial",
+                  "external_reference"
+                ]
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "source_revision": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "captured_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "kind",
+              "locator"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "legacy_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "system": {
+                "enum": [
+                  "wordpress",
+                  "historic_number",
+                  "other"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "post_id",
+                  "display_number",
+                  "url",
+                  "other"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "system",
+              "kind",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "public_path": {
+          "type": "string",
+          "pattern": "^/research/COEX-Q[0-9]{4,}/$"
+        },
+        "contestation": {
+          "enum": [
+            "none_recorded",
+            "contested",
+            "unknown"
+          ]
+        },
+        "parent_id": {
+          "type": "string",
+          "pattern": "^COEX-T[0-9]{4,}$"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "synthesis_status": {
+          "enum": [
+            "none",
+            "draft",
+            "published",
+            "review_required"
+          ]
+        },
+        "discussion": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "owner": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "repository": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "node_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "permalink": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                }
+              },
+              "required": [
+                "owner",
+                "repository",
+                "number",
+                "node_id",
+                "permalink"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "title",
+        "lifecycle",
+        "publication_state",
+        "attribution",
+        "rights",
+        "provenance",
+        "contestation",
+        "parent_id",
+        "order",
+        "synthesis_status",
+        "discussion",
+        "public_path"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "publication_state": {
+                "enum": [
+                  "approved",
+                  "published"
+                ]
+              }
+            },
+            "required": [
+              "publication_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "rights": {
+                "properties": {
+                  "clearance": {
+                    "const": "cleared"
+                  },
+                  "license": {
+                    "const": "CC-BY-NC-SA-4.0"
+                  }
+                }
+              }
+            },
+            "required": [
+              "attribution",
+              "rights"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "lifecycle": {
+                "const": "active"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "discussion": {
+                "type": "object",
+                "properties": {
+                  "owner": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "repository": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "number": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "node_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "\\S"
+                  },
+                  "permalink": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://"
+                  }
+                },
+                "required": [
+                  "owner",
+                  "repository",
+                  "number",
+                  "node_id",
+                  "permalink"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "lifecycle": {
+                "const": "planned"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "discussion": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^COEX-B[0-9]{4,}$"
+        },
+        "type": {
+          "const": "bibliographic_source"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "lifecycle": {
+          "enum": [
+            "planned",
+            "active",
+            "retired"
+          ]
+        },
+        "publication_state": {
+          "enum": [
+            "draft",
+            "approved",
+            "published",
+            "withdrawn"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "content_path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+\\.md$"
+        },
+        "attribution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "role": {
+                "enum": [
+                  "author",
+                  "contributor",
+                  "editor",
+                  "reviewer"
+                ]
+              },
+              "public_reference": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            },
+            "required": [
+              "name",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "rights": {
+          "type": "object",
+          "properties": {
+            "clearance": {
+              "enum": [
+                "pending",
+                "cleared",
+                "restricted"
+              ]
+            },
+            "license": {
+              "anyOf": [
+                {
+                  "const": "CC-BY-NC-SA-4.0"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scope": {
+              "enum": [
+                "original_record",
+                "metadata_only"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "clearance",
+            "license",
+            "scope"
+          ],
+          "additionalProperties": false
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "synthetic",
+                  "wordpress",
+                  "google_docs",
+                  "discussion",
+                  "editorial",
+                  "external_reference"
+                ]
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "source_revision": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "captured_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "kind",
+              "locator"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "legacy_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "system": {
+                "enum": [
+                  "wordpress",
+                  "historic_number",
+                  "other"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "post_id",
+                  "display_number",
+                  "url",
+                  "other"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "system",
+              "kind",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "public_path": {
+          "type": "string",
+          "pattern": "^/research/COEX-[A-Z]+[0-9]{4,}/$"
+        },
+        "contestation": {
+          "enum": [
+            "none_recorded",
+            "contested",
+            "unknown"
+          ]
+        },
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1
+        },
+        "publication": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "publication_date": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "doi": {
+          "type": "string",
+          "pattern": "^10\\.[0-9]{4,9}/\\S+$"
+        },
+        "durable_url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "source_type": {
+          "enum": [
+            "book",
+            "article",
+            "report",
+            "dataset",
+            "website",
+            "other"
+          ]
+        },
+        "source_material": {
+          "const": "reference_only"
+        },
+        "citation_details": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "verification_status": {
+          "enum": [
+            "not_checked",
+            "verified",
+            "disputed",
+            "unavailable"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "title",
+        "lifecycle",
+        "publication_state",
+        "attribution",
+        "rights",
+        "provenance",
+        "contestation",
+        "authors",
+        "publication",
+        "source_type",
+        "source_material",
+        "citation_details",
+        "verification_status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "publication_state": {
+                "enum": [
+                  "approved",
+                  "published"
+                ]
+              }
+            },
+            "required": [
+              "publication_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "rights": {
+                "properties": {
+                  "clearance": {
+                    "const": "cleared"
+                  },
+                  "license": {
+                    "const": "CC-BY-NC-SA-4.0"
+                  }
+                }
+              }
+            },
+            "required": [
+              "attribution",
+              "rights"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "rights": {
+              "properties": {
+                "scope": {
+                  "const": "metadata_only"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^COEX-LX[0-9]{4,}$"
+        },
+        "type": {
+          "const": "lexikon_term"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "lifecycle": {
+          "enum": [
+            "planned",
+            "active",
+            "retired"
+          ]
+        },
+        "publication_state": {
+          "enum": [
+            "draft",
+            "approved",
+            "published",
+            "withdrawn"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "content_path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+\\.md$"
+        },
+        "attribution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "role": {
+                "enum": [
+                  "author",
+                  "contributor",
+                  "editor",
+                  "reviewer"
+                ]
+              },
+              "public_reference": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            },
+            "required": [
+              "name",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "rights": {
+          "type": "object",
+          "properties": {
+            "clearance": {
+              "enum": [
+                "pending",
+                "cleared",
+                "restricted"
+              ]
+            },
+            "license": {
+              "anyOf": [
+                {
+                  "const": "CC-BY-NC-SA-4.0"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scope": {
+              "enum": [
+                "original_record",
+                "metadata_only"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "clearance",
+            "license",
+            "scope"
+          ],
+          "additionalProperties": false
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "synthetic",
+                  "wordpress",
+                  "google_docs",
+                  "discussion",
+                  "editorial",
+                  "external_reference"
+                ]
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "source_revision": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "captured_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "kind",
+              "locator"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "legacy_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "system": {
+                "enum": [
+                  "wordpress",
+                  "historic_number",
+                  "other"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "post_id",
+                  "display_number",
+                  "url",
+                  "other"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "system",
+              "kind",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "public_path": {
+          "type": "string",
+          "pattern": "^/research/COEX-[A-Z]+[0-9]{4,}/$"
+        },
+        "contestation": {
+          "enum": [
+            "none_recorded",
+            "contested",
+            "unknown"
+          ]
+        },
+        "term": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sense_key": {
+                "type": "string",
+                "pattern": "^s[0-9]{4,}$"
+              },
+              "definition": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "tradition": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "status": {
+                "enum": [
+                  "working",
+                  "alternative",
+                  "contested",
+                  "historical"
+                ]
+              },
+              "provenance": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "synthetic",
+                        "wordpress",
+                        "google_docs",
+                        "discussion",
+                        "editorial",
+                        "external_reference"
+                      ]
+                    },
+                    "locator": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "source_revision": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "captured_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "locator"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "sense_key",
+              "definition",
+              "status",
+              "provenance"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "distinctions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "title",
+        "lifecycle",
+        "publication_state",
+        "attribution",
+        "rights",
+        "provenance",
+        "contestation",
+        "term",
+        "definitions"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "publication_state": {
+                "enum": [
+                  "approved",
+                  "published"
+                ]
+              }
+            },
+            "required": [
+              "publication_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "rights": {
+                "properties": {
+                  "clearance": {
+                    "const": "cleared"
+                  },
+                  "license": {
+                    "const": "CC-BY-NC-SA-4.0"
+                  }
+                }
+              }
+            },
+            "required": [
+              "attribution",
+              "rights"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^COEX-C[0-9]{4,}$"
+        },
+        "type": {
+          "const": "claim"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "lifecycle": {
+          "enum": [
+            "planned",
+            "active",
+            "retired"
+          ]
+        },
+        "publication_state": {
+          "enum": [
+            "draft",
+            "approved",
+            "published",
+            "withdrawn"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "content_path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+\\.md$"
+        },
+        "attribution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "role": {
+                "enum": [
+                  "author",
+                  "contributor",
+                  "editor",
+                  "reviewer"
+                ]
+              },
+              "public_reference": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            },
+            "required": [
+              "name",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "rights": {
+          "type": "object",
+          "properties": {
+            "clearance": {
+              "enum": [
+                "pending",
+                "cleared",
+                "restricted"
+              ]
+            },
+            "license": {
+              "anyOf": [
+                {
+                  "const": "CC-BY-NC-SA-4.0"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scope": {
+              "enum": [
+                "original_record",
+                "metadata_only"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "clearance",
+            "license",
+            "scope"
+          ],
+          "additionalProperties": false
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "synthetic",
+                  "wordpress",
+                  "google_docs",
+                  "discussion",
+                  "editorial",
+                  "external_reference"
+                ]
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "source_revision": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "captured_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "kind",
+              "locator"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "legacy_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "system": {
+                "enum": [
+                  "wordpress",
+                  "historic_number",
+                  "other"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "post_id",
+                  "display_number",
+                  "url",
+                  "other"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "system",
+              "kind",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "public_path": {
+          "type": "string",
+          "pattern": "^/research/COEX-[A-Z]+[0-9]{4,}/$"
+        },
+        "contestation": {
+          "enum": [
+            "none_recorded",
+            "contested",
+            "unknown"
+          ]
+        },
+        "home_question_id": {
+          "type": "string",
+          "pattern": "^COEX-Q[0-9]{4,}$"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "assertion_kind": {
+          "enum": [
+            "normative",
+            "empirical",
+            "interpretive",
+            "hypothetical",
+            "descriptive",
+            "conceptual"
+          ]
+        },
+        "assessment": {
+          "enum": [
+            "unresolved",
+            "working",
+            "reasoned",
+            "disputed",
+            "qualified"
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "title",
+        "lifecycle",
+        "publication_state",
+        "attribution",
+        "rights",
+        "provenance",
+        "contestation",
+        "home_question_id",
+        "statement",
+        "assertion_kind",
+        "assessment"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "publication_state": {
+                "enum": [
+                  "approved",
+                  "published"
+                ]
+              }
+            },
+            "required": [
+              "publication_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "rights": {
+                "properties": {
+                  "clearance": {
+                    "const": "cleared"
+                  },
+                  "license": {
+                    "const": "CC-BY-NC-SA-4.0"
+                  }
+                }
+              }
+            },
+            "required": [
+              "attribution",
+              "rights"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^COEX-A[0-9]{4,}$"
+        },
+        "type": {
+          "const": "argument"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "lifecycle": {
+          "enum": [
+            "planned",
+            "active",
+            "retired"
+          ]
+        },
+        "publication_state": {
+          "enum": [
+            "draft",
+            "approved",
+            "published",
+            "withdrawn"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "content_path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\)[A-Za-z0-9_./-]+\\.md$"
+        },
+        "attribution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "role": {
+                "enum": [
+                  "author",
+                  "contributor",
+                  "editor",
+                  "reviewer"
+                ]
+              },
+              "public_reference": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              }
+            },
+            "required": [
+              "name",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "rights": {
+          "type": "object",
+          "properties": {
+            "clearance": {
+              "enum": [
+                "pending",
+                "cleared",
+                "restricted"
+              ]
+            },
+            "license": {
+              "anyOf": [
+                {
+                  "const": "CC-BY-NC-SA-4.0"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "scope": {
+              "enum": [
+                "original_record",
+                "metadata_only"
+              ]
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "clearance",
+            "license",
+            "scope"
+          ],
+          "additionalProperties": false
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "synthetic",
+                  "wordpress",
+                  "google_docs",
+                  "discussion",
+                  "editorial",
+                  "external_reference"
+                ]
+              },
+              "locator": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "source_revision": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "captured_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "kind",
+              "locator"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "legacy_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "system": {
+                "enum": [
+                  "wordpress",
+                  "historic_number",
+                  "other"
+                ]
+              },
+              "kind": {
+                "enum": [
+                  "post_id",
+                  "display_number",
+                  "url",
+                  "other"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "system",
+              "kind",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        },
+        "public_path": {
+          "type": "string",
+          "pattern": "^/research/COEX-[A-Z]+[0-9]{4,}/$"
+        },
+        "contestation": {
+          "enum": [
+            "none_recorded",
+            "contested",
+            "unknown"
+          ]
+        },
+        "home_question_id": {
+          "type": "string",
+          "pattern": "^COEX-Q[0-9]{4,}$"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "assertion_kind": {
+          "enum": [
+            "normative",
+            "empirical",
+            "interpretive",
+            "hypothetical",
+            "descriptive",
+            "conceptual"
+          ]
+        },
+        "assessment": {
+          "enum": [
+            "unresolved",
+            "working",
+            "reasoned",
+            "disputed",
+            "qualified"
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "reasoning": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "premises": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "type",
+        "title",
+        "lifecycle",
+        "publication_state",
+        "attribution",
+        "rights",
+        "provenance",
+        "contestation",
+        "home_question_id",
+        "statement",
+        "assertion_kind",
+        "assessment",
+        "reasoning",
+        "premises"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "publication_state": {
+                "enum": [
+                  "approved",
+                  "published"
+                ]
+              }
+            },
+            "required": [
+              "publication_state"
+            ]
+          },
+          "then": {
+            "properties": {
+              "rights": {
+                "properties": {
+                  "clearance": {
+                    "const": "cleared"
+                  },
+                  "license": {
+                    "const": "CC-BY-NC-SA-4.0"
+                  }
+                }
+              }
+            },
+            "required": [
+              "attribution",
+              "rights"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

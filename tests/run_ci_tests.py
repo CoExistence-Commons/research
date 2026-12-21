@@ -1,12 +1,18 @@
-"""Test the native Actions repository preparation checks in fictional local Git histories."""
+"""Test native Actions preparation and limited first-pilot checks in fictional Git histories."""
+from copy import deepcopy
+import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
-from run_production_tests import git,commit,proposed,Q,patch
+from run_production_tests import git,commit,proposed,model,Q,patch,put,LEDGER,METHOD,PUB,BODY,FIX,TOP
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
-from check_repository import CORE,PREPARATION_FILES,check_pr,check_binding,check_snapshot,tree_id
+from check_repository import (CORE,PREPARATION_FILES,PILOT_ADDITIONS,PILOT_FILES,PILOT_GUIDANCE,
+                              check_pr,check_binding,check_snapshot,check_main_snapshot,tree_id)
+from storage_paths import entity_path
+from id_allocator import empty_ledger,plan_allocations
 from validate_production import validate_structure
 from load_canonical import LoadError
 
@@ -63,7 +69,7 @@ run("Missing core licence file",mutator=lambda r:(r/"LICENSE.md").unlink(),code=
 run("Existing bootstrap files preserved",mutator=lambda r:(r/"README.md").write_text("[Licence](LICENSE.md)\nFictional change"),code="BOOTSTRAP_CHANGED")
 run("Placeholder cannot become research content",mutator=lambda r:(r/"registry/questions/README.md").write_text("FICTIONAL unexpected material"),code="CANONICAL_PLACEHOLDER")
 run("Initial technical installation cannot carry research",data=True,code="TECHNICAL_ONLY")
-run("Valid fictional production-formatted candidate still blocked",expanded=True,data=True,code="REGISTRATION_DISABLED")
+run("Valid but off-scope fictional production-formatted candidate still blocked",expanded=True,data=True,code="PILOT_SCOPE")
 run("Malformed fictional production-formatted candidate rejected by existing validator",expanded=True,data=True,mutator=lambda r:patch(r,Q,lambda x:x.update(parent_id="COEX-T9999")),code="BAD_PARENT")
 run("Mixed technical/data change rejected",expanded=True,data=True,mutator=lambda r:(r/"VALIDATION.md").write_text("Unrelated change"),code="PROTECTED_PATH")
 run("Stale fetched main rejected",adjust=lambda r,b,h,m:(git(r,"update-ref","refs/remotes/origin/main",h) and (b,h,m)) or (b,h,m),code="STALE_MAIN")
@@ -81,3 +87,158 @@ with tempfile.TemporaryDirectory() as tmp:
     check("Separate technical validation works without fabricating owner approval",lambda:validate_structure(repo,b,h,main_ref="refs/remotes/origin/main"))
     check("Main snapshot with registered data cannot pass preparation checks",lambda:check_snapshot(repo,h),"TRACKED_SCOPE")
 print(f"{passed}/{passed} native workflow preparation cases passed.")
+prior=passed
+
+# Complete matching-scope fictional data. All records are created inside the
+# disposable repositories, never in the actual tracked canonical directories.
+def full_pilot(repo,question_count=9):
+    proposed(repo,with_prose=False)
+    types={r["type"]:r for r in model()}
+    records=[]
+    def make(kind,n,parent=None,order=1):
+        r=deepcopy(types[kind])
+        prefix={"collection":"P","section":"S","subtopic":"T","research_question":"Q"}[kind]
+        identifier=f"COEX-{prefix}{n:04d}"
+        r.update(id=identifier,title=f"FICTIONAL {kind} {n}",order=order,
+                 provenance=[{"kind":"editorial","locator":"FICTIONAL-TEST:"+identifier}])
+        if parent:r["parent_id"]=parent
+        if kind in ("section","subtopic"):
+            r["legacy_refs"]=[
+                {"system":"wordpress","kind":"post_id","value":str(n+(100 if kind=="section" else 200))},
+                {"system":"wordpress","kind":"url","value":f"https://fixture.invalid/{kind}/{n}/"}]
+        if kind=="research_question":
+            r.update(public_path=f"/research/{identifier}/",summary="What does this fictional test ask?",
+                     legacy_refs=[{"system":"historic_number","kind":"display_number","value":f"FICTIONAL-Q{n}"}])
+        records.append(r)
+    make("collection",1)
+    for n in range(1,9):
+        make("section",n,"COEX-P0001",n)
+        make("subtopic",n,f"COEX-S{n:04d}")
+    for n in range(1,question_count+1):
+        parent=(n-1)%8+1
+        make("research_question",n,f"COEX-T{parent:04d}",(n-1)//8+1)
+    ledger=plan_allocations(empty_ledger(),[{"kind":r["type"],"origin":r["provenance"][0]} for r in records])
+    assert set(ledger["assigned_ids"])=={r["id"] for r in records}
+    put(repo,LEDGER,ledger["candidate"])
+    for r in records:put(repo,entity_path(r["type"],r["id"]),r)
+    guide=repo/PILOT_GUIDANCE
+    guide.parent.mkdir(parents=True,exist_ok=True)
+    guide.write_text("# FICTIONAL methodology guidance\nNo actual CoEx methodology.\n")
+
+def pilot_case(label,*,mutate=None,count=9,code=None,adjust=None):
+    with tempfile.TemporaryDirectory() as tmp:
+        repo=Path(tmp)/"repo";b=seed(repo,True);full_pilot(repo,count)
+        if mutate:mutate(repo)
+        h=commit(repo);m=merge(repo,b,h)
+        if adjust:b,h,m=adjust(repo,b,h,m)
+        before=git(repo,"show-ref")
+        check(label,lambda:check_pr(repo,b,h,m),code)
+        assert git(repo,"show-ref")==before
+
+pilot_case("Exact limited initial pilot accepted")
+pilot_case("Eight questions rejected",count=8,code="PILOT_SCOPE")
+pilot_case("Ten questions rejected",count=10,code="PILOT_SCOPE")
+pilot_case("Missing methodology guidance rejected",mutate=lambda r:(r/PILOT_GUIDANCE).unlink(),code="PILOT_SCOPE")
+pilot_case("Missing governing question rejected",mutate=lambda r:patch(r,Q,lambda q:q.pop("summary")),code="PILOT_QUESTION")
+q2=entity_path("research_question","COEX-Q0002")
+t2=entity_path("subtopic","COEX-T0002")
+pilot_case("Selected section with no topic rejected",
+           mutate=lambda r:patch(r,t2,lambda t:t.update(parent_id="COEX-S0001",order=2)),code="PILOT_HIERARCHY")
+pilot_case("Selected topic with no question rejected",
+           mutate=lambda r:patch(r,q2,lambda q:q.update(parent_id="COEX-T0001",order=3)),code="PILOT_HIERARCHY")
+pilot_case("Question activation rejected independently of scope",
+           mutate=lambda r:patch(r,Q,lambda q:q.update(lifecycle="active",discussion=deepcopy(next(x for x in json.loads((ROOT/"tests/fixtures/valid-bundle.json").read_text())["entities"] if x.get("discussion"))["discussion"]))),code="PLANNED_ONLY")
+pilot_case("Published record rejected",mutate=lambda r:patch(r,Q,lambda q:q.update(publication_state="published")),code="UNPUBLISHED_PARENT")
+pilot_case("Missing historical question number rejected",mutate=lambda r:patch(r,Q,lambda q:q.pop("legacy_refs")),code="PILOT_LEGACY")
+pilot_case("Duplicate historical question number rejected",
+           mutate=lambda r:patch(r,q2,lambda q:q.update(legacy_refs=[{"system":"historic_number","kind":"display_number","value":"FICTIONAL-Q1"}])),code="PILOT_LEGACY")
+pilot_case("Invented individual question WordPress URL rejected",
+           mutate=lambda r:patch(r,Q,lambda q:q["legacy_refs"].append({"system":"wordpress","kind":"url","value":"https://fixture.invalid/not-an-existing-post/"})),code="PILOT_LEGACY")
+pilot_case("Missing legacy parent metadata rejected",mutate=lambda r:patch(r,t2,lambda t:t.pop("legacy_refs")),code="PILOT_LEGACY")
+def add_approved_prose(repo):
+    pub=deepcopy(FIX["publications"][0])
+    pub.update(entity_id="COEX-T0001",kind="content",body_path=BODY.as_posix(),
+               publication_state="approved",provenance=[{"kind":"editorial","locator":"FICTIONAL-TEST:content"}])
+    pub.pop("published_at",None)
+    put(repo,PUB,pub)
+    (repo/BODY).write_text("FICTIONAL approved topic prose")
+    patch(repo,TOP,lambda t:t.update(content_path=BODY.as_posix()))
+pilot_case("Even approved topic prose outside metadata-only scope rejected",mutate=add_approved_prose,code="PILOT_SCOPE")
+pilot_case("Pending question rights rejected",mutate=lambda r:patch(r,Q,lambda q:q["rights"].update(clearance="pending",license=None)),code="SCHEMA")
+pilot_case("Fixture marker rejected",mutate=lambda r:put(r,"fixture-only.json",{"fixture_only":True}),code="FIXTURE_RELEASE")
+pilot_case("Raw export rejected",mutate=lambda r:(r/"raw-export.xml").write_text("FICTIONAL forbidden file"),code="PROTECTED_PATH")
+pilot_case("Mixed documentation and pilot data rejected",mutate=lambda r:(r/"VALIDATION.md").write_text("FICTIONAL unrelated change"),code="PROTECTED_PATH")
+pilot_case("Mixed workflow and pilot data rejected",mutate=lambda r:(r/".github/workflows/coex-bootstrap.yml").write_text("FICTIONAL unrelated change"),code="PROTECTED_PATH")
+def change_version(repo):
+    record=json.loads((repo/METHOD).read_text())
+    record["version"]="0.12"
+    (repo/METHOD).unlink()
+    put(repo,"methodology/versions/0.12.json",record)
+    (repo/PILOT_GUIDANCE).rename(repo/"methodology/guidance/research-methodology-v0.12.md")
+pilot_case("Different methodology version rejected",mutate=change_version,code="PILOT_SCOPE")
+pilot_case("Stale revision rejected for exact first pilot",
+           adjust=lambda r,b,h,m:(git(r,"update-ref","refs/remotes/origin/main",h) and (b,h,m)) or (b,h,m),code="STALE_MAIN")
+pilot_case("First pilot merge with wrong tree rejected",adjust=lambda r,b,h,m:(b,h,merge(r,b,h,tree=tree_id(r,b))),code="MERGE_TREE")
+
+def accepted_pilot(repo):
+    b=seed(repo,True);full_pilot(repo);h=commit(repo)
+    m=merge(repo,b,h)
+    check_pr(repo,b,h,m)
+    git(repo,"switch","main")
+    git(repo,"merge","--no-ff","-m","FICTIONAL accepted initial pilot","candidate")
+    a=git(repo,"rev-parse","main")
+    check_binding(repo,b,h,a)
+    git(repo,"update-ref","refs/remotes/origin/main",a)
+    return b,h,a
+
+with tempfile.TemporaryDirectory() as tmp:
+    repo=Path(tmp)/"repo";b,h,a=accepted_pilot(repo)
+    check("Actual populated normal merge validates exact 77-file state",lambda:check_main_snapshot(repo,a))
+    check("Head-only populated snapshot refused",lambda:check_main_snapshot(repo,h),"MERGE_PARENTS")
+    check("Populated main with reversed merge ancestry rejected",lambda:check_main_snapshot(repo,merge(repo,b,h,tree=tree_id(repo,h),parents=(h,b))),"CANDIDATE_PARENT")
+    # Committed objects, not mutable checkout.
+    (repo/Q).write_text("FICTIONAL uncommitted corruption")
+    check("Main validation ignores mutable checkout alteration",lambda:check_main_snapshot(repo,a))
+
+def after_registration(label,mutate,code=None,*,verify_main=False):
+    with tempfile.TemporaryDirectory() as tmp:
+        repo=Path(tmp)/"repo";_,_,a=accepted_pilot(repo)
+        git(repo,"switch","-c","post-registration")
+        mutate(repo);h=commit(repo);m=merge(repo,a,h)
+        before=git(repo,"show-ref")
+        check(label,lambda:check_pr(repo,a,h,m),code)
+        if verify_main:
+            check(label+" — independent main verification",lambda:check_main_snapshot(repo,m),code)
+        assert git(repo,"show-ref")==before
+
+after_registration("Separate technical PR retains all accepted pilot data",
+                   lambda r:(r/"VALIDATION.md").write_text("FICTIONAL reviewed documentation update"),verify_main=True)
+after_registration("Second research write with same file count rejected",
+                   lambda r:patch(r,Q,lambda q:q.update(title="FICTIONAL changed inquiry")),code="PILOT_FROZEN",verify_main=True)
+after_registration("Altered methodology guidance rejected",
+                   lambda r:(r/PILOT_GUIDANCE).write_text("FICTIONAL changed guidance"),code="PILOT_FROZEN",verify_main=True)
+after_registration("Deletion rejected",lambda r:(r/Q).unlink(),code="PILOT_FROZEN")
+after_registration("Unrelated file addition rejected",lambda r:(r/"extra.txt").write_text("FICTIONAL extra"),code="PILOT_FROZEN")
+def remove_pilot(repo):
+    for name in PILOT_ADDITIONS:(repo/name).unlink()
+after_registration("Whole-pilot rollback rejected even when preparation file count restored",
+                   remove_pilot,code="PILOT_FROZEN",verify_main=True)
+def check_cli(repo,args,expected=None):
+    cmd=[sys.executable,"-B",str(ROOT/"scripts/check_repository.py"),"--repo",str(repo),*args]
+    result=subprocess.run(cmd,capture_output=True,text=True)
+    if expected:
+        assert result.returncode==1 and f"FAIL — {expected}" in result.stdout,(result.stdout,result.stderr)
+    else:
+        assert result.returncode==0 and "PASS — repository checks" in result.stdout,(result.stdout,result.stderr)
+
+with tempfile.TemporaryDirectory() as tmp:
+    repo=Path(tmp)/"repo";b=seed(repo,True);full_pilot(repo);h=commit(repo);m=merge(repo,b,h)
+    args=["--base",b,"--head",h,"--merge",m]
+    check("Native CLI refuses wrong checkout for first-pilot PR",lambda:check_cli(repo,args,"WRONG_CHECKOUT"))
+    git(repo,"checkout","--detach",m)
+    check("Native CLI passes exact first-pilot test-merge checkout",lambda:check_cli(repo,args))
+    git(repo,"switch","main")
+    git(repo,"merge","--no-ff","-m","FICTIONAL accepted pilot","candidate")
+    accepted=git(repo,"rev-parse","HEAD")
+    check("Native CLI validates actual populated main checkout",lambda:check_cli(repo,["--snapshot",accepted]))
+print(f"{passed-prior}/{passed-prior} limited first-pilot workflow cases passed.")

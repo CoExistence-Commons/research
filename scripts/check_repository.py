@@ -1,12 +1,15 @@
-"""Ordinary GitHub Actions repository checks; preparation only.
+"""Ordinary GitHub Actions checks for the limited first-pilot workflow.
 
 Reads committed objects, never approves, merges, publishes or registers research.
 The workflow and operator must establish the trust of the base and its tools.
 """
 import argparse
+from collections import Counter
 from pathlib import Path
-from validate_production import (git,commit_id,entries,data_path,validate_structure,main_id)
-from load_canonical import require,LoadError
+import tempfile
+from validate_production import (git,commit_id,entries,data_path,validate_structure,main_id,snapshot)
+from load_canonical import require,LoadError,load,LEDGER
+from storage_paths import entity_path,methodology_path,PREFIXES
 
 CORE = {
     ".gitignore", "README.md", "LICENSE.md", "LICENSES/MIT.txt",
@@ -62,6 +65,17 @@ PREPARATION_FILES = {
     'tests/run_schema_tests.py',
     'tests/run_storage_tests.py',
 }
+# Only the first approved metadata-only pilot can be introduced from the
+# empty preparation tree. These are format/scope checks, not editorial approval
+# or verification of any particular historical source record.
+PILOT_COUNTS = {"collection": 1, "section": 8, "subtopic": 8, "research_question": 9}
+PILOT_GUIDANCE = "methodology/guidance/research-methodology-v0.11.md"
+PILOT_METHOD = methodology_path("0.11").as_posix()
+PILOT_ADDITIONS = {
+    entity_path(kind,f"COEX-{PREFIXES[kind]}{n:04d}").as_posix()
+    for kind,count in PILOT_COUNTS.items() for n in range(1,count+1)
+} | {LEDGER,PILOT_METHOD,PILOT_GUIDANCE}
+PILOT_FILES = PREPARATION_FILES | PILOT_ADDITIONS
 WORKFLOW = ".github/workflows/coex-bootstrap.yml"
 REMOTE_MAIN = "refs/remotes/origin/main"
 PLACEHOLDER = b"# Reserved directory\n\nLocal scaffold only. No real CoEx record, identifier or source material has been registered. Approved records will be added here only after the applicable authorization and validation gates.\n"
@@ -89,14 +103,14 @@ def blob(repo,tree,name):
     require(bool(value),"EMPTY_FILE","Unexpected empty file")
     return value
 
-def check_snapshot(repo,sha,*,bootstrap=False):
+def check_snapshot(repo,sha,*,bootstrap=False,pilot=False):
     commit_id(repo,sha)
     tree=entries(repo,sha)
-    expected=CORE if bootstrap else PREPARATION_FILES
-    require(set(tree)==expected,"TRACKED_SCOPE","Unexpected or missing tracked paths; no data registration enabled")
+    expected=CORE if bootstrap else (PILOT_FILES if pilot else PREPARATION_FILES)
+    require(set(tree)==expected,"TRACKED_SCOPE","Unexpected or missing tracked paths")
     for name in sorted(expected):
         value=blob(repo,tree,name)
-        if data_path(name):
+        if data_path(name) and name in PREPARATION_FILES:
             require(value==(METHODOLOGY_PLACEHOLDER if name=="methodology/README.md" else PLACEHOLDER),"CANONICAL_PLACEHOLDER","Only the reserved-directory notice is allowed")
     for name,links in {
         "README.md":["(LICENSE.md)"],
@@ -109,34 +123,131 @@ def check_snapshot(repo,sha,*,bootstrap=False):
     require(required<=ignored,"IGNORE_PATTERNS","Required private-file ignore pattern missing")
     return tree
 
+def check_pilot_snapshot(repo,sha):
+    """Validate the complete committed 29-file pilot, not its working tree."""
+    tree=check_snapshot(repo,sha,pilot=True)
+    with tempfile.TemporaryDirectory(prefix="coex-first-pilot-") as tmp:
+        root=Path(tmp)/"snapshot"
+        snapshot(repo,tree,root)
+        data=load(root,production=True)
+        records=data.bundle["entities"]
+        require(Counter(r["type"] for r in records)==PILOT_COUNTS,
+                "PILOT_SCOPE","Expected one collection, eight sections/topics and nine questions")
+        require(not data.bundle["relationships"] and not data.bundle["publications"],
+                "PILOT_SCOPE","No relationships or publication records")
+        require(all(r["publication_state"]=="approved" and r["lifecycle"]!="retired"
+                    and "content_path" not in r for r in records),
+                "PILOT_STATE","Approved metadata only; no retired or content-bearing records")
+        sections={r["id"] for r in records if r["type"]=="section"}
+        topics=[r for r in records if r["type"]=="subtopic"]
+        questions=[r for r in records if r["type"]=="research_question"]
+        require(Counter(r["parent_id"] for r in topics)==dict.fromkeys(sections,1),
+                "PILOT_HIERARCHY","Exactly one selected topic per selected section")
+        counts=Counter(r["parent_id"] for r in questions)
+        require(set(counts)=={r["id"] for r in topics} and sorted(counts.values())==[1]*7+[2],
+                "PILOT_HIERARCHY","Each selected topic is represented; one sibling pair")
+        require(all(r["lifecycle"]=="planned" and r["discussion"] is None
+                    and r["synthesis_status"]=="none"
+                    and isinstance(r.get("summary"),str) and bool(r["summary"].strip())
+                    for r in questions),"PILOT_QUESTION","Planned governing questions only")
+        # Preserve distinct historic identifiers without pretending to verify
+        # their exact source values. Questions were embedded in topic posts,
+        # not independent WordPress posts.
+        def ref_value(record,system,kind):
+            values=[ref["value"] for ref in record.get("legacy_refs",[])
+                    if ref["system"]==system and ref["kind"]==kind]
+            require(len(values)==1,"PILOT_LEGACY","Expected one distinct legacy reference")
+            return values[0]
+        labels=[ref_value(q,"historic_number","display_number") for q in questions]
+        require(len(set(labels))==len(questions),"PILOT_LEGACY","Duplicate question display number")
+        require(not any(ref["system"]=="wordpress" and ref["kind"] in ("post_id","url")
+                        for q in questions for ref in q.get("legacy_refs",[])),
+                "PILOT_LEGACY","Questions have no verified individual WordPress post or URL")
+        parents_for_pilot=[r for r in records if r["type"] in ("section","subtopic")]
+        for kind in ("post_id","url"):
+            values=[ref_value(r,"wordpress",kind) for r in parents_for_pilot]
+            require(len(set(values))==len(parents_for_pilot),
+                    "PILOT_LEGACY","Duplicate legacy WordPress parent reference")
+        require(all(a["status"]=="registered" for a in data.ledger["allocations"].values()),
+                "PILOT_STATE","Initial allocations must be registered")
+        methods=data.bundle["methodologies"]
+        require(len(methods)==1 and methods[0]["version"]=="0.11"
+                and methods[0]["publication_state"]=="approved",
+                "PILOT_METHOD","Only approved methodology v0.11")
+        method=methods[0]
+        require({r["id"] for r in method["lenses"]}=={f"L{i:02d}" for i in range(1,8)}
+                and {r["id"] for r in method["factors"]}=={f"F{i}" for i in range(1,41)}
+                and {r["id"] for r in method["principles"]}=={"AP-RCP","AP-DIF","AP-REV"},
+                "PILOT_METHOD","Only the 7/40/3 inventory")
+    return tree
+
+def check_registration_delta(repo,base,head):
+    # The first pilot must start from the exact empty preparation shape;
+    # preserve every prior path and add exactly the scoped 29 paths.
+    before=check_snapshot(repo,base)
+    after=entries(repo,head)
+    require(set(after)==PILOT_FILES,"PILOT_SCOPE","First pilot must add exactly 29 allowed paths")
+    require(all(after.get(n)==v for n,v in before.items()),
+            "PILOT_MIXED_CHANGE","No changes to existing files in registration")
+    return check_pilot_snapshot(repo,head)
+
+def check_technical_delta(before,after,*,installing=False,populated=False):
+    require(all(before.get(n)==after.get(n) for n in CORE-{WORKFLOW}),
+            "BOOTSTRAP_CHANGED","Existing bootstrap files must be preserved")
+    for n in PREPARATION_FILES:
+        if data_path(n) and not installing:
+            require(before.get(n)==after.get(n),"CANONICAL_PLACEHOLDER","Canonical notices stay unchanged")
+    if populated:
+        require(all(before.get(n)==after.get(n) for n in PILOT_ADDITIONS),
+                "PILOT_FROZEN","No subsequent data changes authorised")
+
 def check_pr(repo,base,head,merge):
     require(main_id(repo,REMOTE_MAIN)==base,"STALE_MAIN","Fetched main differs from event base")
     tree=check_binding(repo,base,head,merge)
     before=entries(repo,base);after=entries(repo,head)
-    # First installation is a separately owner-reviewed technical change.
     installing=set(before)==CORE
-    check_snapshot(repo,base,bootstrap=installing)
-    # A subsequent data-only proposal can be technically checked from trusted
-    # base code, but must fail until a separately approved later stage enables it.
-    changes={n for n in before.keys()|after.keys() if before.get(n)!=after.get(n)}
-    nonplaceholder_data={n for n in changes if data_path(n) and n not in PREPARATION_FILES}
-    if nonplaceholder_data:
-        require(not installing,"TECHNICAL_ONLY","Initial installation cannot include research data")
-        validate_structure(repo,base,head,main_ref=REMOTE_MAIN)
-        raise LoadError("REGISTRATION_DISABLED","Preparation phase; real registration not authorised")
-    check_snapshot(repo,head)
-    require(all(before.get(n)==after.get(n) for n in CORE-{WORKFLOW}),
-            "BOOTSTRAP_CHANGED","Existing bootstrap files must be preserved in this integration")
-    # Canonical placeholder files must not turn into arbitrary research text.
-    for n in PREPARATION_FILES:
-        if data_path(n):
-            if not installing:
-                require(before.get(n)==after.get(n),"CANONICAL_PLACEHOLDER","Canonical placeholders stay unchanged")
-            else:
-                require(blob(repo,after,n)==(METHODOLOGY_PLACEHOLDER if n=="methodology/README.md" else PLACEHOLDER),
-                        "CANONICAL_PLACEHOLDER","Initial canonical placeholders must be empty notices")
+    populated=set(before)==PILOT_FILES
+    if populated:
+        check_pilot_snapshot(repo,base)
+        require(set(after)==PILOT_FILES,"PILOT_FROZEN","No expansion or deletion after initial pilot")
+        check_technical_delta(before,after,populated=True)
+        check_pilot_snapshot(repo,head)
+    else:
+        check_snapshot(repo,base,bootstrap=installing)
+        changes={n for n in before.keys()|after.keys() if before.get(n)!=after.get(n)}
+        nonplaceholder_data={n for n in changes if data_path(n) and n not in PREPARATION_FILES}
+        if nonplaceholder_data:
+            require(not installing,"TECHNICAL_ONLY","Initial installation cannot include research data")
+            # Use existing trusted-base production validation, then narrow the
+            # scope. No private approval receipt is fabricated by Actions.
+            validate_structure(repo,base,head,main_ref=REMOTE_MAIN)
+            check_registration_delta(repo,base,head)
+        else:
+            check_snapshot(repo,head)
+            check_technical_delta(before,after,installing=installing)
     require(main_id(repo,REMOTE_MAIN)==base,"STALE_MAIN","Fetched main changed during check")
     return tree
+
+def check_main_snapshot(repo,sha):
+    # Preserve preparation-only main verification. A populated main must
+    # independently validate the actual merge ancestry and permitted delta.
+    after=entries(repo,sha)
+    if set(after)==PREPARATION_FILES:
+        require(not any(PILOT_ADDITIONS.intersection(entries(repo,p))
+                        for p in parents(repo,sha)),
+                "PILOT_FROZEN","Accepted pilot cannot be removed from main")
+        return check_snapshot(repo,sha)
+    require(set(after)==PILOT_FILES,"TRACKED_SCOPE","Unexpected main file scope")
+    ps=parents(repo,sha)
+    require(len(ps)==2,"MERGE_PARENTS","Populated main requires a normal merge commit")
+    base,head=ps
+    check_binding(repo,base,head,sha)
+    before=entries(repo,base)
+    if set(before)==PREPARATION_FILES:
+        return check_registration_delta(repo,base,head)
+    check_pilot_snapshot(repo,base)
+    check_technical_delta(before,after,populated=True)
+    return check_pilot_snapshot(repo,sha)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -149,7 +260,7 @@ def main():
     try:
         if a.snapshot and not any([a.base,a.head,a.merge]):
             require(git(a.repo,"rev-parse","HEAD").decode("ascii").strip()==a.snapshot,"WRONG_CHECKOUT","Snapshot must be current checkout")
-            check_snapshot(a.repo,a.snapshot)
+            check_main_snapshot(a.repo,a.snapshot)
         elif all([a.base,a.head,a.merge]) and not a.snapshot:
             require(git(a.repo,"rev-parse","HEAD").decode("ascii").strip()==a.merge,"WRONG_CHECKOUT","Expected exact test merge checkout")
             check_pr(a.repo,a.base,a.head,a.merge)
@@ -159,6 +270,6 @@ def main():
         # Do not expose record content, paths or private approval evidence.
         print("FAIL —",getattr(exc,"code","VALIDATION_ERROR"))
         return 1
-    print("PASS — repository preparation checks; no approval, registration or publication")
+    print("PASS — repository checks; no owner approval or publication")
     return 0
 if __name__=="__main__":raise SystemExit(main())

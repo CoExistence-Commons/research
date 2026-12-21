@@ -3,7 +3,8 @@
 Inspects exact committed blobs, never checks out or executes candidate code, and
 never merges or publishes. The caller authenticates the owner approval and main
 ref independently. This initial pilot gate accepts approved data only for new
-or modified records; publication and withdrawal require separately reviewed gates.
+or modified records. An explicitly scoped pilot maintenance helper is tested offline;
+publication, takedown and live maintenance remain separately authorised.
 """
 import argparse
 import json
@@ -15,6 +16,7 @@ import tempfile
 from load_canonical import (load, verify_history, strict_json, require, LoadError,
                             ROOTS, LEDGER, MARKER, read_regular)
 from storage_paths import entity_path, relationship_path, publication_paths, methodology_path
+from id_allocator import plan_retirement
 
 def git(repo,*args):
     env={k:os.environ[k] for k in ('PATH','HOME','LANG','LC_ALL','SYSTEMROOT') if k in os.environ}
@@ -80,8 +82,61 @@ def check_approval(path,repo,base,candidate,owner):
     require(a['decision']=='approved' and a['scope']=='public-repository-registration',
             'APPROVAL_SCOPE','Explicit registration-only approval required')
 
-def validate_structure(repo,base,candidate,*,main_ref='refs/heads/main',approval_check=None):
-    """Technical checks only; never establishes editorial approval or authorises a merge."""
+def _check_pilot_maintenance(b,c,changes,operation,targets):
+    """Narrow pilot policy: approved hierarchy metadata; no live use or redaction."""
+    require(operation in ('correction','withdrawal'),'MAINTENANCE_OPERATION','Unknown maintenance operation')
+    require(isinstance(targets,(list,tuple)) and bool(targets) and all(isinstance(x,str) for x in targets)
+            and len(set(targets))==len(targets),'MAINTENANCE_TARGETS','Explicit unique existing IDs required')
+    before={r['id']:r for r in b.bundle['entities']}; after={r['id']:r for r in c.bundle['entities']}
+    paths=set()
+    for identifier in targets:
+        require(identifier in before and identifier in after,'MAINTENANCE_TARGET','Target must already exist')
+        old,new=before[identifier],after[identifier]
+        require(old['type'] in ('collection','section','subtopic','research_question'),
+                'PILOT_MAINTENANCE_SCOPE','Only pilot hierarchy metadata is covered')
+        require(old['publication_state']=='approved' and old['lifecycle'] in ('planned','active'),
+                'MAINTENANCE_STATE','Only approved non-retired records are covered')
+        if old['type']=='research_question':
+            require(old['lifecycle']=='planned' and old['discussion'] is None and old['synthesis_status']=='none'
+                    and not any(p['entity_id']==identifier for p in b.bundle['publications']),
+                    'PILOT_MAINTENANCE_SCOPE','Only planned questions without publications or Discussions')
+        require(not any(p['entity_id']==identifier and p['publication_state']=='published' for p in b.bundle['publications']),
+                'PUBLISHED_MAINTENANCE','Published revisions require separate policy')
+        fields={k for k in old.keys()|new.keys() if (k in old)!=(k in new) or old.get(k)!=new.get(k)}
+        if operation=='correction':
+            require(bool(fields) and fields<={'title','summary','parent_id','order'},'CORRECTION_FIELDS',
+                    'Correction may change only scoped hierarchy metadata')
+        else:
+            require(fields=={'lifecycle','publication_state'} and new['lifecycle']=='retired' and new['publication_state']=='withdrawn',
+                    'WITHDRAWAL_FIELDS','Withdrawal changes only lifecycle and publication state')
+        paths.add(entity_path(old['type'],identifier).as_posix())
+    if operation=='correction':
+        require(c.ledger==b.ledger and changes==paths,'MAINTENANCE_SCOPE','Correction must change only designated records, not allocations or history')
+    else:
+        expected=b.ledger
+        for identifier in targets:
+            expected=plan_retirement(expected,identifier)
+        require(c.ledger==expected,'WITHDRAWAL_LEDGER','Only the designated allocation statuses may become retired')
+        require(changes==paths|{LEDGER},'MAINTENANCE_SCOPE','Withdrawal must change only designated records and their ledger statuses')
+    # Do not strand live children or propositions. Affected live relations must
+    # be dealt with under separate reviewed policy; never silently cascade.
+    inactive={rid for rid,r in after.items() if r['lifecycle']=='retired' or r['publication_state']=='withdrawn'}
+    for r in after.values():
+        if r['id'] not in inactive:
+            require(r.get('parent_id') not in inactive and r.get('home_question_id') not in inactive,
+                    'MAINTENANCE_DEPENDENCY','Non-retired record depends on withdrawn/retired entity')
+    for e in c.bundle['relationships']:
+        if e['publication_state']!='withdrawn':
+            require(e['from'] not in inactive and e['to'] not in inactive,
+                    'MAINTENANCE_DEPENDENCY','A non-withdrawn relationship references a retired entity')
+    for p in c.bundle['publications']:
+        if p['publication_state']!='withdrawn' and p['entity_id'] not in inactive:
+            require(not inactive.intersection(p.get('related_record_ids',[])),
+                    'MAINTENANCE_DEPENDENCY','A retained approved/publication record references a retired entity')
+
+
+def _validate_change(repo,base,candidate,*,main_ref='refs/heads/main',approval_check=None,maintenance=None):
+    """Shared committed-object and history validation; never approves or merges."""
     repo=Path(repo).resolve()
     base=commit_id(repo,base);candidate=commit_id(repo,candidate)
     require(base==main_id(repo,main_ref),'STALE_MAIN','Base differs from trusted local main')
@@ -105,22 +160,25 @@ def validate_structure(repo,base,candidate,*,main_ref='refs/heads/main',approval
         b=load(root/'base',production=True,allow_empty_base=True)
         c=load(root/'candidate',production=True)
         verify_history(b,c,b.digest)
-        # Registration scope: permit only approved new/modified records.
-        # Published metadata, withdrawn records, and past revisions need a
-        # separate permission and policy path. This does not publish anything.
-        for group,path_for in [
-            ('entities',lambda r:entity_path(r['type'],r['id'])),
-            ('relationships',lambda r:relationship_path(r['id'])),
-            ('publications',lambda r:publication_paths(r['entity_id'],r['kind'],r['version'])[0]),
-            ('methodologies',lambda r:methodology_path(r['version']))]:
-            for record in c.bundle[group]:
-                name=path_for(record).as_posix()
-                if name in changes:
-                    require(record['publication_state']=='approved','REGISTRATION_ONLY',
-                            'Changed records must be approved, not draft/published/withdrawn: '+name)
-                    if record.get('type')=='research_question':
-                        require(record['lifecycle']=='planned' and record['discussion'] is None,
-                                'PLANNED_ONLY','Initial registration accepts planned questions only')
+        if maintenance is not None:
+            _check_pilot_maintenance(b,c,changes,*maintenance)
+        else:
+            # Registration scope: permit only approved new/modified records.
+            # Published metadata, withdrawn records, and past revisions need a
+            # separate permission and policy path. This does not publish anything.
+            for group,path_for in [
+                ('entities',lambda r:entity_path(r['type'],r['id'])),
+                ('relationships',lambda r:relationship_path(r['id'])),
+                ('publications',lambda r:publication_paths(r['entity_id'],r['kind'],r['version'])[0]),
+                ('methodologies',lambda r:methodology_path(r['version']))]:
+                for record in c.bundle[group]:
+                    name=path_for(record).as_posix()
+                    if name in changes:
+                        require(record['publication_state']=='approved','REGISTRATION_ONLY',
+                                'Changed records must be approved, not draft/published/withdrawn: '+name)
+                        if record.get('type')=='research_question':
+                            require(record['lifecycle']=='planned' and record['discussion'] is None,
+                                    'PLANNED_ONLY','Initial registration accepts planned questions only')
         # An existing accepted publication or methodology is frozen even if
         # only the body/guidance changed. Other Markdown changes must have
         # matching newly-approved metadata; never add unreviewed guidance-only.
@@ -135,6 +193,22 @@ def validate_structure(repo,base,candidate,*,main_ref='refs/heads/main',approval
         return {'base_commit':base,'candidate_commit':candidate,'base_snapshot_sha256':b.digest,
                 'candidate_snapshot_sha256':c.digest,'changed_files':len(changes),
                 'records':{k:len(v) for k,v in c.bundle.items() if isinstance(v,list)}}
+
+def validate_structure(repo,base,candidate,*,main_ref='refs/heads/main',approval_check=None):
+    """Registration-format technical checks only; separate owner decision required."""
+    return _validate_change(repo,base,candidate,main_ref=main_ref,approval_check=approval_check)
+
+
+def validate_maintenance(repo,base,candidate,*,operation,targets,main_ref='refs/heads/main'):
+    """Technical pilot maintenance rehearsal only; not called by live Actions data path.
+
+    The caller supplies the exact owner-reviewed operation and target IDs. This
+    function validates the committed candidate and never interprets a PR comment,
+    authenticates its owner, writes a ref, changes rights or authorises release.
+    """
+    result=_validate_change(repo,base,candidate,main_ref=main_ref,maintenance=(operation,targets))
+    return {**result,'operation':operation,'targets':list(targets)}
+
 
 def validate_candidate(repo,base,candidate,approval,owner):
     # Preserve the original private receipt API; CI does not fabricate a receipt.

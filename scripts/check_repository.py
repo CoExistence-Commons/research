@@ -1,4 +1,4 @@
-"""Ordinary GitHub Actions checks for the limited first-pilot workflow.
+"""Ordinary GitHub Actions checks for the complete initial inventory registration workflow.
 
 Reads committed objects, never approves, merges, publishes or registers research.
 The workflow and operator must establish the trust of the base and its tools.
@@ -6,8 +6,9 @@ The workflow and operator must establish the trust of the base and its tools.
 import argparse
 from collections import Counter
 from pathlib import Path
+import re
 import tempfile
-from validate_production import (git,commit_id,entries,data_path,validate_structure,main_id,snapshot)
+from validate_production import (git,commit_id,entries,data_path,validate_structure,main_id,snapshot,read_blobs)
 from load_canonical import require,LoadError,load,LEDGER
 from storage_paths import entity_path,methodology_path,PREFIXES
 
@@ -68,7 +69,7 @@ PREPARATION_FILES = {
 # Only the first approved metadata-only pilot can be introduced from the
 # empty preparation tree. These are format/scope checks, not editorial approval
 # or verification of any particular historical source record.
-PILOT_COUNTS = {"collection": 1, "section": 8, "subtopic": 8, "research_question": 9}
+PILOT_COUNTS = {"collection": 1, "section": 17, "subtopic": 325, "research_question": 8578}
 PILOT_GUIDANCE = "methodology/guidance/research-methodology-v0.11.md"
 PILOT_METHOD = methodology_path("0.11").as_posix()
 PILOT_ADDITIONS = {
@@ -108,8 +109,8 @@ def check_snapshot(repo,sha,*,bootstrap=False,pilot=False):
     tree=entries(repo,sha)
     expected=CORE if bootstrap else (PILOT_FILES if pilot else PREPARATION_FILES)
     require(set(tree)==expected,"TRACKED_SCOPE","Unexpected or missing tracked paths")
-    for name in sorted(expected):
-        value=blob(repo,tree,name)
+    for name,value in read_blobs(repo,tree,sorted(expected)):
+        require(bool(value),"EMPTY_FILE","Unexpected empty file")
         if data_path(name) and name in PREPARATION_FILES:
             require(value==(METHODOLOGY_PLACEHOLDER if name=="methodology/README.md" else PLACEHOLDER),"CANONICAL_PLACEHOLDER","Only the reserved-directory notice is allowed")
     for name,links in {
@@ -124,7 +125,7 @@ def check_snapshot(repo,sha,*,bootstrap=False,pilot=False):
     return tree
 
 def check_pilot_snapshot(repo,sha):
-    """Validate the complete committed 29-file pilot, not its working tree."""
+    """Validate the complete committed initial inventory, not its working tree."""
     tree=check_snapshot(repo,sha,pilot=True)
     with tempfile.TemporaryDirectory(prefix="coex-first-pilot-") as tmp:
         root=Path(tmp)/"snapshot"
@@ -132,7 +133,7 @@ def check_pilot_snapshot(repo,sha):
         data=load(root,production=True)
         records=data.bundle["entities"]
         require(Counter(r["type"] for r in records)==PILOT_COUNTS,
-                "PILOT_SCOPE","Expected one collection, eight sections/topics and nine questions")
+                "PILOT_SCOPE","Expected exact initial collection, section, topic and question inventory")
         require(not data.bundle["relationships"] and not data.bundle["publications"],
                 "PILOT_SCOPE","No relationships or publication records")
         require(all(r["publication_state"]=="approved" and r["lifecycle"]!="retired"
@@ -141,11 +142,10 @@ def check_pilot_snapshot(repo,sha):
         sections={r["id"] for r in records if r["type"]=="section"}
         topics=[r for r in records if r["type"]=="subtopic"]
         questions=[r for r in records if r["type"]=="research_question"]
-        require(Counter(r["parent_id"] for r in topics)==dict.fromkeys(sections,1),
-                "PILOT_HIERARCHY","Exactly one selected topic per selected section")
-        counts=Counter(r["parent_id"] for r in questions)
-        require(set(counts)=={r["id"] for r in topics} and sorted(counts.values())==[1]*7+[2],
-                "PILOT_HIERARCHY","Each selected topic is represented; one sibling pair")
+        require({r["parent_id"] for r in topics}==sections,
+                "PILOT_HIERARCHY","Every registered section must contain a topic")
+        require({r["parent_id"] for r in questions}=={r["id"] for r in topics},
+                "PILOT_HIERARCHY","Every registered topic must contain a question")
         require(all(r["lifecycle"]=="planned" and r["discussion"] is None
                     and r["synthesis_status"]=="none"
                     and isinstance(r.get("summary"),str) and bool(r["summary"].strip())
@@ -158,8 +158,21 @@ def check_pilot_snapshot(repo,sha):
                     if ref["system"]==system and ref["kind"]==kind]
             require(len(values)==1,"PILOT_LEGACY","Expected one distinct legacy reference")
             return values[0]
+        section_numbers={r["id"]:ref_value(r,"historic_number","display_number")
+                         for r in records if r["type"]=="section"}
+        require(set(section_numbers.values())=={str(n) for n in range(1,PILOT_COUNTS["section"]+1)},
+                "PILOT_LEGACY","Expected all distinct historical section numbers")
+        topic_numbers={r["id"]:ref_value(r,"historic_number","display_number") for r in topics}
+        require(len(set(topic_numbers.values()))==len(topics)
+                and all(re.fullmatch(r"[1-9][0-9]*\.[1-9][0-9]*", topic_numbers[t["id"]])
+                        and topic_numbers[t["id"]].rsplit(".",1)[0]==section_numbers[t["parent_id"]]
+                        for t in topics),"PILOT_LEGACY","Distinct topic numbers must match historical section")
         labels=[ref_value(q,"historic_number","display_number") for q in questions]
-        require(len(set(labels))==len(questions),"PILOT_LEGACY","Duplicate question display number")
+        require(len(set(labels))==len(questions)
+                and all(re.fullmatch(r"[1-9][0-9]*\.[1-9][0-9]*\.(?:[1-9][0-9]*|P[0-9]+)", label)
+                        and label.rsplit(".",1)[0]==topic_numbers[q["parent_id"]]
+                        for q,label in zip(questions,labels)),
+                "PILOT_LEGACY","Distinct historical question numbers must match historical topic")
         require(not any(ref["system"]=="wordpress" and ref["kind"] in ("post_id","url")
                         for q in questions for ref in q.get("legacy_refs",[])),
                 "PILOT_LEGACY","Questions have no verified individual WordPress post or URL")
@@ -186,7 +199,7 @@ def check_registration_delta(repo,base,head):
     # preserve every prior path and add exactly the scoped 29 paths.
     before=check_snapshot(repo,base)
     after=entries(repo,head)
-    require(set(after)==PILOT_FILES,"PILOT_SCOPE","First pilot must add exactly 29 allowed paths")
+    require(set(after)==PILOT_FILES,"PILOT_SCOPE","Initial inventory must add exactly 8,924 allowed paths")
     require(all(after.get(n)==v for n,v in before.items()),
             "PILOT_MIXED_CHANGE","No changes to existing files in registration")
     return check_pilot_snapshot(repo,head)

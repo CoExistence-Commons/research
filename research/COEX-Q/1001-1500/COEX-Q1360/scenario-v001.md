@@ -1,0 +1,1 @@
+A public authority calls a proposed AI deployment risky because an undesirable outcome is possible. Its engineers instead use risk to mean the estimated chance and severity of that outcome, while a community uses the word to describe its exposure to harm. Are these statements describing one thing, or different but related things?

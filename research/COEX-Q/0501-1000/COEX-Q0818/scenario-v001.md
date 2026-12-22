@@ -1,0 +1,1 @@
+A running artificial system is duplicated onto independent hardware. Both copies have the same memories and internal structure at the instant of duplication, and then lead different lives. If both could be subjects, does their initial similarity make them one individual or two?

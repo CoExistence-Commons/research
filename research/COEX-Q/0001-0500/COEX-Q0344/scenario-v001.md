@@ -1,0 +1,1 @@
+Imagine two artificial subjects whose capacity for experience has been established in the hypothetical. One enjoys pleasant experiences but cannot pursue its own goals; the other encounters frustration while pursuing goals it values. What would make either life go well for its bearer: experience, achievement, autonomy, or something else?

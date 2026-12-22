@@ -1,0 +1,1 @@
+Several independently governed research groups agree on shared decision rules, limits on leadership power and a way to dispute decisions. Another group merely follows an informal scheduling agreement. What additional features would make the first arrangement constitutional rather than an ordinary coordination practice?

@@ -1,0 +1,1 @@
+A community delegates decisions to a technically competent AI-supported council. Some residents accept its rules, others question the council's authority, and the rules appear effective. Is legitimacy the same property as acceptance, justified authority or effective coordination, or does it concern the relationship between the council and those governed?

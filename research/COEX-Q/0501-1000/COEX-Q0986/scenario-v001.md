@@ -1,0 +1,1 @@
+A simulated research assistant is given a contractual role in a university, is treated by colleagues as a collaborator, and is legally classified as software. These classifications may grant different permissions or protections. Do they represent different kinds of normative status, or different grounds for one kind?

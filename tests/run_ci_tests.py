@@ -1,4 +1,4 @@
-"""Test native Actions preparation and limited first-pilot checks in fictional Git histories."""
+"""Test native Actions preparation and initial full-inventory registration checks in fictional Git histories."""
 from copy import deepcopy
 import json
 from pathlib import Path
@@ -9,9 +9,10 @@ import tempfile
 from run_production_tests import git,commit,proposed,model,Q,patch,put,LEDGER,METHOD,PUB,BODY,FIX,TOP
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
+import check_repository as checker
 from check_repository import (CORE,PREPARATION_FILES,PILOT_ADDITIONS,PILOT_FILES,PILOT_GUIDANCE,
                               check_pr,check_binding,check_snapshot,check_main_snapshot,tree_id)
-from storage_paths import entity_path
+from storage_paths import entity_path, PREFIXES
 from id_allocator import empty_ledger,plan_allocations
 from validate_production import validate_structure
 from load_canonical import LoadError
@@ -89,13 +90,28 @@ with tempfile.TemporaryDirectory() as tmp:
 print(f"{passed}/{passed} native workflow preparation cases passed.")
 prior=passed
 
-# Complete matching-scope fictional data. All records are created inside the
-# disposable repositories, never in the actual tracked canonical directories.
-def full_pilot(repo,question_count=9):
+# Fast reduced-shape cases below exercise the same functions and path rules.
+# Alter constants in this private test process only, NOT in the CLI or workflow.
+# The original production constants are restored before the real full-scale
+# native CLI checks. No runtime configuration can loosen the actual policy.
+actual_counts=checker.PILOT_COUNTS
+actual_additions=checker.PILOT_ADDITIONS
+actual_files=checker.PILOT_FILES
+assert actual_counts=={"collection":1,"section":17,"subtopic":325,"research_question":8578}
+assert len(actual_additions)==8924 and len(actual_files)==8972
+small_counts={"collection":1,"section":8,"subtopic":8,"research_question":9}
+PILOT_ADDITIONS={entity_path(k,f"COEX-{PREFIXES[k]}{n:04d}").as_posix()
+                 for k,count in small_counts.items() for n in range(1,count+1)}|{LEDGER,METHOD.as_posix(),PILOT_GUIDANCE}
+checker.PILOT_COUNTS=small_counts
+checker.PILOT_ADDITIONS=PILOT_ADDITIONS
+checker.PILOT_FILES=PREPARATION_FILES|PILOT_ADDITIONS
+
+# Complete matching-scope fictional data. No actual research or external writes.
+def full_pilot(repo,question_count=9,section_count=8,topic_count=8):
     proposed(repo,with_prose=False)
     types={r["type"]:r for r in model()}
     records=[]
-    def make(kind,n,parent=None,order=1):
+    def make(kind,n,parent=None,order=1,legacy=None):
         r=deepcopy(types[kind])
         prefix={"collection":"P","section":"S","subtopic":"T","research_question":"Q"}[kind]
         identifier=f"COEX-{prefix}{n:04d}"
@@ -105,18 +121,26 @@ def full_pilot(repo,question_count=9):
         if kind in ("section","subtopic"):
             r["legacy_refs"]=[
                 {"system":"wordpress","kind":"post_id","value":str(n+(100 if kind=="section" else 200))},
-                {"system":"wordpress","kind":"url","value":f"https://fixture.invalid/{kind}/{n}/"}]
+                {"system":"wordpress","kind":"url","value":f"https://fixture.invalid/{kind}/{n}/"},
+                {"system":"historic_number","kind":"display_number","value":legacy}]
         if kind=="research_question":
             r.update(public_path=f"/research/{identifier}/",summary="What does this fictional test ask?",
-                     legacy_refs=[{"system":"historic_number","kind":"display_number","value":f"FICTIONAL-Q{n}"}])
+                     legacy_refs=[{"system":"historic_number","kind":"display_number","value":legacy}])
         records.append(r)
     make("collection",1)
-    for n in range(1,9):
-        make("section",n,"COEX-P0001",n)
-        make("subtopic",n,f"COEX-S{n:04d}")
+    for n in range(1,section_count+1):
+        make("section",n,"COEX-P0001",n,str(n))
+    topic_labels={}
+    for n in range(1,topic_count+1):
+        parent=(n-1)%section_count+1
+        order=(n-1)//section_count+1
+        label=f"{parent}.{order}"
+        topic_labels[n]=label
+        make("subtopic",n,f"COEX-S{parent:04d}",order,label)
     for n in range(1,question_count+1):
-        parent=(n-1)%8+1
-        make("research_question",n,f"COEX-T{parent:04d}",(n-1)//8+1)
+        parent=(n-1)%topic_count+1
+        order=(n-1)//topic_count+1
+        make("research_question",n,f"COEX-T{parent:04d}",order,f"{topic_labels[parent]}.{order}")
     ledger=plan_allocations(empty_ledger(),[{"kind":r["type"],"origin":r["provenance"][0]} for r in records])
     assert set(ledger["assigned_ids"])=={r["id"] for r in records}
     put(repo,LEDGER,ledger["candidate"])
@@ -151,10 +175,16 @@ pilot_case("Question activation rejected independently of scope",
 pilot_case("Published record rejected",mutate=lambda r:patch(r,Q,lambda q:q.update(publication_state="published")),code="UNPUBLISHED_PARENT")
 pilot_case("Missing historical question number rejected",mutate=lambda r:patch(r,Q,lambda q:q.pop("legacy_refs")),code="PILOT_LEGACY")
 pilot_case("Duplicate historical question number rejected",
-           mutate=lambda r:patch(r,q2,lambda q:q.update(legacy_refs=[{"system":"historic_number","kind":"display_number","value":"FICTIONAL-Q1"}])),code="PILOT_LEGACY")
+           mutate=lambda r:patch(r,q2,lambda q:q.update(legacy_refs=[{"system":"historic_number","kind":"display_number","value":"1.1.1"}])),code="PILOT_LEGACY")
 pilot_case("Invented individual question WordPress URL rejected",
            mutate=lambda r:patch(r,Q,lambda q:q["legacy_refs"].append({"system":"wordpress","kind":"url","value":"https://fixture.invalid/not-an-existing-post/"})),code="PILOT_LEGACY")
 pilot_case("Missing legacy parent metadata rejected",mutate=lambda r:patch(r,t2,lambda t:t.pop("legacy_refs")),code="PILOT_LEGACY")
+pilot_case("Historical topic number inconsistent with parent rejected",
+           mutate=lambda r:patch(r,t2,lambda t:next(x for x in t["legacy_refs"] if x["system"]=="historic_number").update(value="1.99")),code="PILOT_LEGACY")
+pilot_case("Historical question number inconsistent with parent rejected",
+           mutate=lambda r:patch(r,q2,lambda q:next(x for x in q["legacy_refs"] if x["system"]=="historic_number").update(value="1.1.99")),code="PILOT_LEGACY")
+pilot_case("Lettered historical question with gap is preserved",
+           mutate=lambda r:patch(r,q2,lambda q:next(x for x in q["legacy_refs"] if x["system"]=="historic_number").update(value="2.1.P02")))
 def add_approved_prose(repo):
     pub=deepcopy(FIX["publications"][0])
     pub.update(entity_id="COEX-T0001",kind="content",body_path=BODY.as_posix(),
@@ -193,7 +223,7 @@ def accepted_pilot(repo):
 
 with tempfile.TemporaryDirectory() as tmp:
     repo=Path(tmp)/"repo";b,h,a=accepted_pilot(repo)
-    check("Actual populated normal merge validates exact 77-file state",lambda:check_main_snapshot(repo,a))
+    check("Reduced-shape populated normal merge validates exact 77-file test state",lambda:check_main_snapshot(repo,a))
     check("Head-only populated snapshot refused",lambda:check_main_snapshot(repo,h),"MERGE_PARENTS")
     check("Populated main with reversed merge ancestry rejected",lambda:check_main_snapshot(repo,merge(repo,b,h,tree=tree_id(repo,h),parents=(h,b))),"CANDIDATE_PARENT")
     # Committed objects, not mutable checkout.
@@ -231,14 +261,18 @@ def check_cli(repo,args,expected=None):
     else:
         assert result.returncode==0 and "PASS — repository checks" in result.stdout,(result.stdout,result.stderr)
 
+checker.PILOT_COUNTS=actual_counts
+checker.PILOT_ADDITIONS=actual_additions
+checker.PILOT_FILES=actual_files
 with tempfile.TemporaryDirectory() as tmp:
-    repo=Path(tmp)/"repo";b=seed(repo,True);full_pilot(repo);h=commit(repo);m=merge(repo,b,h)
+    repo=Path(tmp)/"repo";b=seed(repo,True);full_pilot(repo,8578,17,325);h=commit(repo);m=merge(repo,b,h)
+    assert len(git(repo,"ls-tree","-r","--name-only",h).splitlines())==8972
     args=["--base",b,"--head",h,"--merge",m]
     check("Native CLI refuses wrong checkout for first-pilot PR",lambda:check_cli(repo,args,"WRONG_CHECKOUT"))
     git(repo,"checkout","--detach",m)
-    check("Native CLI passes exact first-pilot test-merge checkout",lambda:check_cli(repo,args))
+    check("Native CLI passes exact 8,921-record full-inventory test-merge checkout",lambda:check_cli(repo,args))
     git(repo,"switch","main")
     git(repo,"merge","--no-ff","-m","FICTIONAL accepted pilot","candidate")
     accepted=git(repo,"rev-parse","HEAD")
-    check("Native CLI validates actual populated main checkout",lambda:check_cli(repo,["--snapshot",accepted]))
-print(f"{passed-prior}/{passed-prior} limited first-pilot workflow cases passed.")
+    check("Native CLI validates full 8,972-file populated main checkout",lambda:check_cli(repo,["--snapshot",accepted]))
+print(f"{passed-prior}/{passed-prior} initial registration workflow cases passed.")

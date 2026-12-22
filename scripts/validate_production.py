@@ -18,13 +18,13 @@ from load_canonical import (load, verify_history, strict_json, require, LoadErro
 from storage_paths import entity_path, relationship_path, publication_paths, methodology_path
 from id_allocator import plan_retirement
 
-def git(repo,*args):
+def git(repo,*args,input_bytes=None):
     env={k:os.environ[k] for k in ('PATH','HOME','LANG','LC_ALL','SYSTEMROOT') if k in os.environ}
     env.update(GIT_CONFIG_NOSYSTEM='1',GIT_CONFIG_GLOBAL=os.devnull,
                GIT_NO_REPLACE_OBJECTS='1',GIT_TERMINAL_PROMPT='0',
                GIT_NO_LAZY_FETCH='1')
     proc=subprocess.run(['git','--no-replace-objects','-C',str(repo),*args],
-                        stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env,check=False)
+                        input=input_bytes,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env,check=False)
     require(proc.returncode==0,'GIT_READ','Git object read failed')
     return proc.stdout
 
@@ -58,15 +58,39 @@ def check_path(name):
     require(all(p not in ('.','..') and bool(re.fullmatch(r'[A-Za-z0-9_.-]+',p)) for p in parts),
             'TREE_PATH','Invalid canonical Git path: '+name)
 
+def read_blobs(repo,tree,names):
+    """Read exact blob object IDs in bounded batches; validate every response."""
+    names=list(names)
+    for start in range(0,len(names),128):
+        group=names[start:start+128]
+        ids=[]
+        for name in group:
+            mode,typ,oid=tree[name]
+            require(mode=='100644' and typ=='blob','TREE_MODE','Only regular non-executable files permitted')
+            require(bool(re.fullmatch(r'(?:[0-9a-f]{40}|[0-9a-f]{64})',oid)), 'TREE_OBJECT','Invalid object ID')
+            ids.append(oid)
+        raw=git(repo,'cat-file','--batch',input_bytes=('\n'.join(ids)+'\n').encode('ascii'))
+        pos=0
+        for name,oid in zip(group,ids):
+            end=raw.find(b'\n',pos)
+            require(end>=0,'TREE_OBJECT','Missing batch header')
+            fields=raw[pos:end].split()
+            require(len(fields)==3 and fields[0]==oid.encode('ascii') and fields[1]==b'blob'
+                    and fields[2].isdigit(),'TREE_OBJECT','Unexpected batch object response')
+            size=int(fields[2]);begin=end+1;pos=begin+size
+            require(pos<len(raw) and raw[pos:pos+1]==b'\n','TREE_OBJECT','Truncated batch object')
+            yield name,raw[begin:pos]
+            pos+=1
+        require(pos==len(raw),'TREE_OBJECT','Unexpected trailing batch bytes')
+
 def snapshot(repo,tree,dest):
     dest.mkdir()
-    for name,(mode,typ,oid) in sorted(tree.items()):
-        if not data_path(name):continue
-        check_path(name)
-        require(mode=='100644' and typ=='blob','TREE_MODE','Canonical files must be ordinary non-executable blobs: '+name)
+    names=sorted(n for n in tree if data_path(n))
+    for name in names:check_path(name)
+    for name,value in read_blobs(repo,tree,names):
         target=dest/name
         target.parent.mkdir(parents=True,exist_ok=True)
-        target.write_bytes(git(repo,'cat-file','blob',oid))
+        target.write_bytes(value)
 
 def check_approval(path,repo,base,candidate,owner):
     # The receipt must be provided from outside the repository by the trusted

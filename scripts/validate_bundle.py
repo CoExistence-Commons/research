@@ -200,7 +200,9 @@ def validate(bundle, content_root, release=False):
         groups[(rid,kind)].append(p)
         if entity_type(rid) not in INQUIRIES|PROPOSITIONS|{'bibliographic_source','lexikon_term'}:
             err('UNKNOWN_PUBLICATION_ENTITY',rid)
-        if kind in ('opening','synthesis') and entity_type(rid)!='research_question':
+        if kind in ('opening','synthesis','scenario') and entity_type(rid)!='research_question':
+            err('PUBLICATION_KIND',f'{rid} {kind}')
+        if kind=='context' and entity_type(rid) not in ('section','subtopic'):
             err('PUBLICATION_KIND',f'{rid} {kind}')
         if p['publication_state']=='published' and rid in by_id and by_id[rid]['publication_state'] not in ('published','withdrawn'):
             err('UNPUBLISHED_PUBLICATION_ENTITY',rid)

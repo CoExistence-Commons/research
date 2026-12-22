@@ -14,7 +14,9 @@
       "enum": [
         "opening",
         "synthesis",
-        "content"
+        "content",
+        "context",
+        "scenario"
       ]
     },
     "version": {
@@ -318,6 +320,17 @@
         "pattern": "^COEX-(P|S|T|Q|B|LX|C|A)[0-9]{4,}$"
       },
       "minItems": 0
+    },
+    "body_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_entity_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "fictional": {
+      "type": "boolean"
     }
   },
   "required": [
@@ -414,6 +427,88 @@
           "methodology_version",
           "material_cutoff"
         ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "enum": [
+              "context",
+              "scenario"
+            ]
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "body_sha256",
+          "source_entity_sha256"
+        ],
+        "properties": {
+          "rights": {
+            "properties": {
+              "scope": {
+                "const": "original_record"
+              }
+            }
+          },
+          "publication_state": {
+            "const": "approved"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "scenario"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "fictional"
+        ],
+        "properties": {
+          "fictional": {
+            "const": true
+          },
+          "entity_id": {
+            "pattern": "^COEX-Q[0-9]{4,}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "context"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "entity_id": {
+            "pattern": "^COEX-[ST][0-9]{4,}$"
+          }
+        },
+        "not": {
+          "required": [
+            "fictional"
+          ]
+        }
       }
     }
   ]

@@ -1,0 +1,1 @@
+A service provider makes an error that disrupts a research participant's work. The participant loses resources, had relied on the service, and the provider retains a payment. Even if no specific right was violated, could reliance, unfair benefit or another ground justify protection or repair?

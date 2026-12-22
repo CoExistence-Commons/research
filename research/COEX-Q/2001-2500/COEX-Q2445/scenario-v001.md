@@ -1,0 +1,1 @@
+Two panels consider identical appeals against a research institution. One panel follows a transparent, impartial procedure but reaches an erroneous conclusion; the other accidentally reaches the correct conclusion through an opaque process. What makes a procedure just independently of the correctness of its result?

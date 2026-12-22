@@ -1,0 +1,1 @@
+A hospital's scheduling system distributes decisions across several cooperating software modules. The modules adapt to changing demands, but no single module directs the whole process. Is the agent an individual module, the coordinated system, the institution using it, or some combination of these?

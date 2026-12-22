@@ -1,0 +1,1 @@
+Humans and independent digital systems exchange the same greeting each morning. Some understand it as a meaningful custom; others repeat it because their scheduling software requires it. Under what conditions would repeated behavior become part of a shared culture rather than mere regularity?

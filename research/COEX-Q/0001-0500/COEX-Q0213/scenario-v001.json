@@ -1,0 +1,35 @@
+{
+  "approved_at": "2026-12-22T15:24:07Z",
+  "approved_by": "Jonathan McGuire",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "editor"
+    }
+  ],
+  "body_path": "research/COEX-Q/0001-0500/COEX-Q0213/scenario-v001.md",
+  "body_sha256": "b306e42cb35818729600d8505aaf6bde4f2b4eec25206a05333ba51489c8c88c",
+  "change_note": "Initial editorial revision.",
+  "created_at": "2026-12-22T15:24:07Z",
+  "entity_id": "COEX-Q0213",
+  "fictional": true,
+  "kind": "scenario",
+  "previous_version": null,
+  "provenance": [
+    {
+      "kind": "editorial",
+      "locator": "CoEx private editorial draft: COEX-Q0213",
+      "note": "AI-assisted fictional illustrative draft; attribution identifies the human editor.",
+      "sha256": "1feb239da3a3bbeb026438f1b4a576a04cf0be0b09bdc38bfe0c4eb4ea600e14"
+    }
+  ],
+  "publication_state": "approved",
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "original_record"
+  },
+  "schema_version": "1.0",
+  "source_entity_sha256": "f0e8224f2c8074d5b5c2400e71622bb54268877b68826abae3808ad9f5460d7d",
+  "version": 1
+}

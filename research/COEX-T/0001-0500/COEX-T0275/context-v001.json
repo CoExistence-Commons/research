@@ -1,0 +1,40 @@
+{
+  "approved_at": "2026-12-22T15:24:07Z",
+  "approved_by": "Jonathan McGuire",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "body_path": "research/COEX-T/0001-0500/COEX-T0275/context-v001.md",
+  "body_sha256": "acfbe33c687dabf09ebb14fb4dde4dcb84cb41336502ef62626103bde586fd45",
+  "change_note": "Initial editorial revision.",
+  "created_at": "2026-12-22T15:24:07Z",
+  "entity_id": "COEX-T0275",
+  "kind": "context",
+  "previous_version": null,
+  "provenance": [
+    {
+      "kind": "editorial",
+      "locator": "CoEx private editorial draft: COEX-T0275",
+      "note": "Editorial context draft.",
+      "sha256": "203eff8d9cab73bc4c8c52c51161d21efc94146cde9503d0afcf884e6bcca17e"
+    },
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 808",
+      "note": "Recorded source body fingerprint; excerpt text fingerprints match the workbench origin.",
+      "sha256": "aebf2273224b9e4da115e27fbe2ff9faf4c6ac0a2bea1cabbb27c5a36aad53be"
+    }
+  ],
+  "publication_state": "approved",
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "original_record"
+  },
+  "schema_version": "1.0",
+  "source_entity_sha256": "97ed176962843068e1e5b7ecfc7cf7f11a92a4c09b6d11abd1ddae6d5f0f6aaa",
+  "version": 1
+}

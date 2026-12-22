@@ -1,0 +1,1 @@
+A digital assistant cannot access a database because its permissions prohibit access. Another could technically access it but is bound by an agreement not to do so. A third lacks the required memory. In each case its conduct is limited, but are the rule, the obligation and the material limitation the same kind of constraint?

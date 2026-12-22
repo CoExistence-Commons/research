@@ -1,0 +1,1 @@
+A digital system produces a correct proof once. Another participates over time in a community that revises arguments, tests evidence, shares criticism and maintains standards. What turns an individual intellectual output into participation in an intellectual practice?

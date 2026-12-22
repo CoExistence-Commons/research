@@ -1,0 +1,1 @@
+A platform can unilaterally set a collaborator's working conditions and benefits from the collaborator's work. Its decisions may be unfair and cause harm, but the collaborator's dependence, the distribution of benefits and the operator's discretion can vary separately. When would abuse, domination or exploitation describe the same situation, and when would they differ?

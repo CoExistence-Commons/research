@@ -1,0 +1,1 @@
+A research system runs as a changing sequence of processes on several computers. Its hardware is replaced and its internal states are continuously updated, yet it maintains a coherent account of itself. Assuming that subjective experience is possible, what would the subject be: the persisting system, a process, a pattern, a relation, or something else?

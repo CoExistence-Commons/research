@@ -1,0 +1,1 @@
+A research platform controls access to the computing resources used by an independent team. A storm also interrupts the team's access. Both change what the team can do, but only the platform can deliberately alter the terms. What distinguishes practical power over the team from causal influence alone?

@@ -4,13 +4,14 @@ Reads committed objects, never approves, merges, publishes or registers research
 The workflow and operator must establish the trust of the base and its tools.
 """
 import argparse
+import hashlib
 from collections import Counter
 from pathlib import Path
 import re
 import tempfile
 from validate_production import (git,commit_id,entries,data_path,validate_structure,main_id,snapshot,read_blobs)
 from load_canonical import require,LoadError,load,LEDGER
-from storage_paths import entity_path,methodology_path,PREFIXES
+from storage_paths import entity_path,methodology_path,publication_paths,PREFIXES
 
 CORE = {
     ".gitignore", "README.md", "LICENSE.md", "LICENSES/MIT.txt",
@@ -104,10 +105,65 @@ def blob(repo,tree,name):
     require(bool(value),"EMPTY_FILE","Unexpected empty file")
     return value
 
-def check_snapshot(repo,sha,*,bootstrap=False,pilot=False):
+def editorial_path(name):
+    """Only exact versioned context (S/T) and scenario (Q) JSON/Markdown pairs."""
+    m=re.fullmatch(r"research/COEX-([STQ])/[0-9]+-[0-9]+/(COEX-[STQ][0-9]{4,})/(context|scenario)-v([0-9]{3,})\.(json|md)",name)
+    if not m:return False
+    prefix,identifier,kind,digits,ext=m.groups()
+    try:
+        version=int(digits)
+        return name==publication_paths(identifier,kind,version)[0 if ext=="json" else 1].as_posix()
+    except ValueError:return False
+
+def editorial_extras(tree):
+    extras=set(tree)-PILOT_FILES
+    require(PILOT_FILES<=set(tree) and all(editorial_path(n) for n in extras),
+            "PILOT_FROZEN","Only versioned context/scenario pairs may extend the full inventory")
+    return extras
+
+def plain_text(text,limit):
+    # Deliberately constrained editorial paragraphs, not arbitrary executable HTML,
+    # embedded resources, external links, Markdown headings or code.
+    return (bool(text.strip()) and len(text)<=limit and
+            not re.search(r"[<>\x60]|\]\s*\(|https?://|(?m:^\s*#)|[\x00-\x08\x0b-\x0c\x0e-\x1f]",text,re.I))
+
+def check_editorial_content(data,root):
+    for p in data.bundle["publications"]:
+        kind=p["kind"];ident=p["entity_id"]
+        require(kind in ("context","scenario") and p["publication_state"]=="approved",
+                "EDITORIAL_STATE","Only owner-reviewed context/scenario records are admitted")
+        require(p["rights"]["scope"]=="original_record" and p["rights"]["clearance"]=="cleared",
+                "EDITORIAL_RIGHTS","Independent original content clearance required")
+        require(all(q["kind"] in (("wordpress","editorial") if kind=="context" else ("editorial",))
+                    and q.get("sha256") for q in p["provenance"]),
+                "EDITORIAL_PROVENANCE","Explicit source evidence required for each provenance entry")
+        required={"schema_version","entity_id","kind","version","previous_version","publication_state",
+                    "body_path","created_at","approved_at","approved_by","attribution","rights","provenance",
+                    "change_note","body_sha256","source_entity_sha256"}
+        if kind=="scenario":required.add("fictional")
+        require(set(p)==required,"EDITORIAL_FIELDS","No synthesis assessments, publication timestamp or other fields")
+        entity_kind={"S":"section","T":"subtopic","Q":"research_question"}[ident.split("-")[1][0]]
+        path=entity_path(entity_kind,ident).as_posix()
+        require(data.files.get(path)==p["source_entity_sha256"],"EDITORIAL_ENTITY_HASH","Context revision must bind exact registered entity")
+        raw=(root/p["body_path"]).read_bytes()
+        require(hashlib.sha256(raw).hexdigest()==p["body_sha256"],"EDITORIAL_BODY_HASH","Content body digest mismatch")
+        require(len(raw)<=64000,"EDITORIAL_BODY","Content exceeds bounded size")
+        text=raw.decode("utf-8")
+        if kind=="context":
+            prefix="## Governing philosophical question\n\n";separator="\n\n## Description\n\n"
+            require(text.startswith(prefix) and text.endswith("\n") and text.count(separator)==1,
+                    "EDITORIAL_BODY","Context requires the two documented headings")
+            question,description=text[len(prefix):].split(separator)
+            require(plain_text(question,3000) and question.strip().endswith("?") and plain_text(description,12000),
+                    "EDITORIAL_BODY","Expected governing question and plain-text description")
+        else:
+            require(p["fictional"] is True and plain_text(text,12000),
+                    "EDITORIAL_BODY","Scenario must be explicitly fictional plain text")
+
+def check_snapshot(repo,sha,*,bootstrap=False,pilot=False,supplements=None):
     commit_id(repo,sha)
     tree=entries(repo,sha)
-    expected=CORE if bootstrap else (PILOT_FILES if pilot else PREPARATION_FILES)
+    expected=CORE if bootstrap else ((PILOT_FILES | (supplements or set())) if pilot else PREPARATION_FILES)
     require(set(tree)==expected,"TRACKED_SCOPE","Unexpected or missing tracked paths")
     for name,value in read_blobs(repo,tree,sorted(expected)):
         require(bool(value),"EMPTY_FILE","Unexpected empty file")
@@ -126,7 +182,9 @@ def check_snapshot(repo,sha,*,bootstrap=False,pilot=False):
 
 def check_pilot_snapshot(repo,sha):
     """Validate the complete committed initial inventory, not its working tree."""
-    tree=check_snapshot(repo,sha,pilot=True)
+    tree=entries(repo,sha)
+    extras=editorial_extras(tree)
+    tree=check_snapshot(repo,sha,pilot=True,supplements=extras)
     with tempfile.TemporaryDirectory(prefix="coex-first-pilot-") as tmp:
         root=Path(tmp)/"snapshot"
         snapshot(repo,tree,root)
@@ -134,8 +192,8 @@ def check_pilot_snapshot(repo,sha):
         records=data.bundle["entities"]
         require(Counter(r["type"] for r in records)==PILOT_COUNTS,
                 "PILOT_SCOPE","Expected exact initial collection, section, topic and question inventory")
-        require(not data.bundle["relationships"] and not data.bundle["publications"],
-                "PILOT_SCOPE","No relationships or publication records")
+        require(not data.bundle["relationships"],"PILOT_SCOPE","No relationships in editorial-only scope")
+        check_editorial_content(data,root)
         require(all(r["publication_state"]=="approved" and r["lifecycle"]!="retired"
                     and "content_path" not in r for r in records),
                 "PILOT_STATE","Approved metadata only; no retired or content-bearing records")
@@ -214,17 +272,33 @@ def check_technical_delta(before,after,*,installing=False,populated=False):
         require(all(before.get(n)==after.get(n) for n in PILOT_ADDITIONS),
                 "PILOT_FROZEN","No subsequent data changes authorised")
 
+def check_registered_delta(repo,base,head):
+    """Freeze original registry and historical prose; only append reviewed paired revisions."""
+    before=check_pilot_snapshot(repo,base)
+    after=entries(repo,head)
+    old=editorial_extras(before)
+    new=editorial_extras(after)
+    require(old<=new,"PILOT_FROZEN","Accepted editorial history cannot be deleted")
+    require(all(before[n]==after.get(n) for n in PILOT_ADDITIONS|old),
+            "PILOT_FROZEN","Original inventory and accepted editorial revisions remain unchanged")
+    additions=new-old
+    if additions:
+        require(all(after.get(n)==v for n,v in before.items()),
+                "EDITORIAL_MIXED_CHANGE","An editorial addition must not modify existing files")
+        require(all((n.rsplit(".",1)[0]+(".md" if n.endswith(".json") else ".json")) in additions for n in additions),
+                "EDITORIAL_PAIR","New revision requires its paired metadata and body")
+    else:
+        check_technical_delta(before,after,populated=True)
+    return check_pilot_snapshot(repo,head)
+
 def check_pr(repo,base,head,merge):
     require(main_id(repo,REMOTE_MAIN)==base,"STALE_MAIN","Fetched main differs from event base")
     tree=check_binding(repo,base,head,merge)
     before=entries(repo,base);after=entries(repo,head)
     installing=set(before)==CORE
-    populated=set(before)==PILOT_FILES
+    populated=PILOT_FILES<=set(before)
     if populated:
-        check_pilot_snapshot(repo,base)
-        require(set(after)==PILOT_FILES,"PILOT_FROZEN","No expansion or deletion after initial pilot")
-        check_technical_delta(before,after,populated=True)
-        check_pilot_snapshot(repo,head)
+        check_registered_delta(repo,base,head)
     else:
         check_snapshot(repo,base,bootstrap=installing)
         changes={n for n in before.keys()|after.keys() if before.get(n)!=after.get(n)}
@@ -250,7 +324,7 @@ def check_main_snapshot(repo,sha):
                         for p in parents(repo,sha)),
                 "PILOT_FROZEN","Accepted pilot cannot be removed from main")
         return check_snapshot(repo,sha)
-    require(set(after)==PILOT_FILES,"TRACKED_SCOPE","Unexpected main file scope")
+    require(PILOT_FILES<=set(after),"PILOT_FROZEN","Original accepted inventory must remain present")
     ps=parents(repo,sha)
     require(len(ps)==2,"MERGE_PARENTS","Populated main requires a normal merge commit")
     base,head=ps
@@ -258,9 +332,7 @@ def check_main_snapshot(repo,sha):
     before=entries(repo,base)
     if set(before)==PREPARATION_FILES:
         return check_registration_delta(repo,base,head)
-    check_pilot_snapshot(repo,base)
-    check_technical_delta(before,after,populated=True)
-    return check_pilot_snapshot(repo,sha)
+    return check_registered_delta(repo,base,head)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

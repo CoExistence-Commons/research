@@ -63,3 +63,60 @@ temporary local repositories. No actual research or allocated IDs are shipped
 by the technical overlay. This route authorises no publication, deployment,
 Discussion activation, unrelated intake or WordPress change. Only the separate
 owner-approved initial metadata registration is within scope.
+
+## Stage 5.3 — reviewed editorial context and illustrative scenario revisions
+
+This section supersedes the complete post-registration freeze only for **new,
+versioned context and scenario revision pairs**. All original 8,921 entity
+records, identity allocations, historical references, methodology, and existing
+approved editorial revisions remain byte-for-byte protected. No live research
+activation, Discussion mapping, question wording change, reparenting, removal,
+additional entity allocation, synthesis, deployment, or WordPress integration
+is enabled by this route.
+
+- The existing publication schema and bucket convention support two additional
+  kinds: `context` (registered section/subtopic only) and `scenario` (registered
+  question only). A revision is a JSON metadata/Markdown body pair in the existing
+  research hierarchy, e.g.
+  `research/COEX-S/0001-0500/COEX-S0001/context-v001.{json,md}` and
+  `research/COEX-Q/0001-0500/COEX-Q0001/scenario-v001.{json,md}`.
+  These are supplementary editorial records, not opening or synthesis records,
+  and do not replace the registered governing research question. The original
+  question can remain planned.
+- Context Markdown must contain exactly the two labels
+  `## Governing philosophical question` and `## Description`, separated from
+  their plain-text contents by blank lines. Scenarios contain bounded plain
+  text and must explicitly declare `fictional: true`. Plain-text fields do not
+  allow raw HTML, code, headings or external links. A future renderer must still
+  escape content; structural validation does not establish scholarly quality.
+- Both kinds require `publication_state: approved`, named attribution and
+  approver, approval timestamps, independently cleared original-record rights
+  under CC BY-NC-SA 4.0, and explicit fingerprinted provenance. The new mandatory
+  `body_sha256` binds the exact Markdown bytes, and `source_entity_sha256` binds
+  the exact existing canonical entity JSON. Context provenance is editorial
+  and/or WordPress with recorded fingerprints; scenarios use editorial
+  provenance and identify the hypothetical illustration. The validator does
+  not itself verify original authorship, the truth of assertions, scenario
+  neutrality, rights or consent.
+- New revisions are positive, contiguous within entity/kind, with exact
+  previous_version and canonical paired paths. A content PR may only add such
+  pairs. It cannot edit any pre-existing file, including earlier versions,
+  code, workflows, the original inventory, licences and methodology. Technical
+  PRs may continue to modify existing allowed technical files with all accepted
+  data (including the new revision pairs) preserved. A normal exact two-parent
+  merge, same-tree binding, up-to-date base and required Actions check are still
+  mandatory on PR and main.
+- **A public branch itself discloses content.** Before any real editorial pair
+  is pushed, the project owner must separately review and approve the exact
+  proposed data, including original source rights, appropriate attribution and
+  licence scope, and confirm the exact commit/tree for public Git registration.
+  The private workbench is not the canonical repository and its draft contents
+  are not owner-approved merely by being saved there. The required check tests
+  shape, scope and history; it cannot authenticate a self-declared owner
+  approval. Do not generate fictional approval evidence for live data.
+- The technical overlay itself includes no real editorial content, original
+  descriptions, scenarios, logo assets, private drafts or original exports.
+  Software/test changes follow the existing MIT software convention. New
+  actual editorial registration, site generator integration and public-site
+  deployment are separate decisions. No production renderer added here. Do not
+  publish a private draft overlay or use this route to migrate full analyses.

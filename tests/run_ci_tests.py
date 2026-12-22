@@ -1,6 +1,7 @@
 """Test native Actions preparation and initial full-inventory registration checks in fictional Git histories."""
 from copy import deepcopy
 import json
+import hashlib
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,7 +13,7 @@ sys.path.insert(0,str(ROOT/"scripts"))
 import check_repository as checker
 from check_repository import (CORE,PREPARATION_FILES,PILOT_ADDITIONS,PILOT_FILES,PILOT_GUIDANCE,
                               check_pr,check_binding,check_snapshot,check_main_snapshot,tree_id)
-from storage_paths import entity_path, PREFIXES
+from storage_paths import entity_path, publication_paths, PREFIXES
 from id_allocator import empty_ledger,plan_allocations
 from validate_production import validate_structure
 from load_canonical import LoadError
@@ -253,6 +254,84 @@ def remove_pilot(repo):
     for name in PILOT_ADDITIONS:(repo/name).unlink()
 after_registration("Whole-pilot rollback rejected even when preparation file count restored",
                    remove_pilot,code="PILOT_FROZEN",verify_main=True)
+# Fictional editorial records using distinct context and scenario revisions.
+# No actual research, approval, source data or draft workspace is included.
+def add_editorial(repo,ident="COEX-Q0001",kind="scenario",version=1,mutate=None,body_override=None):
+    group={"S":"section","T":"subtopic","Q":"research_question"}[ident.split("-")[1][0]]
+    entity=repo/entity_path(group,ident)
+    entity_hash=hashlib.sha256(entity.read_bytes()).hexdigest() if entity.exists() else "0"*64
+    meta,body=publication_paths(ident,kind,version)
+    text=("## Governing philosophical question\n\nWhat does this fictional context ask?\n\n## Description\n\nFictional introduction for validator tests only.\n"
+          if kind=="context" else "Fictional illustrative scenario for validator tests only.\n")
+    if body_override is not None:text=body_override
+    record={"schema_version":"1.0","entity_id":ident,"kind":kind,"version":version,
+            "previous_version":version-1 or None,"publication_state":"approved",
+            "body_path":body.as_posix(),"created_at":"2026-01-01T00:00:00Z","approved_at":"2026-01-01T01:00:00Z",
+            "approved_by":"FICTIONAL test reviewer","attribution":[{"name":"FICTIONAL test author","role":"author"}],
+            "rights":{"clearance":"cleared","license":"CC-BY-NC-SA-4.0","scope":"original_record"},
+            "provenance":[{"kind":"editorial","locator":"FICTIONAL-TEST:"+ident,"sha256":entity_hash}],
+            "change_note":"FICTIONAL test only","body_sha256":hashlib.sha256(text.encode()).hexdigest(),
+            "source_entity_sha256":entity_hash}
+    if kind=="scenario":record["fictional"]=True
+    if mutate:mutate(record)
+    put(repo,meta,record)
+    (repo/body).write_text(text,encoding="utf-8")
+    return meta,body
+
+after_registration("Independent reviewed context pair accepted",
+                   lambda r:add_editorial(r,"COEX-S0001","context"),verify_main=True)
+after_registration("Independent fictional scenario pair accepted",
+                   lambda r:add_editorial(r),verify_main=True)
+after_registration("Context and scenario batch accepted",
+                   lambda r:(add_editorial(r,"COEX-T0001","context"),add_editorial(r)),verify_main=True)
+after_registration("Scenario unknown ID blocked",lambda r:add_editorial(r,"COEX-Q9999"),"UNKNOWN_PUBLICATION_ENTITY")
+after_registration("Scenario non-fictional blocked",lambda r:add_editorial(r,mutate=lambda x:x.update(fictional=False)),"SCHEMA")
+after_registration("Scenario pending rights blocked",lambda r:add_editorial(r,mutate=lambda x:x["rights"].update(clearance="pending")),"SCHEMA")
+after_registration("Scenario metadata-only clearance blocked",lambda r:add_editorial(r,mutate=lambda x:x["rights"].update(scope="metadata_only")),"SCHEMA")
+after_registration("Published scenario blocked",lambda r:add_editorial(r,mutate=lambda x:x.update(publication_state="published")),"SCHEMA")
+after_registration("Scenario incorrect registered entity hash blocked",lambda r:add_editorial(r,mutate=lambda x:x.update(source_entity_sha256="0"*64)),"EDITORIAL_ENTITY_HASH")
+after_registration("Scenario incorrect body digest blocked",lambda r:add_editorial(r,mutate=lambda x:x.update(body_sha256="0"*64)),"EDITORIAL_BODY_HASH")
+after_registration("Scenario source without fingerprint blocked",lambda r:add_editorial(r,mutate=lambda x:x["provenance"][0].pop("sha256")),"EDITORIAL_PROVENANCE")
+after_registration("Scenario not an original editorial illustration blocked",lambda r:add_editorial(r,mutate=lambda x:x["provenance"][0].update(kind="external_reference")),"EDITORIAL_PROVENANCE")
+after_registration("Raw HTML in scenario blocked",lambda r:add_editorial(r,body_override="<script>FICTIONAL</script>\n"),"EDITORIAL_BODY")
+after_registration("Link in scenario blocked",lambda r:add_editorial(r,body_override="FICTIONAL [link](other)\n"),"EDITORIAL_BODY")
+after_registration("Context without two labelled sections blocked",lambda r:add_editorial(r,"COEX-T0001","context",body_override="FICTIONAL incomplete context\n"),"EDITORIAL_BODY")
+after_registration("Context lacking governing question blocked",lambda r:add_editorial(r,"COEX-T0001","context",body_override="## Governing philosophical question\n\nFICTIONAL statement.\n\n## Description\n\nFICTIONAL text.\n"),"EDITORIAL_BODY")
+after_registration("Orphaned metadata blocked",lambda r:(r/add_editorial(r)[1]).unlink(),"EDITORIAL_PAIR")
+after_registration("Orphaned body blocked",lambda r:(r/add_editorial(r)[0]).unlink(),"EDITORIAL_PAIR")
+after_registration("Version gap blocked",lambda r:add_editorial(r,version=2),"VERSION_GAP")
+after_registration("Editorial pair with unrelated code modification blocked",
+                   lambda r:(add_editorial(r),(r/"VALIDATION.md").write_text("FICTIONAL modification")),"EDITORIAL_MIXED_CHANGE")
+after_registration("Editorial pair with changed governing question blocked",
+                   lambda r:(add_editorial(r),patch(r,Q,lambda x:x.update(summary="FICTIONAL changed wording"))),"PILOT_FROZEN")
+after_registration("Editorial pair with opening or synthesis blocked",
+                   lambda r:(add_editorial(r),add_approved_prose(r)),"PILOT_FROZEN")
+after_registration("Malformed range path blocked",
+                   lambda r:(lambda paths:(r/paths[0]).rename((r/paths[0]).with_name("scenario-v0001.json")))(add_editorial(r)),"PILOT_FROZEN")
+
+with tempfile.TemporaryDirectory() as tmp:
+    r=Path(tmp)/"repo";_,_,a=accepted_pilot(r)
+    git(r,"switch","-c","editorial-first");m1,b1=add_editorial(r)
+    h=commit(r);m=merge(r,a,h);check("Initial scenario revision is valid",lambda:check_pr(r,a,h,m))
+    git(r,"switch","main");git(r,"merge","--no-ff","-m","FICTIONAL accepted scenario","editorial-first");a1=git(r,"rev-parse","main")
+    git(r,"update-ref","refs/remotes/origin/main",a1)
+    check("Accepted context and scenario main verifies from exact parents",lambda:check_main_snapshot(r,a1))
+    git(r,"switch","-c","editorial-second");add_editorial(r,version=2)
+    h=commit(r);m=merge(r,a1,h)
+    check("Second scenario revision can append without changing first",lambda:check_pr(r,a1,h,m))
+    check("Second scenario revision main verifies independently",lambda:check_main_snapshot(r,m))
+    (r/b1).write_text("FICTIONAL rewritten history\n");h=commit(r);m=merge(r,a1,h)
+    # Bind a single direct-child malicious proposal to the accepted first revision.
+    bad=git(r,"commit-tree",tree_id(r,h),"-p",a1,"-m","FICTIONAL alteration")
+    m=merge(r,a1,bad)
+    check("Earlier scenario body cannot be rewritten",lambda:check_pr(r,a1,bad,m),"PILOT_FROZEN")
+    git(r,"checkout","--detach",a1);(r/b1).unlink();(r/m1).unlink()
+    bad=commit(r);m=merge(r,a1,bad)
+    check("Accepted scenario pair cannot be deleted",lambda:check_pr(r,a1,bad,m),"PILOT_FROZEN")
+    git(r,"checkout","--detach",a1);(r/"VALIDATION.md").write_text("FICTIONAL follow-up technical update\n")
+    h=commit(r);m=merge(r,a1,h)
+    check("Technical update may preserve registered editorial history",lambda:check_pr(r,a1,h,m))
+
 def check_cli(repo,args,expected=None):
     cmd=[sys.executable,"-B",str(ROOT/"scripts/check_repository.py"),"--repo",str(repo),*args]
     result=subprocess.run(cmd,capture_output=True,text=True)
@@ -275,4 +354,15 @@ with tempfile.TemporaryDirectory() as tmp:
     git(repo,"merge","--no-ff","-m","FICTIONAL accepted pilot","candidate")
     accepted=git(repo,"rev-parse","HEAD")
     check("Native CLI validates full 8,972-file populated main checkout",lambda:check_cli(repo,["--snapshot",accepted]))
+    git(repo,"update-ref","refs/remotes/origin/main",accepted)
+    git(repo,"switch","-c","full-editorial-batch")
+    for prefix,total in (("S",17),("T",325),("Q",17)):
+        for n in range(1,total+1):
+            add_editorial(repo,f"COEX-{prefix}{n:04d}","scenario" if prefix=="Q" else "context")
+    head=commit(repo);tested=merge(repo,accepted,head)
+    assert len(git(repo,"ls-tree","-r","--name-only",head).splitlines())==8972+718
+    git(repo,"checkout","--detach",tested)
+    check("Native CLI accepts full-scale fictional 359-record editorial batch",lambda:check_cli(repo,["--base",accepted,"--head",head,"--merge",tested]))
+    check("Native CLI independently validates full 9,690-file editorial main",lambda:check_cli(repo,["--snapshot",tested]))
+
 print(f"{passed-prior}/{passed-prior} initial registration workflow cases passed.")

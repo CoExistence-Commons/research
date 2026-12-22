@@ -1,6 +1,6 @@
 {
   "source": "Stage 3 local scaffold derived from Stage 2 schema draft",
-  "status": "Stage 4.8.4 schema alignment candidate; local synthetic tests only",
+  "status": "Stage 5.3 narrow editorial context and scenario revision candidate",
   "baseline_schema_sha256": {
     "methodology.schema.json": "af9ae723d889fa5e49c2d2eda88d70f827f85198521dd3690446e2bfd8713979",
     "publication.schema.json": "ca2e15e9e50c1e8e5e9b8ed6cf7fcea6823d07d090bd321c67edaeb10c3f26bf",
@@ -9,7 +9,7 @@
   },
   "schema_sha256": {
     "methodology.schema.json": "ee87f531d6829466228b4141d8766871de6a7f1d2a996fad9ab93cc531caaa84",
-    "publication.schema.json": "948ff709d94e6f95b0b330d19a9e2b6107b7e6440ef406e6bec4810e69d4b3ac",
+    "publication.schema.json": "c40651b8be1fc0128994ed9679ad831b02828ae39d1723a40415db85172e84c6",
     "relationship.schema.json": "829ecaa01cca0e10f99fbe808c0bbf0b3d69c4321cb7b9e5cb84423c0326be26",
     "research-entity.schema.json": "49521050e17d34de07181ea12ee188548f4a789ecae546098a8169a1f71a00f9"
   }

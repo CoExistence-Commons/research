@@ -47,10 +47,12 @@ def publication_paths(identifier, kind, version):
     prefix, _ = id_parts(identifier)
     if prefix not in PREFIXES.values():
         raise ValueError('publication requires an entity ID')
-    if kind not in ('opening', 'synthesis', 'content'):
+    if kind not in ('opening', 'synthesis', 'content', 'context', 'scenario'):
         raise ValueError('invalid publication kind')
-    if kind in ('opening', 'synthesis') and prefix != 'Q':
-        raise ValueError('opening and synthesis require a question ID')
+    if kind in ('opening', 'synthesis', 'scenario') and prefix != 'Q':
+        raise ValueError('opening, synthesis and scenario require a question ID')
+    if kind == 'context' and prefix not in ('S', 'T'):
+        raise ValueError('context requires a section or subtopic ID')
     if type(version) is not int or version < 1:
         raise ValueError('version must be a positive integer')
     stem = LAYOUT['publication_path_template'].format(

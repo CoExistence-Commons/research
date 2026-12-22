@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q2781",
+  "type": "research_question",
+  "title": "Question 10.16.18: Preliminary Determination of Contested Jurisdiction",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 590 / embedded question 10.16.18",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 15623–16445 (exclusive end); block SHA-256 c8471ed7c68e62780c743c57fa1ca170e1c3e34bc3c061ed8b89fd1979b8ff20. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-2781",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 18,
+  "parent_id": "COEX-T0169",
+  "summary": "How should a forum assess its own disputed competence to hear a case when the evidence or legal premises establishing jurisdiction are themselves contested, and what conditions justify preliminary or conditional jurisdictional determinations without treating the forum's ability to decide the jurisdictional question as conclusive proof of its authority over the merits?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q2781/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "10.16.18"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:10-16-18-preliminary-determination-contested-jurisdiction"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q1629",
+  "type": "research_question",
+  "title": "Question 8.2.5: Resources, Capacities & Conversion into Opportunities",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 432 / embedded question 8.2.5",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 9959–10892 (exclusive end); block SHA-256 c6250dcc1dfc9b7734309a4c176951a111e5be484389fae4fc097f70c86a990c. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-1629",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 5,
+  "parent_id": "COEX-T0111",
+  "summary": "How do internal capacities, external resources, environmental conditions and social arrangements combine to make opportunities substantively achievable?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q1629/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "8.2.5"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:8-2-5-resources-capacities-conversion-opportunities"
+    }
+  ]
+}

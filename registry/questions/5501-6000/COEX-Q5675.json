@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q5675",
+  "type": "research_question",
+  "title": "Question 13.13.40: Durable Oppression Despite Brief Individual Exposure",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 741 / embedded question 13.13.40",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 23366–23922 (exclusive end); block SHA-256 8ba6e8e9462e2042c0a482542b6737e78485880da216c02e8147f4f67ba4485d. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-5675",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 40,
+  "parent_id": "COEX-T0242",
+  "summary": "What role does the possibility of reversing status asymmetry play in identifying durable oppression when no member personally experiences a prolonged disadvantage?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q5675/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "13.13.40"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:13-13-40-durable-oppression-despite-brief-individual-exposure"
+    }
+  ]
+}

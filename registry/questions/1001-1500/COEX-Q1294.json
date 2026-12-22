@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q1294",
+  "type": "research_question",
+  "title": "Question 6.13.20: Surviving Promises, Wills, Directives & Obligations Without a Living Promisee",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 391 / embedded question 6.13.20",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 62489–63972 (exclusive end); block SHA-256 97f1209926aa8e6fde8a6a527d10b48dba9691cac0a1eeb0e209029770f66b07. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-1294",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 20,
+  "parent_id": "COEX-T0092",
+  "summary": "Can obligations to respect earlier instructions, promises or projects persist when the original promisee or author is no longer alive, and to whom are those obligations owed?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q1294/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "6.13.20"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:6-13-20-surviving-promises-wills-directives-obligations-without-a-living-promisee"
+    }
+  ]
+}

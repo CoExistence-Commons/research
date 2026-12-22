@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q0868",
+  "type": "research_question",
+  "title": "Question 5.5.9: Narrative Identity versus Numerical Identity",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 338 / embedded question 5.5.9",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 23102–24446 (exclusive end); block SHA-256 d66384e441c6d3f0917a1995d975a35b1bdb01c1364dac97908ee4483d4a3946. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-868",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 8,
+  "parent_id": "COEX-T0066",
+  "summary": "Does continuity of autobiographical narrative constitute numerical personal identity, characterize an already persisting individual, or explain another form of psychological selfhood?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q0868/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "5.5.9"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:5-5-9-narrative-identity-versus-numerical-identity"
+    }
+  ]
+}

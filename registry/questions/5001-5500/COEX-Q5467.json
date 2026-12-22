@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q5467",
+  "type": "research_question",
+  "title": "Question 13.10.1: Entrusted Power Through Reasonable Reliance Without Explicit Promises",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 735 / embedded question 13.10.1",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 1728–2321 (exclusive end); block SHA-256 bb45ce23cede7413a0b22ea539b3a265e5fac162306ff3c8171169588788069c. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-5467",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 1,
+  "parent_id": "COEX-T0239",
+  "summary": "Can misuse of entrusted power occur when no explicit promise was made but a dependent party reasonably relied on a voluntarily assumed protective role?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q5467/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "13.10.1"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:13-10-1-entrusted-power-reasonable-reliance-without-explicit-promises"
+    }
+  ]
+}

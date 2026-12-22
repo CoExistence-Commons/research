@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q5894",
+  "type": "research_question",
+  "title": "Question 13.17.7: Changing Methods & the Identity of Abusive Campaigns",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 749 / embedded question 13.17.7",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 5160–5667 (exclusive end); block SHA-256 77ebe080a3c32af9f05025e5800f5fe45f45947dbd5c3d3c7fe57aabc945551a. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-5894",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 7,
+  "parent_id": "COEX-T0246",
+  "summary": "When does a change of method break the identity of an abusive campaign despite continuous targeting of the same interests?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q5894/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "13.17.7"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:13-17-7-changing-methods-identity-abusive-campaigns"
+    }
+  ]
+}

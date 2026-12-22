@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q3476",
+  "type": "research_question",
+  "title": "Question 11.14.11: Fiduciary Authority without Prior Beneficiary Authorization",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 642 / embedded question 11.14.11",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 7095–7675 (exclusive end); block SHA-256 010706d4ad7af4567a668897b1e6da5ad9e0c9887c819cf4b749586cf16ce027. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-3476",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 11,
+  "parent_id": "COEX-T0194",
+  "summary": "What can legitimate political authorization rest upon when the proposed beneficiary lacks any present ability to provide direct consent and has never appointed a delegate?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q3476/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "11.14.11"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:11-14-11-fiduciary-authority-without-prior-beneficiary-authorization"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q1120",
+  "type": "research_question",
+  "title": "Question 6.7.8: Contractual Obligations versus Independent Moral Promissory Duties",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 379 / embedded question 6.7.8",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 39464–40907 (exclusive end); block SHA-256 2fe74656d59f2c6a44569169516104c65fa291d8d6b5985b9b0083239c803e21. Embedded question in topic post; no individually verified WordPress question post or URL. Historical heading: Question 6.7.8: Contractual Obligations Versus Independent Moral Promissory Duties; embedded heading slug (unverified): 6-7-8-contractual-obligations-versus-independent-moral-promissory-duties."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-1120",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 8,
+  "parent_id": "COEX-T0086",
+  "summary": "What distinguishes a legally enforceable contractual obligation from the moral duty to honor a promise, and can either exist without the other?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q1120/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "6.7.8"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:6-7-8-contractual-obligations-versus-independent-moral-promissory-duties"
+    }
+  ]
+}

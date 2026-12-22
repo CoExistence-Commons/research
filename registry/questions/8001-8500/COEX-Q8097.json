@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q8097",
+  "type": "research_question",
+  "title": "Question 16.4.3: Attitude-Dependent & Subjective Grounds of Cultural Value",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 862 / embedded question 16.4.3",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 3222–3745 (exclusive end); block SHA-256 2f0646c3f5595444a0b88b7f9ee2a062b4170dd51a41110c4ac990b478ea7353. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-8097",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 3,
+  "parent_id": "COEX-T0301",
+  "summary": "Is cultural value constituted by the preferences, attitudes, experiences, commitments, or endorsements of valuing subjects?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q8097/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "16.4.3"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:16-4-3-attitude-dependent-subjective-grounds-cultural-value"
+    }
+  ]
+}

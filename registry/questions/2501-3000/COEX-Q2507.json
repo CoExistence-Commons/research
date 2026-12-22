@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q2507",
+  "type": "research_question",
+  "title": "Question 10.4.4: Non-Bijective Reference & Identifier Relations",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 566 / embedded question 10.4.4",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 3679–4423 (exclusive end); block SHA-256 888c799f83df8e37d2a88a84250e729caef2b9f8800bb0b3ca64b230874485b0. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-2507",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 4,
+  "parent_id": "COEX-T0157",
+  "summary": "How should adjudication handle cases in which one identifier, name, persona, registration, or interface may refer to several potential parties, or several such identifiers may refer to one procedurally relevant party, without treating the identifier-to-bearer relation as necessarily one-to-one?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q2507/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "10.4.4"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:10-4-4-non-bijective-reference-identifier-relations"
+    }
+  ]
+}

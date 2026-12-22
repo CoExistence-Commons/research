@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q2320",
+  "type": "research_question",
+  "title": "Question 9.17.1: Temporal Individuation of Evidential Claims",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 547 / embedded question 9.17.1",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 1495–2212 (exclusive end); block SHA-256 e1cdc40fb6c6dd98d309f2fdf4e261e2d328967275a675be34251536a44ac9b8. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-2320",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 1,
+  "parent_id": "COEX-T0148",
+  "summary": "What distinguishes evidence that a property, capacity, condition, or relation held at a particular time from evidence that it persisted across an interval or remains true at a later time, and what temporal scope must be assigned to the claim under examination?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q2320/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "9.17.1"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:9-17-1-temporal-individuation-evidential-claims"
+    }
+  ]
+}

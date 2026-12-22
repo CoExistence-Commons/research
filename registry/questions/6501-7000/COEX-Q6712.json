@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q6712",
+  "type": "research_question",
+  "title": "Question 14.15.8: Formal Compliance versus Substantive Repair",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 792 / embedded question 14.15.8",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 5929–6470 (exclusive end); block SHA-256 b8004f1919cba92a0835f8a8d986a01692ae56cc40cce8e27eae60690ba8fc70. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-6712",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 8,
+  "parent_id": "COEX-T0267",
+  "summary": "When does completing the prescribed act fail to achieve the substantive repair owed, and which standard should determine whether the remedial duty has been discharged?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q6712/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "14.15.8"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:14-15-8-formal-compliance-versus-substantive-repair"
+    }
+  ]
+}

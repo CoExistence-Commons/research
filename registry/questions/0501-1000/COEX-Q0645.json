@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q0645",
+  "type": "research_question",
+  "title": "Question 4.7.20: Domains, Degrees, Robustness & Comparability of Freedom & Control",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 311 / embedded question 4.7.20",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 32781–33756 (exclusive end); block SHA-256 e487af9403b82f0dd4a15b165594e123c0d969067491a277552fda9b74cb0819. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-645",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 20,
+  "parent_id": "COEX-T0053",
+  "summary": "Are freedom and control categorical, graded, multidimensional or context-dependent, and how should their extent be compared?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q0645/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "4.7.20"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:4-7-20-domains-degrees-robustness-comparability-of-freedom-control"
+    }
+  ]
+}

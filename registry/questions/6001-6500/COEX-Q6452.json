@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q6452",
+  "type": "research_question",
+  "title": "Question 14.6.26: Restitution Under Uncertain Numerical Subject Continuity",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 774 / embedded question 14.6.26",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 16012–16665 (exclusive end); block SHA-256 151c8ed24f1abdfd603cb3a0f8d123e7cd9fdde564ac8a69970b44df48a0f8a7. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-6452",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 26,
+  "parent_id": "COEX-T0258",
+  "summary": "What, if anything, counts as return of a protected interest when an artificial system, execution, memory state, or putative subject has been interrupted, copied, replaced, or reconstituted, and technical recovery may not restore the numerically same subject?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q6452/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "14.6.26"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:14-6-26-restitution-uncertain-numerical-subject-continuity"
+    }
+  ]
+}

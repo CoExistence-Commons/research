@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q3494",
+  "type": "research_question",
+  "title": "Question 11.14.29: Conditional Fiduciary Authority under Uncertain Subjecthood",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 642 / embedded question 11.14.29",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 17500–18146 (exclusive end); block SHA-256 f09cbf1a3aee8b26406d76363b12102c1027f57ec88d55c5038542e2e5248dc0. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-3494",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 29,
+  "parent_id": "COEX-T0194",
+  "summary": "When the very existence of a purported beneficiary as an experiencing or otherwise morally relevant subject is uncertain, what conditional fiduciary powers, if any, can be justified without presupposing that subjecthood is proved or disproved?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q3494/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "11.14.29"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:11-14-29-conditional-fiduciary-authority-uncertain-subjecthood"
+    }
+  ]
+}

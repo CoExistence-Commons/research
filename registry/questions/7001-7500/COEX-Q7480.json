@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q7480",
+  "type": "research_question",
+  "title": "Question 15.15.23: Revolving Doors & Future-Benefit Expectations",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 832 / embedded question 15.15.23",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 14700–15296 (exclusive end); block SHA-256 aa770b3ddea2b1eba2f45f5f68b51ce3f38df8e524d04d055860a20efbe70102. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-7480",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 23,
+  "parent_id": "COEX-T0287",
+  "summary": "How should constitutional conflict safeguards address anticipated employment, consultancy or career rewards without treating all cross-sector mobility as evidence of corrupt decision-making?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q7480/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "15.15.23"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:15-15-23-revolving-doors-future-benefit-expectations"
+    }
+  ]
+}

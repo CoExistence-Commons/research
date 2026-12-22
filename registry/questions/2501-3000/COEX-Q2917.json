@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q2917",
+  "type": "research_question",
+  "title": "Question 10.22.22: Audit Conclusions, Recursive Verification & Limits of Self-Certification",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 602 / embedded question 10.22.22",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 19209–20185 (exclusive end); block SHA-256 759776fee647e9a3b13152b33549b92e0892f96aca09e32988c02772f3c2d679. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-2917",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 22,
+  "parent_id": "COEX-T0175",
+  "summary": "What makes an institutional audit conclusion appropriately warranted and contestable when the records, audit criteria, verification tools, and oversight bodies may themselves depend upon the institution being assessed, and how should necessary limits on repeated auditing be justified without making either an apparently complete log or the institution's declaration of compliance conclusive proof of procedural correctness, substantive truth, or political legitimacy?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q2917/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "10.22.22"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:10-22-22-audit-conclusions-recursive-verification-limits-self-certification"
+    }
+  ]
+}

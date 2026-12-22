@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q2204",
+  "type": "research_question",
+  "title": "Question 9.11.6: Authenticity & Reflective Self-Governance",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 535 / embedded question 9.11.6",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 5255–5983 (exclusive end); block SHA-256 aadd281c27ee1782a0514c910bf294a41a13f14fdc73b369ba400fbd2eb6dffd. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-2204",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 6,
+  "parent_id": "COEX-T0142",
+  "summary": "What evidence supports attributing reflective self-governance, authentic preference formation, or endorsement of one's own motives, and how can investigators distinguish such autonomy from mere consistency, trained preference expression, or goal pursuit?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q2204/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "9.11.6"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:9-11-6-authenticity-reflective-self-governance"
+    }
+  ]
+}

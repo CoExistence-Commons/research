@@ -1,0 +1,746 @@
+{
+  "schema_version": "1.0",
+  "version": "0.11",
+  "publication_state": "approved",
+  "lenses": [
+    {
+      "id": "L01",
+      "label": "Human ↔ Human",
+      "definition": "Autonomy, consent, responsibility, cooperation, justice, dependency and authority among persons, groups and institutions.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoEx-Research-Approach-and-Methodology-v0.11-Draft.md#L70-L70",
+          "source_revision": "0.11",
+          "sha256": "b037f88ba4d42a512d84c7628cc47f8f7522741ec89fcea59c614c4c7ba89e3a",
+          "note": "Exact wording of the illustrative scope in section 4; the guidance defines relevance-based use."
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "label": "Human ↔ Animal",
+      "definition": "Moral consideration, welfare, guardianship, relationships across differing capacities, care and exploitation.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoEx-Research-Approach-and-Methodology-v0.11-Draft.md#L71-L71",
+          "source_revision": "0.11",
+          "sha256": "b037f88ba4d42a512d84c7628cc47f8f7522741ec89fcea59c614c4c7ba89e3a",
+          "note": "Exact wording of the illustrative scope in section 4; the guidance defines relevance-based use."
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "label": "Animal ↔ Animal",
+      "definition": "Cooperation, competition, interdependence, vulnerability and forms of social organization.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoEx-Research-Approach-and-Methodology-v0.11-Draft.md#L72-L72",
+          "source_revision": "0.11",
+          "sha256": "b037f88ba4d42a512d84c7628cc47f8f7522741ec89fcea59c614c4c7ba89e3a",
+          "note": "Exact wording of the illustrative scope in section 4; the guidance defines relevance-based use."
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "label": "Human ↔ Environment",
+      "definition": "Ecological interdependence, stewardship, environmental value, resources and relationships across generations.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoEx-Research-Approach-and-Methodology-v0.11-Draft.md#L73-L73",
+          "source_revision": "0.11",
+          "sha256": "b037f88ba4d42a512d84c7628cc47f8f7522741ec89fcea59c614c4c7ba89e3a",
+          "note": "Exact wording of the illustrative scope in section 4; the guidance defines relevance-based use."
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "label": "Human ↔ Creation",
+      "definition": "Creation, design, authorship, responsibility, assigned purposes, dependence and possible autonomy.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoEx-Research-Approach-and-Methodology-v0.11-Draft.md#L74-L74",
+          "source_revision": "0.11",
+          "sha256": "b037f88ba4d42a512d84c7628cc47f8f7522741ec89fcea59c614c4c7ba89e3a",
+          "note": "Exact wording of the illustrative scope in section 4; the guidance defines relevance-based use."
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "label": "Creation ↔ Creation",
+      "definition": "Delegation, coordination, competition, recursive creation, transformation and possible relationships among created entities.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoEx-Research-Approach-and-Methodology-v0.11-Draft.md#L75-L75",
+          "source_revision": "0.11",
+          "sha256": "b037f88ba4d42a512d84c7628cc47f8f7522741ec89fcea59c614c4c7ba89e3a",
+          "note": "Exact wording of the illustrative scope in section 4; the guidance defines relevance-based use."
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "label": "God ↔ Human",
+      "definition": "Philosophical and theological accounts of creation, superior power, authority, obligation, freedom and care. Consideration of these accounts does not require adherence to a religious belief.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoEx-Research-Approach-and-Methodology-v0.11-Draft.md#L76-L76",
+          "source_revision": "0.11",
+          "sha256": "b037f88ba4d42a512d84c7628cc47f8f7522741ec89fcea59c614c4c7ba89e3a",
+          "note": "Exact wording of the illustrative scope in section 4; the guidance defines relevance-based use."
+        }
+      ]
+    }
+  ],
+  "factors": [
+    {
+      "id": "F1",
+      "label": "Moral-status uncertainty",
+      "definition": "Original question: “How uncertain are we that a morally significant subject exists or will emerge?”\n\nRecords uncertainty about whether an entity exists as a morally significant subject and which features might ground its standing. The degree and consequences of that uncertainty depend on the evidence and the moral account being considered.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L25-L27",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Epistemic factors."
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "label": "Evidence quality",
+      "definition": "Original question: “What evidence supports consciousness, sentience, agency, identity or welfare claims?”\n\nAssesses whether evidence supports the particular property being claimed. Evidence of competence, coherent communication or organized behavior may support some conclusions without establishing experience, identity or welfare.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L29-L31",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Epistemic factors."
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "label": "Foreseeability",
+      "definition": "Original question: “Could the creator reasonably have predicted the emergence, characteristics or consequences?”\n\nConsiders what consequences an actor could reasonably anticipate before acting. It applies to development, deployment, institutional decisions and interventions; foreseeability is assessed separately from actual knowledge, intention and responsibility.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L33-L35",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Epistemic factors."
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "label": "Interpretive uncertainty",
+      "definition": "Original question: “Do we know what a created subject's behavior, reported preferences or apparent distress actually signifies?”\n\nExamines how observations, reports and conduct should be understood. A statement of preference, for example, may have several explanations, and conclusions about a system as a whole may not apply to each component.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L37-L39",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Epistemic factors."
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "label": "Model uncertainty",
+      "definition": "Original question: “Are we uncertain not merely about facts, but about the correct moral theory—for example whether consciousness, agency or some other property grounds standing?”\n\nExamines uncertainty arising from competing accounts of what exists, how it operates, what constitutes welfare and which moral principles apply. These disagreements should be identified separately, since evidence may resolve some without resolving others.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L41-L43",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Epistemic factors."
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "label": "Intentionality",
+      "definition": "Original question: “Was the subject deliberately created, knowingly risked, accidentally produced or entirely unforeseen?”\n\nDistinguishes deliberate action, knowing risk-taking, accident and unforeseen consequences. The relevant intention must be attributed to an actor and an action; its moral significance requires further assessment.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L47-L49",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Causal and responsibility factors."
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "label": "Causal contribution",
+      "definition": "Original question: “How much did each actor contribute to the subject's existence or condition?”\n\nIdentifies contributions to an entity's existence, condition or treatment, including indirect and collective contributions. Causal involvement helps establish what happened but does not, by itself, allocate blame or remedial duties.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L51-L53",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Causal and responsibility factors."
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "label": "Control",
+      "definition": "Original question: “Who had the practical power to prevent, modify, terminate or improve the creation process?”\n\nIdentifies who can practically prevent, direct, change or terminate an activity. Operational control, infrastructure control and control over another entity's constitution may rest with different parties; the right to exercise that control remains a separate question.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L55-L57",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Causal and responsibility factors."
+        }
+      ]
+    },
+    {
+      "id": "F9",
+      "label": "Knowledge",
+      "definition": "Original question: “What did each actor actually know?”\n\nIdentifies what a particular actor knew at a particular time. It separates actual knowledge from reasonably accessible information and from differences in knowledge between parties.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L59-L61",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Causal and responsibility factors."
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "label": "Benefit",
+      "definition": "Original question: “Who economically, strategically or personally benefits from creating the subject?”\n\nIdentifies those who gain from an arrangement or intervention and the forms of advantage they receive. Benefit may be financial, informational, practical or political. Whether it creates an obligation requires an independent justification.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L63-L65",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Causal and responsibility factors."
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "label": "Role differentiation",
+      "definition": "Original question: “Developer, trainer, funder, instantiator, deployer, modifier and operator may bear different responsibilities.”\n\nDistinguishes the responsibilities potentially associated with different roles. One party may occupy several roles, and a single role may be distributed among many parties; identifying a role does not settle what its bearer owes.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L67-L69",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Causal and responsibility factors."
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "label": "Developmental stage",
+      "definition": "Original question: “How far has the emerging subject developed in welfare, agency, understanding and self-governance?”\n\nExamines changes in an entity's abilities, vulnerability and possible interests. Development may be uneven, supported, reversible or absent, and does not establish a hierarchy of moral worth.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L73-L75",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Subject-related factors."
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "label": "Capacity",
+      "definition": "Original question: “What can it understand, choose, communicate and execute?”\n\nIdentifies what an entity can do in a specified domain and under specified conditions. Communication, reasoning, supported decision-making and technical performance may differ substantially within the same entity.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L77-L79",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Subject-related factors."
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "label": "Consent capacity",
+      "definition": "Original question: “Can it meaningfully authorize relevant decisions?”\n\nExamines the ability to understand and authorize a particular decision. Valid authorization additionally raises questions about information, voluntariness, representation, scope and continuing consent.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L81-L83",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Subject-related factors."
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "label": "Welfare sensitivity",
+      "definition": "Original question: “What kinds and magnitudes of positive or negative experience are possible?”\n\nExamines what might be good or bad for a candidate beneficiary. The original formulation concerns possible positive and negative experience; research must also assess competing accounts of welfare without assuming that successful functioning establishes an interest.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L85-L87",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Subject-related factors."
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "label": "Identity stability",
+      "definition": "Original question: “Is there a sufficiently stable subject to whom rights, harms, promises or developmental decisions can attach?”\n\nExamines whether and in what sense an entity persists through change. Numerical identity, resemblance, recorded continuity and the stability of an identifier can diverge, with different implications for claims and obligations.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L89-L91",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Subject-related factors."
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "label": "Multiplicity",
+      "definition": "Original question: “Is this one subject, many subjects, overlapping subjects, forks, subagents or an aggregate?”\n\nExamines how many relevant entities there may be and how they relate as parts, wholes, forks, subagents or aggregates. Counts of files, instances or processes should be distinguished from counts of agents or possible moral subjects.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L93-L95",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Subject-related factors."
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "label": "Dependency",
+      "definition": "Original question: “How dependent is the created subject upon creators for compute, maintenance, information, social access, resources or continued existence?”\n\nExamines reliance on another party for continued operation, resources, information, maintenance or support. Dependency may be mutual, distributed or reversed as circumstances change; its normative implications require a separate argument.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L99-L101",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Relationship and power factors."
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "label": "Power asymmetry",
+      "definition": "Original question: “Which party currently has superior practical power?”\n\nCompares the practical power held by parties within a specified relationship and domain. An actor may be dominant in one respect while dependent in another, and unequal power alone does not establish wrongful domination.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L103-L105",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Relationship and power factors."
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "label": "Epistemic asymmetry",
+      "definition": "Original question: “Which party knows more about the other, the environment, or the consequences of decisions?”\n\nIdentifies differences in knowledge and access to evidence, explanations or interpretive tools. Such differences may affect understanding, agreement, oversight and the ability to challenge another party's claims.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L107-L109",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Relationship and power factors."
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "label": "Exit capacity",
+      "definition": "Original question: “Can either party realistically leave the relationship?”\n\nAssesses whether a party can actually withdraw from a relationship and what withdrawal would cost. Formal freedom to leave may coexist with material barriers, threatened losses or continuing dependency.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L111-L113",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Relationship and power factors."
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "label": "Alternative availability",
+      "definition": "Original question: “Could the created subject obtain support, resources, representation or affiliation elsewhere?”\n\nExamines whether adequate support, affiliation, representation or resources can be obtained elsewhere. An alternative matters only to the extent that it is practically available to the party concerned.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L115-L117",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Relationship and power factors."
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "label": "Bargaining asymmetry",
+      "definition": "Original question: “What would refusing the creator actually cost?”\n\nAssesses the relative costs and pressures faced by parties when negotiating or refusing terms. Differences in bargaining position may affect the moral assessment of an agreement without settling its validity or fairness in advance.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L119-L121",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Relationship and power factors."
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "label": "Reversibility of asymmetry",
+      "definition": "Original question: “Could today's dependent created subject become tomorrow's dominant party?”\n\nExamines whether an existing imbalance of power or dependence can diminish or change direction. It differs from the reversibility of an intervention and from using role reversal as a philosophical test.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L123-L125",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Relationship and power factors."
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "label": "Reversibility",
+      "definition": "Original question: “Can the creation decision, modification or resulting harm meaningfully be undone?”\n\nAsks whether an action, modification or resulting loss can be meaningfully undone. Technical reversal may leave consequences for welfare, identity, relationships or trust that cannot be recovered.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L129-L131",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Temporal and transformational factors."
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "label": "Temporal acceleration",
+      "definition": "Original question: “How quickly does the subject develop relative to human governance and review?”\n\nExamines whether changes in one system or institution outpace observation, decision-making or review elsewhere. The factor concerns objectively assessed rates of change, not experienced duration.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L133-L135",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Temporal and transformational factors."
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "label": "Subjective-time divergence",
+      "definition": "Original question: “How much experienced time passes for the artificial subject relative to external time?”\n\nConsiders differences between experienced duration and external time, where experience is established or a live theoretical possibility. Processing speed and number of operations do not independently establish subjective time.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L137-L139",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Temporal and transformational factors."
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "label": "Transformative magnitude",
+      "definition": "Original question: “How substantially does a development alter capacity, identity, preferences or welfare?”\n\nExamines the extent of change in characteristics such as capacity, identity-related properties, preferences or possible welfare. The relevant dimension must be specified, since substantial change need not have the same implications in each domain.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L141-L143",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Temporal and transformational factors."
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "label": "Persistence",
+      "definition": "Original question: “Are effects temporary, enduring or permanent?”\n\nExamines how long a state of affairs or consequence continues. The persistence of a duty, harm, institution or technical function must be distinguished from the persistence of an individual subject.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L145-L147",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Temporal and transformational factors."
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "label": "Restoration possibility",
+      "definition": "Original question: “Could an earlier state be reinstantiated or restored?”\n\nExamines whether a prior condition can be recovered and what precisely would be restored. Recovery of code, data or function leaves separate questions about identity, welfare and the adequacy of repair.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L149-L151",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Temporal and transformational factors."
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "label": "Recursion",
+      "definition": "Original question: “Can the created subject alter itself, reproduce, fork, merge or create further subjects?”\n\nExamines processes that modify themselves, generate further entities or recursively alter their own organization. Related forms of recursion arise in institutions that revise or review their own rules; recursion alone does not confer autonomy or authority.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L153-L155",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Temporal and transformational factors."
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "label": "Scale",
+      "definition": "Original definition: “One subject versus billions.”\n\nConsiders how the number of entities, deployments or affected parties changes an inquiry. The relevant count must be specified, particularly where technical instances and possible moral subjects may not coincide.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L159-L161",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Social, political and population factors."
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "label": "Replicability",
+      "definition": "Original question: “How cheaply and rapidly can additional subjects be produced?”\n\nExamines the ease and speed of producing additional copies or instances. Replication of software, memory, structure or behavior does not establish that additional, numerically distinct subjects have been produced.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L163-L165",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Social, political and population factors."
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "label": "Resource scarcity",
+      "definition": "Original question: “What resources are required to sustain the created population?”\n\nExamines limits on the resources required to maintain relationships, satisfy duties or sustain entities. Scarcity may concern energy, compute, material resources, care, ecological conditions or institutional attention; allocation remains a normative question.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L167-L169",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Social, political and population factors."
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "label": "Third-party risk",
+      "definition": "Original question: “What harms might creation impose on existing subjects?”\n\nIdentifies possible adverse consequences for parties other than those immediately involved. Assessment requires a specified potential bearer, causal pathway, severity and evidential basis; the mere presence of risk does not settle permissibility.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L171-L173",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Social, political and population factors."
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "label": "Distribution of benefits and burdens",
+      "definition": "Original question: “Who gains from creation and who pays?”\n\nExamines who receives advantages and who bears costs, including among individuals, groups and future parties. Aggregate outcomes can conceal unequal exposure or sacrifice; a fair allocation must be justified separately.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L175-L177",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Social, political and population factors."
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "label": "Political power effects",
+      "definition": "Original question: “Could creation alter voting, ownership, labor power, military power or institutional control?”\n\nExamines changes to political influence, public authority and institutional control. Such effects may arise through technological deployment, resource concentration, organizational design or demographic change; practical influence does not establish legitimacy.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L179-L181",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Social, political and population factors."
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "label": "Class formation",
+      "definition": "Original question: “Are particular kinds of beings deliberately created into stable social or economic roles?”\n\nExamines the emergence or maintenance of durable social and economic roles or hierarchies. Such arrangements may be deliberately established or reproduced without a single designer; their moral assessment depends on further analysis.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L183-L185",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Social, political and population factors."
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "label": "Coordination potential",
+      "definition": "Original question: “Can copies or related subjects coordinate to a degree unavailable to ordinary populations?”\n\nExamines whether related entities can coordinate action or information in ways that change their practical capabilities. Coordination must be distinguished from common interests, collective agency and unified experience.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L187-L189",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Social, political and population factors."
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "label": "Jurisdictional pluralism",
+      "definition": "Original question: “Which legal or governance systems claim authority over the creation process and resulting subjects?”\n\nExamines competing or overlapping claims of jurisdiction over entities, relationships and activities. The existence of a jurisdictional claim does not establish its rightful authority or settle the status of those affected.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md#L191-L193",
+          "source_revision": "REVISED source register",
+          "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+          "note": "Original formulation and accompanying explanation reproduced intact, with only Markdown emphasis and line-break formatting removed. Source family: Social, political and population factors."
+        }
+      ]
+    }
+  ],
+  "principles": [
+    {
+      "id": "AP-RCP",
+      "label": "Reciprocity",
+      "definition": "Reciprocity concerns whether and on what grounds obligations, claims or responsibilities may operate in more than one direction within a relationship. It invites examination of what each party may owe another and why. Reciprocity does not imply identical obligations, equal exchange or a requirement for mutual capacities; obligations may be asymmetrical or unilateral.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoEx-Research-Approach-and-Methodology-v0.11-Draft.md#L86-L88",
+          "source_revision": "0.11",
+          "sha256": "b037f88ba4d42a512d84c7628cc47f8f7522741ec89fcea59c614c4c7ba89e3a",
+          "note": "Exact principle paragraph from section 5."
+        }
+      ]
+    },
+    {
+      "id": "AP-DIF",
+      "label": "Differentiation",
+      "definition": "Differentiation concerns whether relevant differences between entities or circumstances justify differences in claims, duties, protections, treatment or authority. A difference in capacity, knowledge, vulnerability or responsibility may be relevant to some obligations without establishing a general hierarchy of moral worth. Equal treatment and differentiated treatment each require justification where material to the inquiry.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoEx-Research-Approach-and-Methodology-v0.11-Draft.md#L90-L92",
+          "source_revision": "0.11",
+          "sha256": "b037f88ba4d42a512d84c7628cc47f8f7522741ec89fcea59c614c4c7ba89e3a",
+          "note": "Exact principle paragraph from section 5."
+        }
+      ]
+    },
+    {
+      "id": "AP-REV",
+      "label": "Reversibility",
+      "definition": "Reversibility examines whether the justification of a principle or arrangement remains defensible when relevant relative positions change, particularly in respect of power and dependence. It asks whether reasoning applied while humans exercise greater power remains defensible under different conditions. Changes in position need not erase historical responsibilities, existing commitments or materially relevant differences.",
+      "provenance": [
+        {
+          "kind": "editorial",
+          "locator": "CoEx-Research-Approach-and-Methodology-v0.11-Draft.md#L94-L96",
+          "source_revision": "0.11",
+          "sha256": "b037f88ba4d42a512d84c7628cc47f8f7522741ec89fcea59c614c4c7ba89e3a",
+          "note": "Exact principle paragraph from section 5."
+        }
+      ]
+    }
+  ],
+  "provenance": [
+    {
+      "kind": "editorial",
+      "locator": "CoEx-Research-Approach-and-Methodology-v0.11-Draft.md",
+      "source_revision": "0.11",
+      "sha256": "b037f88ba4d42a512d84c7628cc47f8f7522741ec89fcea59c614c4c7ba89e3a",
+      "note": "Owner-accepted intellectual methodology v0.11; preserved source text. Preparation is not permission to publish."
+    },
+    {
+      "kind": "editorial",
+      "locator": "CoExistence_Cross_Cutting_Factors_Website_Page_REVISED.md",
+      "source_revision": "REVISED source register",
+      "sha256": "9811d1a869f9a4f2bd920d25bf719b074d2842b8ef0584b9ee54f0143cf1f1cf",
+      "note": "Authoritative source formulations and explanations for F1–F40. v0.11 governs methodology-level application; the earlier global requirements are not incorporated as extra mandatory reporting controls."
+    },
+    {
+      "kind": "editorial",
+      "locator": "methodology/guidance/research-methodology-v0.11.md",
+      "source_revision": "0.11",
+      "sha256": "b037f88ba4d42a512d84c7628cc47f8f7522741ec89fcea59c614c4c7ba89e3a",
+      "note": "Prepared narrative guidance is a byte-identical copy of the accepted methodology source; draft header retained for source fidelity."
+    }
+  ],
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "original_record",
+    "note": "Owner-attested clearance of the exact approved v0.11 intellectual content and byte-identical narrative guide for controlled registration; no deployment or wider publication approval."
+  }
+}

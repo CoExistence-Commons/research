@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q0137",
+  "type": "research_question",
+  "title": "Question 1.13.6: Control & Preventability",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 175 / embedded question 1.13.6",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 18937–21235 (exclusive end); block SHA-256 0b970ad7a83744484efc8eacc6c037ca578618a4144ae9c611f6054284c88926. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-137",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 6,
+  "parent_id": "COEX-T0013",
+  "summary": "How much responsibility attaches to actors who had the practical ability to prevent, mitigate, or correct a creation-related harm?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q0137/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "1.13.6"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:1-13-6-control-preventability"
+    }
+  ]
+}

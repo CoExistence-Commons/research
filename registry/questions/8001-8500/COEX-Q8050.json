@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q8050",
+  "type": "research_question",
+  "title": "Question 15.25.53: Disputed Subjecthood in Rival Constitutional Replacement Processes",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 853 / embedded question 15.25.53",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 34129–34820 (exclusive end); block SHA-256 16041864f5299f8b6fb48f4f876bb73024dde2e57cf69aacb49ac6bbf24b266f. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-8050",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 53,
+  "parent_id": "COEX-T0297",
+  "summary": "When two proposed successor charters give incompatible provisional treatment to a possible subject with unsettled consciousness, welfare, agency, moral standing and legal status, what transitional coordination remains possible without settling those properties?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q8050/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "15.25.53"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:15-25-53-disputed-subjecthood-rival-constitutional-replacement-processes"
+    }
+  ]
+}

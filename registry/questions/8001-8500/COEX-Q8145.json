@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q8145",
+  "type": "research_question",
+  "title": "Question 16.8.2: Reflective Identification & Authentic Self-Expression",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 870 / embedded question 16.8.2",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 2297–2847 (exclusive end); block SHA-256 0a84c6400cdffe1c8ae140891b9a280fc44d7f66bb920623b254cb430b9d4ba2. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-8145",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 1,
+  "parent_id": "COEX-T0305",
+  "summary": "Must an authentic cultural expression reflect commitments, attitudes, or purposes with which the expressing person genuinely identifies?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q8145/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "16.8.2"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:16-8-2-reflective-identification-authentic-self-expression"
+    }
+  ]
+}

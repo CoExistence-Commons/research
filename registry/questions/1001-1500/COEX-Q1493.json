@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q1493",
+  "type": "research_question",
+  "title": "Question 7.9.15: Conditional Aggregation with Nested, Overlapping & Uncertain Welfare Bearers",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 415 / embedded question 7.9.15",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 22251–23502 (exclusive end); block SHA-256 6db77bafe3069a825d50f9ba37fe898f39bd0b5cd17ebc5fb16708b85001cb7a. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-1493",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 15,
+  "parent_id": "COEX-T0103",
+  "summary": "How can a risk distribution be represented when different credible theories identify different numbers or configurations of welfare subjects?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q1493/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "7.9.15"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:7-9-15-conditional-aggregation-with-nested-overlapping-uncertain-welfare-bearers"
+    }
+  ]
+}

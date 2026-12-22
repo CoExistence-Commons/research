@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q7671",
+  "type": "research_question",
+  "title": "Question 15.19.10: Procedural Thresholds Without Numerical Probabilities",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 841 / embedded question 15.19.10",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 7311–7930 (exclusive end); block SHA-256 a8cfbbfee03cf7e650a18908191cc58387bfd6854a7f7847d75e216a71e4da4b. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-7671",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 10,
+  "parent_id": "COEX-T0291",
+  "summary": "Must entry to a provisional pathway depend on a numerical likelihood of subjecthood, or can constitutionally reviewable reasons employ nonquantified evidence and stakes without pretending precision?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q7671/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "15.19.10"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:15-19-10-procedural-thresholds-without-numerical-probabilities"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q5017",
+  "type": "research_question",
+  "title": "Question 12.25.28: Option-Preserving Precautions Under Unknown Preferences",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 713 / embedded question 12.25.28",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 18187–18775 (exclusive end); block SHA-256 af3dbd6bacbc9fb48956bf5d483c5b23359e8784a7d7dc59edb642aba22d0f6e. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-5017",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 28,
+  "parent_id": "COEX-T0229",
+  "summary": "What would justify choosing a temporary option-preserving precaution over a substantively preferred outcome for a possible beneficiary whose own preferences are unknown?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q5017/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "12.25.28"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:12-25-28-option-preserving-precautions-unknown-preferences"
+    }
+  ]
+}

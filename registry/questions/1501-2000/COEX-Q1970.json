@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q1970",
+  "type": "research_question",
+  "title": "Question 8.20.2: Direct, Indirect & Serially Mediated Restrictive Pathways",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 468 / embedded question 8.20.2",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 2839–3622 (exclusive end); block SHA-256 0490358462e96e9aa71a1a5f9631347daaa87e2935dbf71e631b0cdea97f9305. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-1970",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 2,
+  "parent_id": "COEX-T0129",
+  "summary": "How can a restriction travel through intermediate actors, institutional permissions or technical dependencies before limiting the ultimate affected party?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q1970/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "8.20.2"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:8-20-2-direct-indirect-serially-mediated-restrictive-pathways"
+    }
+  ]
+}

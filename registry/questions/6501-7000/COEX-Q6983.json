@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q6983",
+  "type": "research_question",
+  "title": "Question 15.3.13: Constituency Inclusion versus Proxy Representation",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 808 / embedded question 15.3.13",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 9268–9888 (exclusive end); block SHA-256 f39c26fc5c6f704311d0b179cca1655923da2f94d6405cc1c42dfb3f8ea2e284. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-6983",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 13,
+  "parent_id": "COEX-T0275",
+  "summary": "When a member or affected party cannot participate directly, what is the conceptual distinction between including that party in the constituency and providing some person or institution to speak about its interests?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q6983/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "15.3.13"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:15-3-13-constituency-inclusion-versus-proxy-representation"
+    }
+  ]
+}

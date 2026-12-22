@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q2962",
+  "type": "research_question",
+  "title": "Question 10.25.1: Normative Legitimacy of Settlement rather than Adjudication",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 608 / embedded question 10.25.1",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 1580–2431 (exclusive end); block SHA-256 ab049fc7f900b48ed0f54a246e047115dbf131a3db5f4853cc3269e60454e840. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-2962",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 1,
+  "parent_id": "COEX-T0178",
+  "summary": "What makes negotiated compromise, waiver, or non-adjudicative resolution a procedurally legitimate alternative to a merits determination, and how should participant autonomy, reciprocal accommodation, legal certainty, resource savings, accountability, and the protection of vulnerable interests be reconciled without assuming either that every settlement is just or that only adjudication can legitimately resolve a dispute?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q2962/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "10.25.1"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:10-25-1-normative-legitimacy-settlement-rather-adjudication"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q0062",
+  "type": "research_question",
+  "title": "Question 1.7.3: The Metric of a Better Possible Life",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 163 / embedded question 1.7.3",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 16733–18317 (exclusive end); block SHA-256 1443fd2953237fa2a1e99ecf365117a2d2cb12523794e7619956098fbc54ef44. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-62",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 3,
+  "parent_id": "COEX-T0007",
+  "summary": "What makes one possible subject's expected life “better” than another's—welfare, capabilities, autonomy, opportunity, preference satisfaction, objective goods, or something else?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q0062/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "1.7.3"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:1-7-3-metric-of-a-better-possible-life"
+    }
+  ]
+}

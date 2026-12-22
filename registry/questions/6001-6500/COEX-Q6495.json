@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q6495",
+  "type": "research_question",
+  "title": "Question 14.8.11: Supported Decision-Making versus Substituted Judgment",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 778 / embedded question 14.8.11",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 7901–8517 (exclusive end); block SHA-256 9bf73eb3ffc2e31f6a63d1942d456a5fdfbe978ad0208aaa5b7ec17a87f53065. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-6495",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 11,
+  "parent_id": "COEX-T0260",
+  "summary": "When is supported decision-making a rehabilitative aid rather than a substitution of the supporter’s preferences for the claimant’s, and what standards preserve contestability and control by the beneficiary?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q6495/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "14.8.11"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:14-8-11-supported-decision-making-versus-substituted-judgment"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q2512",
+  "type": "research_question",
+  "title": "Question 10.4.9: Temporal Procedural Identity versus Numerical Persistence",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 566 / embedded question 10.4.9",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 7350–8080 (exclusive end); block SHA-256 cd16afa2ebd264338698a0371f4fbdf1d36a2e0ebdecd4a57aa973c6d6dda445. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-2512",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 9,
+  "parent_id": "COEX-T0157",
+  "summary": "What makes a party of record procedurally continuous across different times or stages of a proceeding, and how can such continuity be distinguished from numerical identity of a subject, persistence of a legal unit, and continuity of a technical process?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q2512/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "10.4.9"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:10-4-9-temporal-procedural-identity-versus-numerical-persistence"
+    }
+  ]
+}

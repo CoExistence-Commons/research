@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q2748",
+  "type": "research_question",
+  "title": "Question 10.15.7: Prior Institutional Roles & Repeated Involvement",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 588 / embedded question 10.15.7",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 6122–6911 (exclusive end); block SHA-256 892518a80b61b7c697ac55e71de86d952ac89f676f8cc618492b1c99c3474766. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-2748",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 7,
+  "parent_id": "COEX-T0168",
+  "summary": "When does an adjudicator's earlier participation as investigator, adviser, advocate, witness, administrator, expert selector, preliminary decision-maker, or institutional defender create an unacceptable conflict with later adjudication, and when may role continuity be justified without assuming that every prior involvement establishes bias?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q2748/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "10.15.7"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:10-15-7-prior-institutional-roles-repeated-involvement"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q7660",
+  "type": "research_question",
+  "title": "Question 15.18.51: Persistence of Obligations Through Jurisdictional Change",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 839 / embedded question 15.18.51",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 30877–31510 (exclusive end); block SHA-256 0a55fef9ee449a52aa1d1f8f8a06fd9651455ac950308fbef5ca283a6a1d05c4. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-7660",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 51,
+  "parent_id": "COEX-T0290",
+  "summary": "When a boundary, affiliation or competence allocation changes, how can the continued applicability of prior commitments be posed without assuming either automatic extinction or immutable successor liability?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q7660/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "15.18.51"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:15-18-51-persistence-obligations-jurisdictional-change"
+    }
+  ]
+}

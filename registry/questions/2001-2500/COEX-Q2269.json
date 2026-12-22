@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q2269",
+  "type": "research_question",
+  "title": "Question 9.14.9: Mechanistic Intervention & Causal Validation",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 541 / embedded question 9.14.9",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 7392–8162 (exclusive end); block SHA-256 7d2472ad6270f0be29b58e82db88c0ef2cabcc9be6ed598b681ae3769479ec7b. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-2269",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 9,
+  "parent_id": "COEX-T0145",
+  "summary": "What can targeted internal interventions, component ablations, activation substitutions, or other perturbation-based investigations establish about causal roles within a system, and what limitations or artifacts constrain the resulting mechanistic inference?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q2269/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "9.14.9"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:9-14-9-mechanistic-intervention-causal-validation"
+    }
+  ]
+}

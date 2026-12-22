@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q8262",
+  "type": "research_question",
+  "title": "Question 17.2.5: The Constitution of Understanding",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 887 / embedded question 17.2.5",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 3280–3757 (exclusive end); block SHA-256 6a5f0f99a7a8eedfe2edd5b7b4294e814d6b5160b82df7b616c8664cb23da0ff. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-8262",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 4,
+  "parent_id": "COEX-T0313",
+  "summary": "What constitutes understanding as distinct from possessing information or successfully performing intellectual tasks?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q8262/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "17.2.5"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:17-2-5-constitution-of-understanding"
+    }
+  ]
+}

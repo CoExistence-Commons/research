@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q5888",
+  "type": "research_question",
+  "title": "Question 13.17.1: Temporal Unity of Domination Without a Continuous Controller",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 749 / embedded question 13.17.1",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 1830–2374 (exclusive end); block SHA-256 652d055a8c07e95f1ca68f9476956831af6f193c7f00571590af114eb5bd091e. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-5888",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 1,
+  "parent_id": "COEX-T0246",
+  "summary": "Can temporally separated acts form one episode of domination when no shared decision, explicit plan, or continuous controller connects them?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q5888/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "13.17.1"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:13-17-1-temporal-unity-domination-without-continuous-controller"
+    }
+  ]
+}

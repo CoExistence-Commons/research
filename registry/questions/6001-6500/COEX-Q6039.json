@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q6039",
+  "type": "research_question",
+  "title": "Question 13.19.37: Implementation Discretion Without Rulemaking Authority",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 753 / embedded question 13.19.37",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 19946–20508 (exclusive end); block SHA-256 716acac53570e3037203c4208f45553f4f5078ba15cd4f26914ef79d504e9961. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-6039",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 35,
+  "parent_id": "COEX-T0248",
+  "summary": "Can an agent knowingly preserve an abusive practice while lacking authority to change its formal rules yet retaining discretion over how they are applied?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q6039/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "13.19.37"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:13-19-37-implementation-discretion-without-rulemaking-authority"
+    }
+  ]
+}

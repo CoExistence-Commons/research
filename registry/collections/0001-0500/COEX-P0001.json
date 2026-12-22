@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-P0001",
+  "type": "collection",
+  "title": "CoExistence Commons",
+  "lifecycle": "active",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 22",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Historical collection directory title, post identity and captured URL; source page body excluded."
+    },
+    {
+      "kind": "editorial",
+      "locator": "CoEx-Architecture-Githubv1.0.md#governing-philosophical-question",
+      "sha256": "0f221f8577c1ed28bbd0de4d3a1bc828d1e02e3bbb8b98d5ad09065492e8cee3",
+      "note": "Owner-approved concise collection purpose derived from agreed architecture."
+    }
+  ],
+  "order": 1,
+  "legacy_refs": [
+    {
+      "system": "wordpress",
+      "kind": "post_id",
+      "value": "22"
+    },
+    {
+      "system": "wordpress",
+      "kind": "url",
+      "value": "https://aurra.org/coex-papers/"
+    },
+    {
+      "system": "wordpress",
+      "kind": "other",
+      "value": "post_name:coex-papers"
+    }
+  ],
+  "summary": "Philosophical research into how humanity and artificial intelligence should coexist."
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q2316",
+  "type": "research_question",
+  "title": "Question 9.16.18: Adaptive Observation Policies & Endogenous Sampling",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 545 / embedded question 9.16.18",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 14151–14888 (exclusive end); block SHA-256 80c4b4d61514acc8e74742d7b058fe94fe7938c672d434dc9168c0621ca91804. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-2316",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 18,
+  "parent_id": "COEX-T0147",
+  "summary": "When the timing, intensity, or selection of further measurements depends on earlier observations, how can investigators identify the effect of the adaptive observation policy itself and distinguish genuine changes in the target from changes in who, when, and what is measured?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q2316/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "9.16.18"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:9-16-18-adaptive-observation-policies-endogenous-sampling"
+    }
+  ]
+}

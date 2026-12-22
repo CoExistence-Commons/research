@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q1056",
+  "type": "research_question",
+  "title": "Question 6.4.15: Overlapping, Nested & Hybrid Candidates for Right-Holding",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 373 / embedded question 6.4.15",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 39392–40943 (exclusive end); block SHA-256 1e1f7e245f09605104d6f13c837f8910729674e3c1030c7287b49a640485791c. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-1056",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 15,
+  "parent_id": "COEX-T0083",
+  "summary": "Can overlapping, nested or hybrid systems simultaneously contain several possible right-holders, and what prevents the unjustified transfer of rights between parts, wholes and institutional participants?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q1056/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "6.4.15"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:6-4-15-overlapping-nested-hybrid-candidates-for-right-holding"
+    }
+  ]
+}

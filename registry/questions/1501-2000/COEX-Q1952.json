@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q1952",
+  "type": "research_question",
+  "title": "Question 8.19.6: Exercised Interference versus Latent Discretionary Power",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 466 / embedded question 8.19.6",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 6078–6863 (exclusive end); block SHA-256 90b50ab7874b09dac37cd2f8d30ae9489a879a34772bd4e3d519599df287778e. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-1952",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 6,
+  "parent_id": "COEX-T0128",
+  "summary": "Can a restrictive arrangement be morally objectionable because another actor possesses unchecked power to interfere, even if that power is rarely exercised?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q1952/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "8.19.6"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:8-19-6-exercised-interference-versus-latent-discretionary-power"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q3807",
+  "type": "research_question",
+  "title": "Question 11.21.23: Transferability of Personally Granted Authority",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 656 / embedded question 11.21.23",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 13055–13588 (exclusive end); block SHA-256 e6ab3b34261f5119d2469ab395cb34d89b7c5a36b5e7b01c1e2cea4dc109ee28. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-3807",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 22,
+  "parent_id": "COEX-T0201",
+  "summary": "Can an authority granted specifically to a particular person or entity pass to a successor who has equivalent capacities but is not that original bearer?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q3807/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "11.21.23"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:11-21-23-transferability-personally-granted-authority"
+    }
+  ]
+}

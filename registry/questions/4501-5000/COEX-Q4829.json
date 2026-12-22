@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q4829",
+  "type": "research_question",
+  "title": "Question 12.20.20: Iterative Reassignment of Prevention Duties",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 703 / embedded question 12.20.20",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 11414–11944 (exclusive end); block SHA-256 2a20d1fae8eabb0e990aa345f0cdfe336e953a49a96e0583642ef4604ed15a8e. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-4829",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 19,
+  "parent_id": "COEX-T0224",
+  "summary": "What justifies revising the bearer of a prevention duty at each iteration rather than fixing responsibility permanently at initial deployment?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q4829/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "12.20.20"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:12-20-20-iterative-reassignment-prevention-duties"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q6986",
+  "type": "research_question",
+  "title": "Question 15.3.16: Residence, Citizenship & Constitutional Attachment",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 808 / embedded question 15.3.16",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 11219–11847 (exclusive end); block SHA-256 626ee475b3e9d40c82d97e3efd188525db651261c556a038300ffc817376535e. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-6986",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 16,
+  "parent_id": "COEX-T0275",
+  "summary": "When long-term residents, mobile workers, visiting parties, and absent citizens have different connections to an order, which constitutional memberships are even being compared before the merits of particular admissions rules are judged?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q6986/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "15.3.16"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:15-3-16-residence-citizenship-constitutional-attachment"
+    }
+  ]
+}

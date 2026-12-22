@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q3768",
+  "type": "research_question",
+  "title": "Question 11.20.30: Individual Objections & Collective Coordination Duties",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 654 / embedded question 11.20.30",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 18254–18845 (exclusive end); block SHA-256 382e747f7e02a15c6ab91fcda8e07b0b788f478af10794f2248770cbac4e58a0. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-3768",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 30,
+  "parent_id": "COEX-T0200",
+  "summary": "Can a rule be individually objectionable yet generate a duty to maintain coordinated compliance because widespread refusal would undermine protection or fair cooperation?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q3768/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "11.20.30"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:11-20-30-individual-objections-collective-coordination-duties"
+    }
+  ]
+}

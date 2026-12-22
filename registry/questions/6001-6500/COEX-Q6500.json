@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q6500",
+  "type": "research_question",
+  "title": "Question 14.8.16: Peer Support & Relational Scaffolding",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 778 / embedded question 14.8.16",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 10786–11345 (exclusive end); block SHA-256 e28fa1f22fef4d89b9fab8c791d1aec9991e2bcbbb871cfa1686db09bf3bb000. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-6500",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 16,
+  "parent_id": "COEX-T0260",
+  "summary": "Under what conditions can peer support, trusted relationships, and community participation rebuild agency without making restored interpersonal trust, social conformity, or reconciliation obligatory?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q6500/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "14.8.16"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:14-8-16-peer-support-relational-scaffolding"
+    }
+  ]
+}

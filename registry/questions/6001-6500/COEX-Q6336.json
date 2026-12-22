@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q6336",
+  "type": "research_question",
+  "title": "Question 14.2.1: Conceptual Distinctions Between Injury, Infringement, Loss & Risk",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 766 / embedded question 14.2.1",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 1846–2448 (exclusive end); block SHA-256 1f179c2a7bd17fa1fe8b22e77a3bf41da8fa8a1b34b8ad31d588dfa5362e56f7. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-6336",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 1,
+  "parent_id": "COEX-T0254",
+  "summary": "What distinguishes an injury, a rights infringement, a loss, a setback to an interest, and an exposure to risk for remedial analysis, and under what conditions can any occur without the others?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q6336/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "14.2.1"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:14-2-1-conceptual-distinctions-injury-infringement-loss-risk"
+    }
+  ]
+}

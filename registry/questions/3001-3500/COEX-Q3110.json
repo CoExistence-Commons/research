@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q3110",
+  "type": "research_question",
+  "title": "Question 11.4.14: Justified Rejection of Objections",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 622 / embedded question 11.4.14",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 9663–10268 (exclusive end); block SHA-256 37f7f8d967be10028ec12664220a576bb3cf1e1b2976fcb702bb17bd08749ca6. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-3110",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 14,
+  "parent_id": "COEX-T0184",
+  "summary": "When, if ever, can political authority discount an objection as epistemically or morally unreasonable, and how does it distinguish an unanswerable objection from an objection it merely lacks the resources or willingness to answer?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q3110/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "11.4.14"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:11-4-14-justified-rejection-objections"
+    }
+  ]
+}

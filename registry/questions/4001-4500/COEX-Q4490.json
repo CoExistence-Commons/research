@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q4490",
+  "type": "research_question",
+  "title": "Question 12.12.46: Cooperative Fair Play Without Comprehension or Reciprocal Agency",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 687 / embedded question 12.12.46",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 25265–25852 (exclusive end); block SHA-256 e9e34bb4a0db56c57cd02a5b5fe13f91bd88284d9df2d47019bceea81fe666de. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-4490",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 46,
+  "parent_id": "COEX-T0216",
+  "summary": "Does cooperative fair play extend to beneficiaries who are unable to understand the practice without treating their inability as consent or reciprocal agency?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q4490/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "12.12.46"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:12-12-46-cooperative-fair-play-without-comprehension-reciprocal-agency"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q1939",
+  "type": "research_question",
+  "title": "Question 8.18.17: Preventing Existence versus Harming or Destroying an Existing Subject",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 464 / embedded question 8.18.17",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 14790–15596 (exclusive end); block SHA-256 c59bcb62a488625d44235b28a7845a7cb64c3f65c5e8075cebc780d2b2a8900f. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-1939",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 17,
+  "parent_id": "COEX-T0127",
+  "summary": "Is there a moral difference between preventing a possible welfare subject from coming into existence and bringing the existence of an already existing subject to an end?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q1939/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "8.18.17"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:8-18-17-preventing-existence-versus-harming-destroying-existing-subject"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q8183",
+  "type": "research_question",
+  "title": "Question 16.10.15: Embodiment, Place, Materiality & Artificially Mediated Ritual Presence",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 874 / embedded question 16.10.15",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 9829–10459 (exclusive end); block SHA-256 bdc6550c7ae8d432e711e16786951fd101e613a5a966534c67d075ccf899e4f9. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-8183",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 14,
+  "parent_id": "COEX-T0307",
+  "summary": "When do bodily presence, material objects, spatial location, timing, and physical performance constitute a rite, and what follows for digital, remote, or artificially mediated observance?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q8183/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "16.10.15"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:16-10-15-embodiment-place-materiality-artificially-mediated-ritual-presence"
+    }
+  ]
+}

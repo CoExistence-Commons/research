@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q4284",
+  "type": "research_question",
+  "title": "Question 12.8.17: Divided Loyalties & Separate Care Arrangements",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 679 / embedded question 12.8.17",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 9842–10379 (exclusive end); block SHA-256 dbda0b7a0024449806b1f8872fdfafe1ff72bf74c93767759c738027acac4a41. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-4284",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 17,
+  "parent_id": "COEX-T0212",
+  "summary": "When are divided loyalties between multiple beneficiaries compatible with one caretaker role, and when do they require separate support arrangements?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q4284/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "12.8.17"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:12-8-17-divided-loyalties-separate-care-arrangements"
+    }
+  ]
+}

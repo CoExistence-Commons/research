@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q1052",
+  "type": "research_question",
+  "title": "Question 6.4.11: Nonhuman Animals & the Eligibility for Moral Rights",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 373 / embedded question 6.4.11",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 33226–34725 (exclusive end); block SHA-256 9d88bfa8b47bd4421bcb3dc11786e1dc54886c5ea4bf71ab1b1ae30165aa1fef. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-1052",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 11,
+  "parent_id": "COEX-T0083",
+  "summary": "Can nonhuman animals hold particular moral rights, and must their right-holding be grounded in welfare, sentience, agency, species membership, relationships or some other property?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q1052/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "6.4.11"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:6-4-11-nonhuman-animals-eligibility-for-moral-rights"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q0942",
+  "type": "research_question",
+  "title": "Question 5.14.7: Counting Continuants versus Counting Stages, Processes & Bearers",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 356 / embedded question 5.14.7",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 26966–28923 (exclusive end); block SHA-256 8a57bf3ef4ed3cbd07a78e3e1577f7bcd9b59f233f55da15073f89f7b0beb399. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-942",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 7,
+  "parent_id": "COEX-T0075",
+  "summary": "Which entities should be counted when several continuants share stages, material or realizing processes, and why might different legitimate counting questions yield different numbers?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q0942/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "5.14.7"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:5-14-7-counting-continuants-versus-counting-stages-processes-bearers"
+    }
+  ]
+}

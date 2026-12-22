@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q1559",
+  "type": "research_question",
+  "title": "Question 7.13.10: Adversarial Search, Vulnerability Discovery & Targeted Exploitation",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 423 / embedded question 7.13.10",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 15097–16180 (exclusive end); block SHA-256 eb4846e80d4f3569cf03d19f6c2f5736b49fd0df5fe4bdc72c7da10b0b0b8f3b. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-1559",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 10,
+  "parent_id": "COEX-T0107",
+  "summary": "How does an opponent's ability to search for weaknesses alter a risk compared with ordinary random failure?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q1559/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "7.13.10"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:7-13-10-adversarial-search-vulnerability-discovery-targeted-exploitation"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q7111",
+  "type": "research_question",
+  "title": "Question 15.7.2: Concentrated versus Distributed Constitutional Review",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 816 / embedded question 15.7.2",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 2593–3200 (exclusive end); block SHA-256 a9d895cc9b9feacac44f81dec981fa634cbd4f9d5d3c3af86c1dcf27c27c1b71. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-7111",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 2,
+  "parent_id": "COEX-T0279",
+  "summary": "Must constitutional review competence be concentrated in a specialized body, or can it be distributed among several institutions without losing the ability to identify and contest constitutional error?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q7111/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "15.7.2"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:15-7-2-concentrated-versus-distributed-constitutional-review"
+    }
+  ]
+}

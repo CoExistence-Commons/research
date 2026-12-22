@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q1154",
+  "type": "research_question",
+  "title": "Question 6.8.15: Multiple Levels of Duty-Bearing & Non-Exhaustive Attribution",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 381 / embedded question 6.8.15",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 43493–44893 (exclusive end); block SHA-256 a1f422f320a42421374cf168422696b24808f6f1780b3ee53f138fa4c42991b4. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-1154",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 15,
+  "parent_id": "COEX-T0087",
+  "summary": "Can an institution, its officers, its contractors and other participants each bear distinct duties relating to the same activity without those duties being identical or mutually exclusive?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q1154/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "6.8.15"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:6-8-15-multiple-levels-of-duty-bearing-non-exhaustive-attribution"
+    }
+  ]
+}

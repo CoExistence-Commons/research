@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-T0262",
+  "type": "subtopic",
+  "title": "Topic 14.10: Acknowledgement, Truth, Apology & Expressive Satisfaction",
+  "lifecycle": "active",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 782",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Verified historical subtopic title, source order and parent WordPress post 102; no source body imported. Actual ACF topic and parent-section fields verified in corrected export."
+    }
+  ],
+  "order": 10,
+  "legacy_refs": [
+    {
+      "system": "wordpress",
+      "kind": "post_id",
+      "value": "782"
+    },
+    {
+      "system": "wordpress",
+      "kind": "url",
+      "value": "https://aurra.org/coex_topic/14-10-acknowledgement-truth-apology-expressive-satisfaction/"
+    },
+    {
+      "system": "wordpress",
+      "kind": "other",
+      "value": "post_name:14-10-acknowledgement-truth-apology-expressive-satisfaction"
+    },
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "14.10"
+    }
+  ],
+  "parent_id": "COEX-S0014"
+}

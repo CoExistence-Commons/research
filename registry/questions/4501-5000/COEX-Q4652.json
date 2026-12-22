@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "id": "COEX-Q4652",
+  "type": "research_question",
+  "title": "Question 12.16.24: Expected Benefits, Actual Usage & Standby Access",
+  "lifecycle": "planned",
+  "publication_state": "approved",
+  "contestation": "none_recorded",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "author"
+    }
+  ],
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "metadata_only",
+    "note": "Owner-attested clearance for original CoEx metadata; research developed with AI assistance. No accompanying source analysis or third-party content is cleared."
+  },
+  "provenance": [
+    {
+      "kind": "wordpress",
+      "locator": "aurra.org WordPress post 695 / embedded question 12.16.24",
+      "source_revision": "Corrected WordPress XML export 2026-12-19",
+      "sha256": "a401ce5e48474d3d441893123a82d7b4f0578d7a521b53b10e15513cfe562f6d",
+      "note": "Exact governing question at decoded content:encoded character range 13921–14437 (exclusive end); block SHA-256 3b175467eb381bd625fdb767c7327b3d63ad2828fe1fe277cfb54d822d28f636. Embedded question in topic post; no individually verified WordPress question post or URL."
+    },
+    {
+      "kind": "editorial",
+      "locator": "Research Questions List(1).ods#inventory-row-4652",
+      "sha256": "bd18afdaa4ddfbecec20b4bbe2c5081f8fe6b717dc117d3afbc1de673ea6988e",
+      "note": "Accepted workbook title, proposed question slug and order within original topic."
+    }
+  ],
+  "order": 24,
+  "parent_id": "COEX-T0220",
+  "summary": "Can expected benefit, actual usage, and access to an option generate different fair cost shares for a resource that not everyone uses?",
+  "synthesis_status": "none",
+  "discussion": null,
+  "public_path": "/research/COEX-Q4652/",
+  "legacy_refs": [
+    {
+      "system": "historic_number",
+      "kind": "display_number",
+      "value": "12.16.24"
+    },
+    {
+      "system": "other",
+      "kind": "other",
+      "value": "proposed-question-slug:12-16-24-expected-benefits-actual-usage-standby-access"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import re
 import tempfile
 from validate_production import (git,commit_id,entries,data_path,validate_structure,main_id,snapshot,read_blobs)
 from load_canonical import require,LoadError,load,LEDGER
-from storage_paths import entity_path,methodology_path,publication_paths,PREFIXES
+from storage_paths import entity_path,methodology_path,publication_paths,PREFIXES,is_activation_path
 
 CORE = {
     ".gitignore", "README.md", "LICENSE.md", "LICENSES/MIT.txt",
@@ -117,8 +117,8 @@ def editorial_path(name):
 
 def editorial_extras(tree):
     extras=set(tree)-PILOT_FILES
-    require(PILOT_FILES<=set(tree) and all(editorial_path(n) for n in extras),
-            "PILOT_FROZEN","Only versioned context/scenario pairs may extend the full inventory")
+    require(PILOT_FILES<=set(tree) and all(editorial_path(n) or is_activation_path(n) for n in extras),
+            "PILOT_FROZEN","Only versioned editorial pairs or first activation records may extend the full inventory")
     return extras
 
 def plain_text(text,limit):
@@ -273,7 +273,7 @@ def check_technical_delta(before,after,*,installing=False,populated=False):
                 "PILOT_FROZEN","No subsequent data changes authorised")
 
 def check_registered_delta(repo,base,head):
-    """Freeze original registry and historical prose; only append reviewed paired revisions."""
+    """Freeze original registry and historical overlays; append one reviewed data kind at a time."""
     before=check_pilot_snapshot(repo,base)
     after=entries(repo,head)
     old=editorial_extras(before)
@@ -282,7 +282,11 @@ def check_registered_delta(repo,base,head):
     require(all(before[n]==after.get(n) for n in PILOT_ADDITIONS|old),
             "PILOT_FROZEN","Original inventory and accepted editorial revisions remain unchanged")
     additions=new-old
-    if additions:
+    activation_additions={n for n in additions if is_activation_path(n)}
+    if activation_additions:
+        require(additions==activation_additions and all(after.get(n)==v for n,v in before.items()),
+                "ACTIVATION_MIXED_CHANGE","Activation batch must add only activation records")
+    elif additions:
         require(all(after.get(n)==v for n,v in before.items()),
                 "EDITORIAL_MIXED_CHANGE","An editorial addition must not modify existing files")
         require(all((n.rsplit(".",1)[0]+(".md" if n.endswith(".json") else ".json")) in additions for n in additions),

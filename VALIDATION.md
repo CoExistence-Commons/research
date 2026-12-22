@@ -120,3 +120,83 @@ is enabled by this route.
   actual editorial registration, site generator integration and public-site
   deployment are separate decisions. No production renderer added here. Do not
   publish a private draft overlay or use this route to migrate full analyses.
+
+## Stage 7.3 — research activation overlays (technical gate)
+
+This section extends Stage 5.3 only for separately approved first activations.
+The canonical entity records retain their exact registered bytes (including
+the original planned lifecycle, null Discussion mapping and no synthesis).
+A validated, accepted activation overlay supplies the **effective** active
+state and canonical Discussion link. Editorial fingerprint binding and
+all existing licence, identity, methodology and historical controls remain
+unchanged. A renderer must derive the effective state from the accepted
+overlay; it must not treat the unchanged source question as the effective state
+when an overlay exists. This infrastructure change itself activates nothing.
+
+### Record and path
+
+Each registered question may acquire one immutable JSON record at
+`registry/activations/{range}/{id}/activation-v001.json`, using the existing
+500-ID buckets. Only version 1, event `activate`, is admitted. The exact
+required members are:
+
+- `schema_version` ("1.0"), `entity_id`, `version` (integer 1), `event`
+  ("activate").
+- `source_entity_sha256`: SHA-256 of the exact registered question JSON.
+- `discussion`: exactly `repository`, `number`, `node_id`, `url`, `title`,
+  `category`. The repository is CoExistence-Commons/research and the URL must
+  match its positive Discussion number exactly. The title is the exact original
+  registered title prefixed by the permanent ID in square brackets and a space.
+  The category is the existing Research category for the parent section (strip
+  the historical "Section N: " prefix; Section 12 uses the existing corrected
+  spelling "Dependency" in Discussions, not the registered "Dependancy").
+  Discussion numbers and node IDs are globally unique across activation records.
+- `opening_sha256`: SHA-256 of the exact UTF-8 opening Markdown returned by
+  GitHub (not rendered HTML, not comments or private archives).
+- `discussion_verified_at`, `approved_at`: UTC ISO timestamps to whole seconds
+  with trailing Z; approval cannot precede verification.
+- `approved_by`: owner-reviewed public approver name, not private contact
+  information or a signature.
+
+The record has a strict field set and an 8 KiB byte limit. No actual posts,
+credentials, contributor submissions, approval receipts or archival exports
+are included. One question cannot be activated twice or share a Discussion.
+Activation history cannot be rewritten or deleted. A batch may only ADD
+activation overlays, one per selected question. No mixed editorial, technical,
+synthesis, relationship, inventory or general registration changes. The
+ordinary registration validator refuses activation changes; the native trusted
+repository gate handles the narrowly scoped addition. Existing editorial
+revisions can still append in a separate PR after activation. Legacy pilot
+maintenance fails closed after activation. Correction, suspension, reassignment,
+retirement and synthesis require separately reviewed lifecycle policy.
+
+### Owner-controlled operational procedure (not enabled by the ZIP)
+
+1. Verify the approved Participation and Community Guidelines are posted,
+   the private contact route works, and moderation is ready. Keep general
+   research submissions closed until separately approved.
+2. Select exact question IDs and inspect the approved current entity/edition.
+   Obtain owner approval before creating any actual Discussion. Search existing
+   Discussions by exact ID; do not create duplicates. Use the corresponding
+   section category, with the exact ID and title. Use only approved public
+   metadata and a neutral opening; do not include unapproved analyses,
+   scenarios, personal details or material from private drafts. Stage opening
+   and controlled invitation separately if needed.
+3. Independently inspect the actual live GitHub Discussion's repository,
+   number, node ID, URL, category, exact title, opening Markdown, and state.
+   Record the opening hash and the actual verification timestamp. The checks
+   are offline and cannot authenticate a self-declared attestation, confirm
+   that a Discussion exists, confirm its content, or ensure it remains open.
+4. Prepare an offline single-parent candidate from the exact current protected
+   main, with only the new overlay files. Review the exact candidate, rights,
+   Discussion bindings and owner decision before any public push. Required
+   Actions success, normal merge ancestry, exact tree and post-merge verification
+   remain mandatory. Record the effective active state only from accepted main.
+5. Update the canonical portal, search and deployment tooling to derive and
+   verify effective states before deploying any activation. Existing Stage 5.4–5.7
+   tools are pinned to the older technical checkpoint and must not be bypassed
+   to accommodate the new technical revision. Coordinate with concurrent
+   editorial work before moving those tools to the new checkpoint.
+
+This first infrastructure-only PR permits no public opening, live activation,
+new research identifiers, synthesis, automated moderation or WordPress change.

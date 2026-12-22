@@ -64,3 +64,21 @@ def methodology_path(version):
     if not isinstance(version, str) or not METHOD_RE.fullmatch(version):
         raise ValueError('invalid methodology version')
     return PurePosixPath(LAYOUT['methodology_path_template'].format(version=version))
+
+
+def activation_path(identifier):
+    """An immutable first activation overlay; later transitions need a new gate."""
+    prefix, _ = id_parts(identifier)
+    if prefix != 'Q':
+        raise ValueError('activation requires a research question ID')
+    return PurePosixPath(f'registry/activations/{bucket(identifier)}/{identifier}/activation-v001.json')
+
+
+def is_activation_path(name):
+    match = re.fullmatch(r'registry/activations/[^/]+/(COEX-Q[0-9]{4,})/activation-v001\.json', name)
+    if not match:
+        return False
+    try:
+        return name == activation_path(match[1]).as_posix()
+    except ValueError:
+        return False

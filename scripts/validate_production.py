@@ -111,6 +111,8 @@ def _check_pilot_maintenance(b,c,changes,operation,targets):
     require(operation in ('correction','withdrawal'),'MAINTENANCE_OPERATION','Unknown maintenance operation')
     require(isinstance(targets,(list,tuple)) and bool(targets) and all(isinstance(x,str) for x in targets)
             and len(set(targets))==len(targets),'MAINTENANCE_TARGETS','Explicit unique existing IDs required')
+    require(not b.activations, 'ACTIVATION_SEPARATE_GATE',
+            'Pilot maintenance is not enabled after research activation')
     before={r['id']:r for r in b.bundle['entities']}; after={r['id']:r for r in c.bundle['entities']}
     paths=set()
     for identifier in targets:
@@ -173,6 +175,8 @@ def _validate_change(repo,base,candidate,*,main_ref='refs/heads/main',approval_c
     require(MARKER not in before and MARKER not in after,'FIXTURE_RELEASE','Fixture marker in Git tree')
     changes={name for name in before.keys()|after.keys() if before.get(name)!=after.get(name)}
     require(bool(changes),'EMPTY_CHANGE','No candidate data change')
+    require(not any(n.startswith('registry/activations/') for n in changes),
+            'ACTIVATION_SEPARATE_GATE','Activation requires its independent registration gate')
     for name in sorted(changes):
         require(data_path(name),'PROTECTED_PATH','Non-data tree changed: '+name)
         require(PurePosixPath(name).name!='README.md','PROTECTED_PATH','README changes require separate integration review')

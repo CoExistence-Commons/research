@@ -13,7 +13,7 @@ sys.path.insert(0,str(ROOT/"scripts"))
 import check_repository as checker
 from check_repository import (CORE,PREPARATION_FILES,PILOT_ADDITIONS,PILOT_FILES,PILOT_GUIDANCE,
                               check_pr,check_binding,check_snapshot,check_main_snapshot,tree_id)
-from storage_paths import entity_path, publication_paths, PREFIXES
+from storage_paths import entity_path, publication_paths, PREFIXES, activation_path
 from id_allocator import empty_ledger,plan_allocations
 from validate_production import validate_structure
 from load_canonical import LoadError
@@ -332,6 +332,85 @@ with tempfile.TemporaryDirectory() as tmp:
     h=commit(r);m=merge(r,a1,h)
     check("Technical update may preserve registered editorial history",lambda:check_pr(r,a1,h,m))
 
+# First-activation overlays are separate from the immutable question/edition.
+# These offline fictional attestations do not refer to actual Discussions.
+def add_activation(repo,ident="COEX-Q0001",number=101,node=None,mutate=None):
+    question=repo/entity_path("research_question",ident)
+    q=json.loads(question.read_text())
+    topic=json.loads((repo/entity_path("subtopic",q["parent_id"])).read_text())
+    section=json.loads((repo/entity_path("section",topic["parent_id"])).read_text())
+    record={"schema_version":"1.0","entity_id":ident,"version":1,"event":"activate",
+        "source_entity_sha256":hashlib.sha256(question.read_bytes()).hexdigest(),
+        "opening_sha256":hashlib.sha256(b"FICTIONAL opening; no remote post").hexdigest(),
+        "discussion_verified_at":"2026-01-01T00:00:00Z",
+        "approved_at":"2026-01-01T01:00:00Z","approved_by":"FICTIONAL reviewer",
+        "discussion":{"repository":"CoExistence-Commons/research","number":number,
+            "node_id":node or f"FictionalNode_{number}",
+            "url":f"https://github.com/CoExistence-Commons/research/discussions/{number}",
+            "title":f"[{ident}] {q['title']}","category":section["title"]}}
+    if mutate:mutate(record)
+    name=activation_path(ident)
+    put(repo,name,record)
+    return name
+
+after_registration("First activation overlay accepted independently",
+                   add_activation,verify_main=True)
+after_registration("Batch activation accepted without altering the inventory",
+                   lambda r:(add_activation(r),add_activation(r,"COEX-Q0002",102)),verify_main=True)
+after_registration("Activation cannot mix with scenario publication",
+                   lambda r:(add_activation(r),add_editorial(r)),code="ACTIVATION_MIXED_CHANGE")
+after_registration("Activation cannot mix with technical changes",
+                   lambda r:(add_activation(r),(r/"VALIDATION.md").write_text("FICTIONAL unrelated change")),code="ACTIVATION_MIXED_CHANGE")
+after_registration("Activation cannot rewrite original governing question",
+                   lambda r:(add_activation(r),patch(r,Q,lambda q:q.update(summary="FICTIONAL changed?"))),code="PILOT_FROZEN")
+after_registration("Duplicate Discussion number blocked",
+                   lambda r:(add_activation(r),add_activation(r,"COEX-Q0002")),code="ACTIVATION_DUPLICATE")
+after_registration("Duplicate Discussion node blocked",
+                   lambda r:(add_activation(r),add_activation(r,"COEX-Q0002",102,node="FictionalNode_101")),code="ACTIVATION_DUPLICATE")
+for field,value,code in [
+    ("version",True,"ACTIVATION_EVENT"),("event","publish","ACTIVATION_EVENT"),
+    ("entity_id","COEX-Q0002","ACTIVATION_PATH"),("entity_id",[], "ACTIVATION_PATH"),
+    ("source_entity_sha256","0"*64,"ACTIVATION_ENTITY_HASH"),
+    ("opening_sha256","bad","ACTIVATION_OPENING_HASH"),("approved_by","", "ACTIVATION_APPROVER"),
+    ("approved_at","2025-01-01T00:00:00Z","ACTIVATION_DATE"),
+    ("discussion_verified_at","2026-02-31T00:00:00Z","ACTIVATION_DATE"),
+    ("extra","FICTIONAL forbidden","ACTIVATION_FIELDS")]:
+    after_registration("Invalid activation field rejected: "+field,
+        lambda r,f=field,v=value:add_activation(r,mutate=lambda a:a.update({f:v})),code=code)
+for field,value,code in [
+    ("number",True,"ACTIVATION_DISCUSSION"),("url","https://fixture.invalid/discussions/101","ACTIVATION_DISCUSSION"),
+    ("repository","Other/research","ACTIVATION_DISCUSSION"),("node_id","a b","ACTIVATION_DISCUSSION"),
+    ("title","FICTIONAL wrong question","ACTIVATION_TITLE"),("category","FICTIONAL wrong section","ACTIVATION_CATEGORY")]:
+    after_registration("Invalid Discussion binding rejected: "+field,
+        lambda r,f=field,v=value:add_activation(r,mutate=lambda a:a["discussion"].update({f:v})),code=code)
+after_registration("Wrong activation path rejected",
+    lambda r:(lambda a:(r/a).rename((r/a).with_name("activation-v002.json")))(add_activation(r)),code="PILOT_FROZEN")
+def unknown_activation(r):
+    a=add_activation(r)
+    x=json.loads((r/a).read_text()); x["entity_id"]="COEX-Q9999"
+    (r/a).unlink(); put(r,activation_path("COEX-Q9999"),x)
+after_registration("Unregistered activation target rejected",unknown_activation,code="ACTIVATION_TARGET")
+
+with tempfile.TemporaryDirectory() as tmp:
+    r=Path(tmp)/"repo";_,_,a=accepted_pilot(r)
+    git(r,"switch","-c","scenario-first");add_editorial(r);h=commit(r)
+    git(r,"switch","main");git(r,"merge","--no-ff","-m","FICTIONAL approved scenario","scenario-first")
+    a=git(r,"rev-parse","HEAD");git(r,"update-ref","refs/remotes/origin/main",a)
+    git(r,"switch","-c","activation-first");n=add_activation(r);h=commit(r);m=merge(r,a,h)
+    check("Activation preserves an existing scenario fingerprint",lambda:check_pr(r,a,h,m))
+    check("General registration validator cannot register activation",lambda:validate_structure(r,a,h,main_ref="refs/remotes/origin/main"),"ACTIVATION_SEPARATE_GATE")
+    git(r,"switch","main");git(r,"merge","--no-ff","-m","FICTIONAL approved activation","activation-first")
+    a=git(r,"rev-parse","HEAD");git(r,"update-ref","refs/remotes/origin/main",a)
+    check("Independent main check after activation",lambda:check_main_snapshot(r,a))
+    git(r,"switch","-c","scenario-after");add_editorial(r,version=2);h=commit(r);m=merge(r,a,h)
+    check("Later scenario revision still passes after activation",lambda:check_pr(r,a,h,m))
+    check("General editorial structure validation still passes after activation",lambda:validate_structure(r,a,h,main_ref="refs/remotes/origin/main"))
+    git(r,"checkout","--detach",a);patch(r,n,lambda x:x.update(approved_by="FICTIONAL different reviewer"))
+    h=commit(r);m=merge(r,a,h)
+    check("Activation history cannot be overwritten",lambda:check_pr(r,a,h,m),"PILOT_FROZEN")
+    git(r,"checkout","--detach",a);(r/n).unlink();h=commit(r);m=merge(r,a,h)
+    check("Activation history cannot be deleted",lambda:check_pr(r,a,h,m),"PILOT_FROZEN")
+
 def check_cli(repo,args,expected=None):
     cmd=[sys.executable,"-B",str(ROOT/"scripts/check_repository.py"),"--repo",str(repo),*args]
     result=subprocess.run(cmd,capture_output=True,text=True)
@@ -364,5 +443,17 @@ with tempfile.TemporaryDirectory() as tmp:
     git(repo,"checkout","--detach",tested)
     check("Native CLI accepts full-scale fictional 359-record editorial batch",lambda:check_cli(repo,["--base",accepted,"--head",head,"--merge",tested]))
     check("Native CLI independently validates full 9,690-file editorial main",lambda:check_cli(repo,["--snapshot",tested]))
+
+    git(repo,"switch","main")
+    git(repo,"merge","--no-ff","-m","FICTIONAL accepted editorial batch","full-editorial-batch")
+    accepted=git(repo,"rev-parse","HEAD")
+    git(repo,"update-ref","refs/remotes/origin/main",accepted)
+    git(repo,"switch","-c","full-inventory-activation")
+    for index,n in enumerate(range(1,8579,50),101):
+        add_activation(repo,f"COEX-Q{n:04d}",index)
+    head=commit(repo);tested=merge(repo,accepted,head)
+    git(repo,"checkout","--detach",tested)
+    check("Native CLI validates fictional 172-activation batch across full inventory",lambda:check_cli(repo,["--base",accepted,"--head",head,"--merge",tested]))
+    check("Native CLI independently verifies activated full inventory main",lambda:check_cli(repo,["--snapshot",tested]))
 
 print(f"{passed-prior}/{passed-prior} initial registration workflow cases passed.")

@@ -5,7 +5,8 @@ production-format checks are used by the independently trusted Git validator. Th
 ledger, publish, or authenticate a Git revision. The trusted base must be
 obtained independently by the caller. Never use mutable/untrusted live trees.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from datetime import datetime
 import argparse
 import hashlib
 import json
@@ -14,7 +15,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import stat
-from storage_paths import LAYOUT, DIRS, entity_path, relationship_path, publication_paths, methodology_path
+from storage_paths import LAYOUT, DIRS, entity_path, relationship_path, publication_paths, methodology_path, activation_path, is_activation_path
 from id_allocator import match_registry, verify_transition, ledger_digest, IdentityError, empty_ledger
 from validate_bundle import validate
 
@@ -114,6 +115,83 @@ class Snapshot:
     ledger: dict
     files: dict
     digest: str
+    activations: dict = field(default_factory=dict)
+
+RESEARCH_REPOSITORY = "CoExistence-Commons/research"
+
+
+def check_activations(activations, entities, hashes):
+    """Validate immutable overlays without rewriting any source entity.
+
+    Discussion identity and content digests are owner attestations, NOT live
+    GitHub API verification, signatures or proof of editorial approval.
+    """
+    by_id = {r['id']: r for r in entities}
+    numbers, nodes = set(), set()
+    for name, record in activations.items():
+        require(isinstance(record, dict) and set(record) == {
+            'schema_version', 'entity_id', 'version', 'event',
+            'source_entity_sha256', 'discussion', 'opening_sha256',
+            'discussion_verified_at', 'approved_at', 'approved_by'
+        }, 'ACTIVATION_FIELDS', name)
+        ident = record['entity_id']
+        require(isinstance(ident, str) and is_activation_path(name)
+                and name.split('/')[-2] == ident,
+                'ACTIVATION_PATH', name)
+        require(record['schema_version'] == '1.0' and type(record['version']) is int
+                and record['version'] == 1 and record['event'] == 'activate',
+                'ACTIVATION_EVENT', name)
+        q = by_id.get(ident)
+        require(q is not None and q['type'] == 'research_question'
+                and q['lifecycle'] == 'planned' and q['discussion'] is None
+                and q['publication_state'] == 'approved' and q['synthesis_status'] == 'none',
+                'ACTIVATION_TARGET', name)
+        require(record['source_entity_sha256'] == hashes[entity_path('research_question', ident).as_posix()],
+                'ACTIVATION_ENTITY_HASH', name)
+        require(isinstance(record['opening_sha256'], str)
+                and re.fullmatch(r'[0-9a-f]{64}', record['opening_sha256']),
+                'ACTIVATION_OPENING_HASH', name)
+        approver = record['approved_by']
+        require(isinstance(approver, str) and 0 < len(approver) <= 160
+                and approver == approver.strip() and approver.isprintable()
+                and not any(ch in approver for ch in '<>@'),
+                'ACTIVATION_APPROVER', name)
+        dates = []
+        for key in ('discussion_verified_at', 'approved_at'):
+            value = record[key]
+            require(isinstance(value, str) and re.fullmatch(
+                r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z', value),
+                'ACTIVATION_DATE', name)
+            try:
+                dates.append(datetime.strptime(value, '%Y-%m-%dT%H:%M:%SZ'))
+            except ValueError as exc:
+                raise LoadError('ACTIVATION_DATE', name) from exc
+        require(dates[0] <= dates[1], 'ACTIVATION_DATE', name)
+        d = record['discussion']
+        require(isinstance(d, dict) and set(d) == {
+            'repository', 'number', 'node_id', 'url', 'title', 'category'
+        }, 'ACTIVATION_DISCUSSION', name)
+        require(d['repository'] == RESEARCH_REPOSITORY
+                and type(d['number']) is int and 1 <= d['number'] <= 2147483647
+                and d['url'] == f"https://github.com/{RESEARCH_REPOSITORY}/discussions/{d['number']}",
+                'ACTIVATION_DISCUSSION', name)
+        require(isinstance(d['node_id'], str) and re.fullmatch(r'[A-Za-z0-9_+/=-]{1,256}', d['node_id']),
+                'ACTIVATION_DISCUSSION', name)
+        require(d['title'] == f"[{ident}] {q['title']}", 'ACTIVATION_TITLE', name)
+        topic = by_id[q['parent_id']]
+        section = by_id[topic['parent_id']]
+        category = re.sub(r'^Section [0-9]+:\s*', '', section['title'])
+        # The registered historical Section 12 title contains "Dependancy";
+        # the existing Discussions category uses the corrected "Dependency".
+        # Preserve the immutable source title, not a silent metadata correction.
+        if section['id'] == 'COEX-S0012' and category == 'Power, Dependancy & Reciprocal Obligation':
+            category = 'Power, Dependency & Reciprocal Obligation'
+        require(d['category'] == category, 'ACTIVATION_CATEGORY', name)
+        require(d['number'] not in numbers and d['node_id'] not in nodes,
+                'ACTIVATION_DUPLICATE', name)
+        numbers.add(d['number'])
+        nodes.add(d['node_id'])
+
 
 def load(root, *, production=False, allow_empty_base=False):
     root = safe_root(root)
@@ -136,8 +214,14 @@ def load(root, *, production=False, allow_empty_base=False):
     bundle = {'fixture_only': not production, 'entities': [], 'relationships': [], 'publications': [], 'methodologies': []}
     body_files = set()
     guidance = {}
+    activations = {}
     for name, raw in sorted(files.items()):
         if name == LEDGER:
+            continue
+        if name.startswith('registry/activations/'):
+            require(production and is_activation_path(name) and len(raw) <= 8192,
+                    'ACTIVATION_PATH', name)
+            activations[name] = strict_json(raw, name)
             continue
         path = PurePosixPath(name)
         if path.name == 'README.md' and path.parent.as_posix() in BASE_DIRS:
@@ -200,7 +284,8 @@ def load(root, *, production=False, allow_empty_base=False):
         raise LoadError(exc.code,str(exc)) from exc
     hashes = {name:hashlib.sha256(raw).hexdigest() for name,raw in sorted(files.items())}
     digest = hashlib.sha256(json.dumps(hashes,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-    return Snapshot(bundle,ledger,hashes,digest)
+    check_activations(activations, bundle["entities"], hashes)
+    return Snapshot(bundle,ledger,hashes,digest,activations)
 
 def verify_history(base, candidate, expected_base_digest):
     require(base.digest == expected_base_digest,'STALE_SNAPSHOT','Trusted base fingerprint changed')
@@ -211,6 +296,9 @@ def verify_history(base, candidate, expected_base_digest):
                           ledger_digest(base.ledger))
     except IdentityError as exc:
         raise LoadError(exc.code,str(exc)) from exc
+    for name in base.activations:
+        require(candidate.files.get(name) == base.files[name],
+                'HISTORICAL_ACTIVATION_CHANGED', name)
     # Preserve accepted revision definitions and content. Withdrawal/redaction
     # requires a separately approved policy; this demonstration is conservative.
     for p in base.bundle['publications']:

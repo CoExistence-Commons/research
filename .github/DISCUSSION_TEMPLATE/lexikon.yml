@@ -1,0 +1,37 @@
+body:
+- type: markdown
+  attributes:
+    value: |
+      Propose a term for the Lexikon. If the term already has a discussion, contribute there instead.
+
+      Please search for an existing discussion before creating a new one. **Challenge ideas. Respect individuals.** Discussions are public: do not include confidential material, private personal information, or material you have no right to share. A discussion submission is not automatic acceptance into the canonical research record.
+
+      Check [Announcements & Guides](https://github.com/CoExistence-Commons/research/discussions/categories/announcements-guides) for current participation guidance before posting.
+- type: input
+  id: term
+  attributes:
+    label: Term
+    description: Provide the word or phrase being proposed.
+  validations:
+    required: true
+- type: textarea
+  id: definition
+  attributes:
+    label: Proposed definition and context
+    description: Explain the meaning and the context in which it applies.
+  validations:
+    required: true
+- type: textarea
+  id: alternatives
+  attributes:
+    label: Alternative interpretations
+    description: Describe competing definitions, ambiguities or limitations where relevant.
+  validations:
+    required: false
+- type: textarea
+  id: related
+  attributes:
+    label: Related research and references
+    description: Link relevant research IDs, discussions or supporting sources where known.
+  validations:
+    required: false

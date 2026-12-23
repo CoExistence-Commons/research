@@ -78,6 +78,14 @@ PILOT_ADDITIONS = {
     for kind,count in PILOT_COUNTS.items() for n in range(1,count+1)
 } | {LEDGER,PILOT_METHOD,PILOT_GUIDANCE}
 PILOT_FILES = PREPARATION_FILES | PILOT_ADDITIONS
+# Native Discussion form paths are technical files, not canonical data.
+# Only these community categories are authorised for this implementation.
+DISCUSSION_FORMS = {
+    ".github/DISCUSSION_TEMPLATE/research-proposals.yml",
+    ".github/DISCUSSION_TEMPLATE/research-corpus.yml",
+    ".github/DISCUSSION_TEMPLATE/lexikon.yml",
+    ".github/DISCUSSION_TEMPLATE/project-methodology-feedback.yml",
+}
 WORKFLOW = ".github/workflows/coex-bootstrap.yml"
 REMOTE_MAIN = "refs/remotes/origin/main"
 PLACEHOLDER = b"# Reserved directory\n\nLocal scaffold only. No real CoEx record, identifier or source material has been registered. Approved records will be added here only after the applicable authorization and validation gates.\n"
@@ -116,9 +124,9 @@ def editorial_path(name):
     except ValueError:return False
 
 def editorial_extras(tree):
-    extras=set(tree)-PILOT_FILES
+    extras=set(tree)-PILOT_FILES-DISCUSSION_FORMS
     require(PILOT_FILES<=set(tree) and all(editorial_path(n) or is_activation_path(n) for n in extras),
-            "PILOT_FROZEN","Only versioned editorial pairs or first activation records may extend the full inventory")
+            "PILOT_FROZEN","Only versioned editorial pairs, first activation records or the scoped Discussion forms may extend the full inventory")
     return extras
 
 def plain_text(text,limit):
@@ -184,7 +192,14 @@ def check_pilot_snapshot(repo,sha):
     """Validate the complete committed initial inventory, not its working tree."""
     tree=entries(repo,sha)
     extras=editorial_extras(tree)
-    tree=check_snapshot(repo,sha,pilot=True,supplements=extras)
+    forms=set(tree)&DISCUSSION_FORMS
+    tree=check_snapshot(repo,sha,pilot=True,supplements=extras|forms)
+    for name in forms:
+        value=blob(repo,tree,name)
+        require(len(value)<=32768,"DISCUSSION_FORM_SIZE","Discussion form exceeds 32 KiB")
+        try: text=value.decode("utf-8")
+        except UnicodeDecodeError as exc: raise LoadError("DISCUSSION_FORM_ENCODING","Discussion form must be UTF-8") from exc
+        require(bool(text.strip()),"EMPTY_FILE","Discussion form must not be blank")
     with tempfile.TemporaryDirectory(prefix="coex-first-pilot-") as tmp:
         root=Path(tmp)/"snapshot"
         snapshot(repo,tree,root)
@@ -282,17 +297,22 @@ def check_registered_delta(repo,base,head):
     require(all(before[n]==after.get(n) for n in PILOT_ADDITIONS|old),
             "PILOT_FROZEN","Original inventory and accepted editorial revisions remain unchanged")
     additions=new-old
+    form_delta={n for n in DISCUSSION_FORMS if before.get(n)!=after.get(n)}
     activation_additions={n for n in additions if is_activation_path(n)}
     if activation_additions:
-        require(additions==activation_additions and all(after.get(n)==v for n,v in before.items()),
+        require(not form_delta and additions==activation_additions and all(after.get(n)==v for n,v in before.items()),
                 "ACTIVATION_MIXED_CHANGE","Activation batch must add only activation records")
     elif additions:
-        require(all(after.get(n)==v for n,v in before.items()),
+        require(not form_delta and all(after.get(n)==v for n,v in before.items()),
                 "EDITORIAL_MIXED_CHANGE","An editorial addition must not modify existing files")
         require(all((n.rsplit(".",1)[0]+(".md" if n.endswith(".json") else ".json")) in additions for n in additions),
                 "EDITORIAL_PAIR","New revision requires its paired metadata and body")
     else:
         check_technical_delta(before,after,populated=True)
+        if form_delta:
+            require(all(before.get(n)==after.get(n)
+                        for n in (before.keys()|after.keys())-DISCUSSION_FORMS),
+                    "DISCUSSION_FORM_MIXED_CHANGE","Discussion form updates must be a separate technical PR")
     return check_pilot_snapshot(repo,head)
 
 def check_pr(repo,base,head,merge):

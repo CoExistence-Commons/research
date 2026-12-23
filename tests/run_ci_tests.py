@@ -411,6 +411,63 @@ with tempfile.TemporaryDirectory() as tmp:
     git(r,"checkout","--detach",a);(r/n).unlink();h=commit(r);m=merge(r,a,h)
     check("Activation history cannot be deleted",lambda:check_pr(r,a,h,m),"PILOT_FROZEN")
 
+
+# Discussion forms are technical paths, not canonical or editorial history.
+# Fictional form bytes only; no live GitHub Discussions are created.
+FORM = sorted(checker.DISCUSSION_FORMS)[0]
+FORM_BODY = "body:\n  - type: textarea\n    attributes:\n      label: Fictional test\n"
+
+def put_form(repo,name=FORM,body=FORM_BODY):
+    path=repo/name
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(body)
+    return path
+
+def all_forms(repo):
+    assert len(checker.DISCUSSION_FORMS)==4
+    for name in checker.DISCUSSION_FORMS:put_form(repo,name)
+
+after_registration("Four approved Discussion form paths accepted as a technical batch",
+                   all_forms,verify_main=True)
+after_registration("Unapproved Discussion form rejected",
+                   lambda r:put_form(r,".github/DISCUSSION_TEMPLATE/unapproved.yml"),code="PILOT_FROZEN")
+after_registration("Other .github path rejected",
+                   lambda r:put_form(r,".github/ISSUE_TEMPLATE/unapproved.yml"),code="PILOT_FROZEN")
+after_registration("Empty Discussion form rejected",lambda r:put_form(r,body=""),code="EMPTY_FILE")
+after_registration("Blank Discussion form rejected",lambda r:put_form(r,body="  \n"),code="EMPTY_FILE")
+after_registration("Oversize Discussion form rejected",lambda r:put_form(r,body="x"*32769),code="DISCUSSION_FORM_SIZE")
+after_registration("Non-UTF-8 Discussion form rejected",lambda r:put_form(r).write_bytes(b"\xff"),code="DISCUSSION_FORM_ENCODING")
+after_registration("Executable Discussion form rejected",lambda r:put_form(r).chmod(0o755),code="TREE_MODE")
+after_registration("Discussion form and other technical change cannot mix",
+                   lambda r:(put_form(r),(r/"VALIDATION.md").write_text("FICTIONAL unrelated technical edit")),code="DISCUSSION_FORM_MIXED_CHANGE")
+after_registration("Discussion form and original question rewrite cannot mix",
+                   lambda r:(put_form(r),patch(r,Q,lambda x:x.update(title="FICTIONAL changed inquiry"))),code="PILOT_FROZEN")
+after_registration("Discussion form and editorial addition cannot mix",
+                   lambda r:(put_form(r),add_editorial(r)),code="EDITORIAL_MIXED_CHANGE")
+after_registration("Discussion form and activation cannot mix",
+                   lambda r:(put_form(r),add_activation(r)),code="ACTIVATION_MIXED_CHANGE")
+
+with tempfile.TemporaryDirectory() as tmp:
+    r=Path(tmp)/"repo";_,_,a=accepted_pilot(r)
+    git(r,"switch","-c","discussion-forms");all_forms(r);h=commit(r)
+    git(r,"switch","main");git(r,"merge","--no-ff","-m","FICTIONAL approved forms","discussion-forms")
+    a=git(r,"rev-parse","HEAD");git(r,"update-ref","refs/remotes/origin/main",a)
+    check("Main with four Discussion forms independently validates",lambda:check_main_snapshot(r,a))
+    git(r,"switch","-c","scenario-with-forms");add_editorial(r);h=commit(r);m=merge(r,a,h)
+    check("Editorial batch preserves existing Discussion forms",lambda:check_pr(r,a,h,m))
+    check("General editorial validator preserves existing forms",lambda:validate_structure(r,a,h,main_ref="refs/remotes/origin/main"))
+    git(r,"checkout","--detach",a);add_activation(r);h=commit(r);m=merge(r,a,h)
+    check("Activation batch preserves existing Discussion forms",lambda:check_pr(r,a,h,m))
+    git(r,"checkout","--detach",a);put_form(r,body=FORM_BODY+"# Fictional edit\n");h=commit(r);m=merge(r,a,h)
+    check("Separate technical revision of a Discussion form accepted",lambda:check_pr(r,a,h,m))
+    git(r,"checkout","--detach",a);(r/FORM).unlink();h=commit(r);m=merge(r,a,h)
+    check("Separate technical removal of a Discussion form accepted",lambda:check_pr(r,a,h,m))
+    git(r,"checkout","--detach",a);add_editorial(r);(r/FORM).unlink();h=commit(r);m=merge(r,a,h)
+    check("Editorial batch cannot remove a Discussion form",lambda:check_pr(r,a,h,m),"EDITORIAL_MIXED_CHANGE")
+    git(r,"checkout","--detach",a);add_activation(r);put_form(r,body=FORM_BODY+"# Fictional edit\n");h=commit(r);m=merge(r,a,h)
+    check("Activation batch cannot edit a Discussion form",lambda:check_pr(r,a,h,m),"ACTIVATION_MIXED_CHANGE")
+
+
 def check_cli(repo,args,expected=None):
     cmd=[sys.executable,"-B",str(ROOT/"scripts/check_repository.py"),"--repo",str(repo),*args]
     result=subprocess.run(cmd,capture_output=True,text=True)

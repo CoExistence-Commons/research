@@ -200,3 +200,24 @@ retirement and synthesis require separately reviewed lifecycle policy.
 
 This first infrastructure-only PR permits no public opening, live activation,
 new research identifiers, synthesis, automated moderation or WordPress change.
+
+
+## Native community Discussion forms (Step B.2)
+
+The populated repository may contain up to four non-executable UTF-8 YAML
+files under `.github/DISCUSSION_TEMPLATE/`, matching the approved category
+slugs: research-proposals, research-corpus, lexikon and
+project-methodology-feedback. No other new technical path is allowed.
+Each form is limited to 32 KiB and must not be empty. The owner reviews
+the actual form fields and GitHub rendering before inviting contributions.
+The scope check is not a YAML semantic validator or a contribution licence
+agreement.
+
+A form-only technical PR may add, update or remove any of these four
+files. No concurrent change to another path is allowed in that PR.
+An editorial or activation batch must preserve every existing template
+byte-for-byte, and cannot add or remove a template. Existing canonical
+inventory, methodology, historical overlays, required check and workflow
+remain protected. This amendment adds no actual forms or Discussions, does
+not launch collaboration, and does not grant permission to register
+new Lexikon or Corpus records.

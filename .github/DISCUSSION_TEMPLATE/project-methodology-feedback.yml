@@ -1,0 +1,37 @@
+body:
+- type: markdown
+  attributes:
+    value: |
+      Use this form for feedback about the project or its methodology, not for an individual research question.
+
+      Please search for an existing discussion before creating a new one. **Challenge ideas. Respect individuals.** Discussions are public: do not include confidential material, private personal information, or material you have no right to share. A discussion submission is not automatic acceptance into the canonical research record.
+
+      Check [Announcements & Guides](https://github.com/CoExistence-Commons/research/discussions/categories/announcements-guides) for current participation guidance before posting.
+- type: input
+  id: subject
+  attributes:
+    label: Subject of feedback
+    description: Identify the aspect of the project or methodology.
+  validations:
+    required: true
+- type: textarea
+  id: observation
+  attributes:
+    label: Observation
+    description: Describe what you have noticed or what could be improved.
+  validations:
+    required: true
+- type: textarea
+  id: suggestion
+  attributes:
+    label: Proposed improvement and reasoning
+    description: Explain your suggestion and why it would help.
+  validations:
+    required: true
+- type: textarea
+  id: references
+  attributes:
+    label: Related pages or references
+    description: Provide links, examples or supporting sources where useful.
+  validations:
+    required: false

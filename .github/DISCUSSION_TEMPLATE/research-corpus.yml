@@ -1,0 +1,38 @@
+body:
+- type: markdown
+  attributes:
+    value: |
+      Propose a source for the Research Corpus. If the source already has a discussion, add your contribution there. Provide citation details and links rather than reproducing copyrighted material.
+
+      Please search for an existing discussion before creating a new one. **Challenge ideas. Respect individuals.** Discussions are public: do not include confidential material, private personal information, or material you have no right to share. A discussion submission is not automatic acceptance into the canonical research record.
+
+      Check [Announcements & Guides](https://github.com/CoExistence-Commons/research/discussions/categories/announcements-guides) for current participation guidance before posting.
+- type: textarea
+  id: source
+  attributes:
+    label: Bibliographic reference
+    description: Give title, author or creator, date and publication details; include a DOI or URL where
+      available.
+  validations:
+    required: true
+- type: textarea
+  id: relevance
+  attributes:
+    label: Relevance to CoEx
+    description: Describe what the source contributes to our research and why it matters.
+  validations:
+    required: true
+- type: textarea
+  id: related
+  attributes:
+    label: Related research
+    description: Link relevant sections, subtopics, question IDs or discussions where known.
+  validations:
+    required: false
+- type: textarea
+  id: notes
+  attributes:
+    label: Notes or limitations
+    description: Identify limitations, access conditions or competing interpretations if relevant.
+  validations:
+    required: false

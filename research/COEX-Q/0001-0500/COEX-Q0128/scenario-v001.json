@@ -1,0 +1,35 @@
+{
+  "approved_at": "2026-12-24T14:25:02Z",
+  "approved_by": "Jonathan McGuire",
+  "attribution": [
+    {
+      "name": "Jonathan McGuire",
+      "role": "editor"
+    }
+  ],
+  "body_path": "research/COEX-Q/0001-0500/COEX-Q0128/scenario-v001.md",
+  "body_sha256": "d4c713e90cc9b0c6227d4913ed2ff7bee4729a8acf33edde627e4d82cd893cd0",
+  "change_note": "Initial editorial revision.",
+  "created_at": "2026-12-24T14:25:02Z",
+  "entity_id": "COEX-Q0128",
+  "fictional": true,
+  "kind": "scenario",
+  "previous_version": null,
+  "provenance": [
+    {
+      "kind": "editorial",
+      "locator": "CoEx private reviewed generation: runs/prod-s01-remain-01-batch-01/outputs/gpt-6.2-sol/COEX-Q0128.json",
+      "note": "AI-assisted fictional illustrative draft; attribution identifies the human editor. Both reviewed scenarios retained without editorial modification.",
+      "sha256": "b29cc012374ffd6d8e53050162c459496b63f3acc21079e899e4f2a315882a1e"
+    }
+  ],
+  "publication_state": "approved",
+  "rights": {
+    "clearance": "cleared",
+    "license": "CC-BY-NC-SA-4.0",
+    "scope": "original_record"
+  },
+  "schema_version": "1.0",
+  "source_entity_sha256": "de6c10a126d5ba0291fea058e65e8aba9ad909e0e95e01248729c90fe8e2a3f3",
+  "version": 1
+}

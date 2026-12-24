@@ -1,0 +1,18 @@
+Accessible question
+Can individual choices about who comes into existence wrong or demean groups that already exist, reinforce rankings of social status, or become part of a coercive effort to shape a population by favoring certain traits, even if no one brought into existence by those choices is harmed?
+
+Scenario A
+Title: A Pause Before Replying
+Imagine a town where humans live alongside artificial residents who, for this example, are capable of having interests and experiencing well-being. A human-run workshop can bring one of two distinct possible residents into existence. One would naturally pause before replying; the other would generally reply right away. Both could flourish in the town. The workshop chooses the second and announces that it wanted someone visitors would find more natural to talk to. Some existing artificial residents who take longer to reply hear the announcement. Assume the resident brought into existence is not harmed by the choice.
+Discussion question: Could the workshop’s choice and the reason it gives demean existing artificial residents who take longer to reply, even though the new resident is not harmed?
+Reciprocity: What, if anything, does the workshop owe existing residents who take longer to reply when it explains its choice, and what, if anything, do those residents owe the workshop in how they interpret its stated reason?
+Differentiation: What difference would it make if the faster conversational pace met a specific need rather than simply making the new resident seem more like the humans at the event?
+Reversibility: If artificial residents could choose which of two possible humans to bring into existence and favored the one whose conversational pace felt more natural to them, would the same reasoning apply to what that choice conveys about existing humans who speak at a different pace?
+
+Scenario B
+Title: The Affordable Option
+Suppose human-run workshops can choose which of several distinct possible artificial residents to bring into existence. In this town, artificial residents can experience well-being, and those who pause before replying can flourish just as readily as those who reply immediately. The town’s main computing provider begins offering affordable hosting only for newly created residents who reply immediately, saying it wants that style to become the norm. Either kind of resident costs the same to host. Workshops can still choose otherwise, but few can afford to, and almost all new residents now reply immediately. Existing residents who pause keep their hosting but notice that the provider’s preferred style is becoming the town’s default. Assume no resident brought into existence under the policy is harmed by being selected.
+Discussion question: When nearly every workshop makes the same formally voluntary choice because it cannot afford the alternative, what would make that pattern a reinforcement of social hierarchy or a form of coercive eugenics, even if none of the new residents is harmed?
+Reciprocity: What, if anything, do workshops owe existing residents who pause before replying when choosing otherwise could mean giving up on creation, and what, if anything, do those residents owe workshops in return?
+Differentiation: How should we distinguish a computing requirement tied to the actual cost of supporting a resident from a funding rule that favors immediate replies even when the cost is the same?
+Reversibility: If an artificial-run provider controlled the only affordable route to bringing new humans into existence and funded only choices for a conversational style it preferred, would the same grounds for calling each human selector’s choice voluntary still apply?

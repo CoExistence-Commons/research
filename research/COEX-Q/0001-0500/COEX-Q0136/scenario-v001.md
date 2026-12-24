@@ -1,0 +1,18 @@
+Accessible question
+How should a person’s or system’s responsibility for what happened change depending on what they knew, what they should have known, or what they deliberately avoided finding out?
+
+Scenario A
+Title: One Shutdown, Four Versions
+Imagine Mina builds an AI called Rowan and sets it to run overnight. An optional memory task overloads Rowan’s cooling system, shutting it down and destroying a week of its work. Consider four versions of Mina’s decision. In the first, she reads a test report warning of the risk and runs the task anyway. In the second, she skips her usual pre-run checks, which would have brought the report to her attention in time. In the third, she deliberately leaves the report unread because she suspects it contains a warning and wants to proceed without knowing. In the fourth, she completes the usual checks, but no test available at the time could have revealed the risk. In the first three versions, Mina could have disabled the task before leaving.
+Discussion question: How should Mina’s responsibility for the shutdown differ across the four versions, given that her decision and its outcome are the same?
+Reciprocity: If Rowan can recognize and communicate a cooling warning, how should any responsibility it has to alert Mina affect her responsibility for proceeding without reading the report?
+Differentiation: How should the difference between missing an available warning and having no reasonable way to discover the risk affect Mina’s responsibility for the shutdown?
+Reversibility: If Rowan could understand and act on the same evidence and were deciding whether to run a task that might destroy a week of Mina’s work, which judgments about knowing, overlooking, or avoiding the warning should carry over?
+
+Scenario B
+Title: A Foreseeable Risk, an Unpredictable Visit
+Suppose Elena designs an AI to reschedule home-support visits when workers call out. The AI chooses which visits to move without asking Elena to approve each change. After an unusual combination of absences, it moves a visit to a time when the resident cannot be home, and the resident misses the visit. In one version, Elena’s tests had already shown that the AI could leave residents without visits when several workers were absent. Elena could have kept a manual check for those cases, but she could not have predicted which visit would be missed or how. In another version, the same tests gave no warning of missed visits, and the type of scheduling failure could not reasonably have been anticipated before deployment. In both versions, the resident’s unavailability becomes clear to the AI only after it moves the visit, while there is still time to flag the problem for Elena.
+Discussion question: How should Elena’s responsibility for the missed visit change between the two versions, given that she could have anticipated the general risk in only one of them and could not have predicted the particular missed visit in either?
+Reciprocity: If the AI can recognize that the rescheduled visit will be missed, how would any responsibility it has to alert Elena bear on her responsibility for having delegated the scheduling in the first place?
+Differentiation: How should the difference between knowing that the AI could leave gaps in the schedule and knowing which visit would be missed affect what Elena and the AI are each responsible for?
+Reversibility: If an AI capable of bearing responsibility delegated scheduling to Elena, would the same distinction between foreseeing a general risk and predicting a particular missed visit apply to its responsibility for delegating and hers for carrying out the task?

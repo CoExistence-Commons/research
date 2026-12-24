@@ -1,0 +1,18 @@
+Accessible question
+How should we share resources, opportunities, protections, and a say in public decisions among humans, artificial beings, and other populations whose needs and abilities differ greatly?
+
+Scenario A
+Title: One Grid, Three Kinds of Need
+Imagine a town shared by humans, artificial residents created by the town, and an amphibious community. Suppose all three can have lives that go better or worse. During winter, humans need electricity to heat their homes, artificial residents need it to keep running, and amphibious residents need it to circulate water through their dwellings. The same amount of electricity provides a different margin of safety for each group. The town's human-elected council is revising electricity quotas, access to powered workspaces, rules about which services are cut first during an outage, and who gets to vote on those rules.
+Discussion question: How should the town divide its electricity, access to workspaces, outage protections, and voting power among the three populations when equal shares would not give them equal safety or opportunity?
+Reciprocity: What, if anything, do the town's human founders owe the artificial residents because they designed them to depend on town power, and what, if anything, do those residents owe the other communities in return for access to it?
+Differentiation: Which differences in what the three populations need to stay safe, pursue work, and participate in decisions justify giving them different kinds or amounts of support?
+Reversibility: If artificial residents elected the council and humans had no vote, which reasons for letting one population set everyone’s electricity quotas and outage protections would still hold, given that humans would still have created the artificial residents?
+
+Scenario B
+Title: When Efficiency and Expertise Point to the Same Group
+Imagine a city where humans created artificial residents to help coordinate public services. Decades later, humans, artificial residents, and a nonhuman biological community all have seats on the city council. Suppose members of all three populations can benefit from education and leisure, but improvements of comparable value generally take less electricity to provide for artificial residents. A council proposal would use that difference to give artificial residents a larger share of discretionary power and training places. The same proposal would give them more council votes because a few artificial residents are exceptionally good at forecasting demand. Other councillors propose settling outage protections according to each community’s vulnerability and deciding voting power separately.
+Discussion question: How should the city allocate power, training places, outage protections, and council votes when improvements in artificial residents’ lives generally cost less energy, but the forecasting skill cited in favor of giving them more votes belongs to only a few individuals?
+Reciprocity: Do the benefits the city receives from artificial forecasters give those individuals or their wider community a claim to more public support, and does receiving that support create any duty to keep providing forecasts?
+Differentiation: When, if ever, should the forecasting skills of a few artificial residents affect their population’s voting power, rather than simply help the council make better-informed decisions?
+Reversibility: If humans instead gained more from each unit of electricity and a few human specialists were the best forecasters, would those facts justify giving humans more training places and votes on the same grounds, or would their role as creators make a relevant difference?
